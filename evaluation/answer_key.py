@@ -49,3 +49,8 @@ class AnswerKey(Strict):
 def load_key(path: Path) -> AnswerKey:
     """Read one answer key from a JSON file. Raises pydantic.ValidationError if it is malformed."""
     return AnswerKey.model_validate_json(Path(path).read_text(encoding="utf-8"))
+
+
+def save_key(key: AnswerKey, path: Path) -> None:
+    """Write one answer key as JSON. Amounts are written as strings, so they stay exact."""
+    Path(path).write_text(key.model_dump_json(indent=2) + "\n", encoding="utf-8")

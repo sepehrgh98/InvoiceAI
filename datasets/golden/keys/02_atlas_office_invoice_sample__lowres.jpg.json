@@ -1,0 +1,42 @@
+{
+  "file": "02_atlas_office_invoice_sample__lowres.jpg",
+  "expected_status": "approved",
+  "note": "damage: low resolution (50% size, JPEG quality 30)",
+  "vendor_name": "Atlas Office Supply Co.",
+  "invoice_number": "AOS-77109",
+  "invoice_date": "2026-07-22",
+  "due_date": null,
+  "currency": "USD",
+  "subtotal": "1450.00",
+  "taxes": [
+    {
+      "label": "Sales tax",
+      "rate": "8.25",
+      "amount": "119.63"
+    }
+  ],
+  "total": "1569.63",
+  "line_items": [
+    {
+      "item_code": "ST-240",
+      "description": "Ergonomic task chair",
+      "quantity": "5",
+      "unit_price": "180.00",
+      "amount": "900.00"
+    },
+    {
+      "item_code": "DS-118",
+      "description": "Height-adjustable desk stand",
+      "quantity": "2",
+      "unit_price": "210.00",
+      "amount": "420.00"
+    },
+    {
+      "item_code": "CB-025",
+      "description": "USB-C cable bundle",
+      "quantity": "5",
+      "unit_price": "26.00",
+      "amount": "130.00"
+    }
+  ]
+}

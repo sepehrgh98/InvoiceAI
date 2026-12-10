@@ -1,0 +1,20 @@
+{
+  "file": "04_nordlicht_labs_invoice_sample__lowres.jpg",
+  "expected_status": "approved",
+  "note": "damage: low resolution (50% size, JPEG quality 30)",
+  "vendor_name": "Nordlicht Labs GmbH",
+  "invoice_number": "NL-40851",
+  "invoice_date": "2026-07-30",
+  "due_date": null,
+  "currency": "EUR",
+  "subtotal": "980.00",
+  "taxes": [
+    {
+      "label": "VAT",
+      "rate": "20",
+      "amount": "196.00"
+    }
+  ],
+  "total": "1176.00",
+  "line_items": []
+}
