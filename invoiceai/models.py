@@ -6,6 +6,7 @@ everything else. Keys that only code fills are marked `SkipJsonSchema`, so they
 are left out of the JSON schema sent to the model.
 """
 
+from collections.abc import Iterator
 from datetime import date
 from decimal import Decimal
 from enum import Enum
@@ -137,3 +138,17 @@ class Invoice(Strict):
     reviewed: SkipJsonSchema[bool] = False
     issues: SkipJsonSchema[list[Issue]] = []
     meta: SkipJsonSchema[Meta] = Meta()
+
+    def fields(self) -> Iterator[tuple[str, Field]]:
+        """Every Field in the invoice with its path, e.g. ("taxes[0].amount", field).
+
+        Header fields first, then each tax row, then each line-item row.
+        """
+        for name in ("vendor_name", "invoice_number", "invoice_date", "due_date", "currency", "subtotal", "total"):
+            yield name, getattr(self, name)
+        for index, tax in enumerate(self.taxes.items):
+            for name in ("label", "rate", "amount"):
+                yield f"taxes[{index}].{name}", getattr(tax, name)
+        for index, item in enumerate(self.line_items.items):
+            for name in ("description", "quantity", "unit_price", "amount"):
+                yield f"line_items[{index}].{name}", getattr(item, name)

@@ -185,3 +185,16 @@ def test_rows_build_from_python():
     assert taxes.items[0].rate.value == Decimal("19")
     assert empty.items == []
     assert LineItem.model_fields.keys() == {"description", "quantity", "unit_price", "amount"}
+
+
+def test_fields_lists_every_field_with_its_path():
+    invoice = Invoice.model_validate(model_reply())
+
+    paths = [path for path, _ in invoice.fields()]
+
+    assert paths == [
+        "vendor_name", "invoice_number", "invoice_date", "due_date", "currency", "subtotal", "total",
+        "taxes[0].label", "taxes[0].rate", "taxes[0].amount",
+        "line_items[0].description", "line_items[0].quantity", "line_items[0].unit_price", "line_items[0].amount",
+    ]
+    assert dict(invoice.fields())["taxes[0].rate"].raw == "8.25%"
