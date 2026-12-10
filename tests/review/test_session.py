@@ -94,7 +94,7 @@ def test_typed_value_is_converted_and_retried_until_certain(tmp_path):
     result = approved(tmp_path)
     assert result.invoice_date.raw == "22.07.2026"
     assert result.invoice_date.value == date(2026, 7, 22)
-    assert "  Could not read '03/04/2026' with certainty. Try again." in printed
+    assert "  '03/04/2026' is unclear: it could be day/month or month/day. Check the date on the invoice and type it. Try again." in printed
     assert corrections(tmp_path)[0]["chosen"] == "typed"
 
 

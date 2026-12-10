@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from invoiceai.adapters.json_writer import READINGS_LOG
+from invoiceai.core.checks.fields import explain_unclear
 from invoiceai.core.normalize import normalize_invoice
 from invoiceai.models import Confidence, Field, Invoice, State, Status
 from invoiceai.ports import Check
@@ -123,7 +124,7 @@ class ReviewSession:
             field.value = dict(normalize_invoice(invoice).fields())[field_path].value
             if field.value is not None:
                 return
-            self.say(f"  Could not read '{field.raw}' with certainty. Try again.")
+            self.say(f"  {explain_unclear(field_path, field.raw)} Try again.")
 
     def _choose(self, count: int, allow_typing: bool):
         """Return 1..count, "typed", or raise Skip. Asks again on any other answer."""

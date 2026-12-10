@@ -1,5 +1,7 @@
 """Checks that every field is usable: unreadable, required fields, ambiguous format."""
 
+import re
+
 from invoiceai.core.normalize import normalize_invoice
 from invoiceai.models import Invoice, Issue, State
 
@@ -50,11 +52,28 @@ class AmbiguousFormat:
         issues = []
         for (path, field), (_, converted) in zip(invoice.fields(), fresh.fields()):
             if field.state is State.FOUND and converted.value is None:
-                issues.append(Issue(field=path, reason=_reason(field.raw)))
+                issues.append(Issue(field=path, reason=explain_unclear(path, field.raw)))
         return issues
 
 
-def _reason(raw: str | None) -> str:
+DATE_FIELDS = ("invoice_date", "due_date")
+ONE_MARK_THOUSANDS = re.compile(r"^\D*(\d{1,3})([.,])(\d{3})\D*$")  # e.g. ¥30,600 or 1.234
+
+
+def explain_unclear(path: str, raw: str | None) -> str:
+    """Why this printed text has no certain value, and what the reviewer should check."""
     if raw is None:
-        return "Marked found, but no text was copied."
-    return f"Could not convert '{raw}' with certainty."
+        return "Marked found, but no text was copied. Check the invoice and type the value."
+    name = path.rsplit(".", 1)[-1]
+    if name in DATE_FIELDS:
+        return f"'{raw}' is unclear: it could be day/month or month/day. Check the date on the invoice and type it."
+    if name == "currency":
+        return f"'{raw}' is unclear: this symbol is used by more than one currency. Check the invoice and type the 3-letter code."
+    one_mark = ONE_MARK_THOUSANDS.match(raw)
+    if one_mark:
+        whole, mark, rest = one_mark.groups()
+        return (
+            f"'{raw}' is unclear: the '{mark}' could separate thousands ({whole}{rest}) or be a decimal point "
+            f"({whole}.{rest}). Check the invoice and type the number without separators."
+        )
+    return f"'{raw}' could not be read as a number. Check the invoice and type it."
