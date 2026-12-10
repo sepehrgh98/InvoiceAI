@@ -138,19 +138,17 @@ Fields: `vendor_name`, `invoice_number`, `invoice_date`, `due_date`, `currency`,
 
 The model never sees `value`, `confidence`, `status`, `issues` or `meta`: they are hidden from the schema it receives, and a reply that fills them is rejected.
 
-## Results on the samples
+## Outputs on the sample invoices
 
-All three samples are **approved with every field `high` and no issues**, as expected. Every value was checked by hand against the printed invoices. Results are committed in [outputs/approved/](outputs/approved/); each model's raw reading is in [outputs/readings.jsonl](outputs/readings.jsonl).
+The JSON output for each sample invoice from the brief. All three are approved, with every field `high` and no issues; every value was checked by hand against the printed invoice.
 
-| Invoice | Total | What it exercises | Cost | Time |
-| --- | --- | --- | --- | --- |
-| Maple Tech (PDF) | $2,816.89 CAD | two taxes incl. QST 9.975%; quantity `4 hrs`; `$` with CAD | $0.030 | 6.8 s |
-| Atlas Office (PNG) | $1,569.63 USD | no due date ("No due date is stated"); item codes; tax rounding 119.625 → 119.63 | $0.029 | 5.1 s |
-| Nordlicht Labs (PDF) | €1,176.00 EUR | no due date; no line items ("not reproduced on this invoice"), so line checks are skipped | $0.026 | 3.5 s |
+| Invoice | JSON output | Total | What it exercises |
+| --- | --- | --- | --- |
+| Maple Tech (PDF) | [01_maple_tech_invoice_sample.pdf.json](outputs/approved/01_maple_tech_invoice_sample.pdf.json) | $2,816.89 CAD | two taxes incl. QST 9.975%; quantity `4 hrs`; `$` with CAD |
+| Atlas Office (PNG) | [02_atlas_office_invoice_sample.png.json](outputs/approved/02_atlas_office_invoice_sample.png.json) | $1,569.63 USD | no due date; item codes; tax rounding 119.625 → 119.63 |
+| Nordlicht Labs (PDF) | [04_nordlicht_labs_invoice_sample.pdf.json](outputs/approved/04_nordlicht_labs_invoice_sample.pdf.json) | €1,176.00 EUR | no due date; no line items, so line checks are skipped |
 
-About **3 cents and 3.5–7 seconds per invoice**; Sonnet is about 95% of the cost. The two reads run in parallel, so an invoice takes as long as the slower model.
-
-The failure path was also exercised for real: a run with an account that had no API credit sent all three invoices to `needs_review` with the API error as the issue, and the batch continued.
+Each model's raw reading is logged in [outputs/readings.jsonl](outputs/readings.jsonl). The failure path was also exercised for real: a run with no API credit sent all three invoices to `needs_review` with the API error as the issue, and the batch continued.
 
 ## Limitations
 
