@@ -1,0 +1,21 @@
+# Reference (Phase 1): two models read in parallel and are compared field by field.
+reader:
+  type: claude
+  model: claude-sonnet-5-5
+
+checker:
+  type: claude
+  model: claude-haiku-5-5
+
+checks:
+  - unreadable
+  - required_fields
+  - ambiguous_format
+  - line_math
+  - line_sum
+  - tax_math
+  - total
+  - dates
+  - currency_match
+
+output_dir: results/runs/  # replaced per run by the eval runner
