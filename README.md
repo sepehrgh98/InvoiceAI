@@ -150,14 +150,67 @@ The JSON output for each sample invoice from the brief. All three are approved, 
 
 Each model's raw reading is logged in [outputs/readings.jsonl](outputs/readings.jsonl). The failure path was also exercised for real: a run with no API credit sent all three invoices to `needs_review` with the API error as the issue, and the batch continued.
 
+## Evaluation
+
+### What I measured
+
+Two questions: **did the models read the fields right**, and **did the system send the right invoices to a human?** The second one matters more. The worst outcome is an invoice approved with a wrong value, so the headline metric is the **approved-but-wrong rate**, and the target is zero. Full design: [docs/eval-design.md](docs/eval-design.md).
+
+### The data
+
+| Set | How it was made | Invoices |
+| --- | --- | --- |
+| Golden | The 3 real samples + 12 damaged copies (blur, tilt, noise, low resolution) + 3 copies with one printed number changed. Keys written by hand. | 18, run 3 times |
+| Silver | An LLM from a different provider than the models under test wrote invoice specs; code rendered them, so the keys are exact. 25 tricky but correct, 15 with one planted mistake. 10 of 40 audited by hand, 0 rejected. | 40 (10 dev / 30 test) |
+
+### Results
+
+"Alone" rows replay that model's own reading from the same run through the same checks, without the second model. Automation is below 100% by design: the broken invoices must go to review.
+
+**Golden (18 real invoices × 3 runs)**
+
+| Setup | Approved but wrong | Recall | False alarms | Automation | Field precision | $ / invoice | s / invoice |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Sonnet + Haiku (built) | 0% | 100% | 0% | 83.3% | 100% | $0.0272 | 4.3 |
+| Sonnet alone | 0% | 100% | 0% | 83.3% | 100% | $0.0259 | 4.2 |
+| Haiku alone | 0% | 100% | 0% | 83.3% | 100% | $0.0013 | 2.9 |
+<!-- local model rows go here -->
+
+**Silver test (30 generated invoices)**
+
+| Setup | Approved but wrong | Recall | False alarms | Automation | Field precision | $ / invoice | s / invoice |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Sonnet + Haiku (built) | 0% | 100% | 5.3% (1 of 19) | 60.0% | 100% | $0.0311 | 5.2 |
+| Sonnet alone | 0% | 100% | 5.3% (1 of 19) | 60.0% | 100% | $0.0295 | 5.2 |
+| Haiku alone | 0% | 100% | 5.3% (1 of 19) | 60.0% | 100% | $0.0015 | 3.6 |
+<!-- local model rows go here -->
+
+Per-field accuracy, every error and the dataset notes: [results/report.md](results/report.md).
+
+### What I learned
+
+1. **The safety goal held.** Nothing was approved with a wrong value, and every broken invoice was caught, in every setup.
+2. **The second model did not pay off on this data.** Haiku alone matched the two-model design exactly, at about 1/20 of the cost ($0.0015 vs $0.031 per silver invoice) and faster. The math checks caught every planted mistake on their own.
+3. **That says more about the data than about the idea.** The models almost never misread anything. The second model is there to catch random misreads on hard documents, and this data had none. Proving or disproving its value needs messier real invoices.
+4. **The eval found a real bug.** A correct yen invoice went to review because `¥30,600` matches the "`1,234` is ambiguous" rule, which does not know that yen has no decimals. The unit tests did not catch it; the eval did. The fix is currency-aware number parsing.
+
 ## Limitations
 
+### The system
+
 - **Shared mistakes.** If both models misread the same character the same way and the numbers still add up, nothing catches it. Using two different models reduces this; it does not remove it.
-- **Three samples are not an evaluation.** They show the pipeline works end to end, not how accurate it is. Accuracy and the correctness of the review flag need a labelled dataset (Phase 2).
+- **Zero-decimal currencies.** Amounts such as `¥30,600` are flagged as ambiguous, because the `1,234` rule does not know the currency (found by the evaluation).
 - **Formats.** Dates: ISO, dotted (always day first), slash/dash only when the order is certain, English month names, four-digit years. Currency: a fixed list of common ISO codes; `$` and `¥` alone are treated as ambiguous.
 - **Rules not covered.** Compound taxes (tax on tax); a tax-plausibility check (needs the vendor's country); `US$` vs `C$` both count as "a dollar" in the currency check.
-- **Scope.** Only the requested fields plus item codes; references such as service order numbers (Nordlicht `SO-9927`) are not extracted. Multi-page documents are sent in one call. No OCR fallback.
+- **Scope.** Only the requested fields plus item codes; references such as service order numbers (Nordlicht `SO-9927`) are not extracted. Multi-page documents are sent in one call. The OCR reader is built but was not evaluated.
 - **Review** is a terminal command, and it cannot fix an invoice when no model produced a reading (the file has to be fixed and run again).
+
+### The evaluation
+
+- **Small numbers.** One miss in 18 golden invoices is already 6%. The results show direction, not precise rates.
+- **Silver may be easier than real invoices.** The invoices are clean renders of model-written content, and 19 of the 40 share the same invoice date. Golden is reported separately for this reason.
+- **Not hard enough.** Even the damaged golden copies did not make the models misread, so the value of the second model could not be measured.
+- **Not fully blind.** The golden labels and the silver dev set were seen while building.
 
 ## Next steps
 
