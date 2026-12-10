@@ -5,6 +5,7 @@ Extracts key fields from invoice PDFs and images into structured JSON, and says 
 Two Claude models read each invoice independently. Plain Python then converts their text to typed values, compares the two readings, checks the numbers and dates, and decides: **approved**, or **needs review** with every doubtful field marked and explained. A small review command lets a person resolve those fields.
 
 - Design: [docs/design.md](docs/design.md)
+- Evaluation design (Phase 2): [docs/eval-design.md](docs/eval-design.md)
 - Every design decision and its reason: [docs/decisions.md](docs/decisions.md)
 
 ## Quick start
