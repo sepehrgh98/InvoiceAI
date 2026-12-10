@@ -151,6 +151,8 @@ The JSON output for each sample invoice from the brief. All three are approved, 
 
 Each model's raw reading is logged in [outputs/readings.jsonl](outputs/readings.jsonl). The failure path was also exercised for real: a run with no API credit sent all three invoices to `needs_review` with the API error as the issue, and the batch continued.
 
+**Human review, tested by hand.** `invoiceai review` was run on two broken silver invoices from the test run. B02 (subtotal 7,250.00, lines add up to 7,230.00): the reviewer typed 7,230.00, the checks ran again and passed, and the invoice moved to approved with `reviewed: true`; `corrections.jsonl` logged both readings, the choice and the result. B12 (due date before the invoice date) was left in the queue.
+
 ## Evaluation
 
 ### What I measured
@@ -235,7 +237,7 @@ Haiku alone gives the same safety and automation at 1/20 of the cost. The local 
 - **Strict text scoring.** A text field counts as wrong unless it matches the key exactly after normalization, so a harmless variant such as `HST (13%)` for `HST` counts as an error. This overstates some errors: 4 of Qwen's 5 wrong approvals are this kind.
 - **Results are tied to model versions.** Claude models do not accept a temperature setting, and providers update their models. Three identical golden runs show stability today, not a guarantee; the eval has to be rerun (one command) whenever a model changes.
 - **Scope.** Only the requested fields plus item codes; references such as service order numbers (Nordlicht `SO-9927`) are not extracted. Multi-page documents are sent in one call. The OCR reader is built but was not evaluated.
-- **Review** is a terminal command, and it cannot fix an invoice when no model produced a reading (the file has to be fixed and run again). With more time I would build a small web UI that shows the page image next to the two readings.
+- **Review** is a terminal command, and it cannot fix an invoice when no model produced a reading (the file has to be fixed and run again). There is no "reject / send back to the vendor" option: a reviewer can only take a reading, type a value or skip, so fixing a vendor's mistake (as in B02) makes the approved record differ from the printed invoice. With more time I would build a small web UI that shows the page image next to the two readings.
 
 ## Next steps
 
