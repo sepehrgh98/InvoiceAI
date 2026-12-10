@@ -1,4 +1,4 @@
-"""Command line: `invoiceai run <files or folders>`."""
+"""Command line: `invoiceai run <files or folders>` and `invoiceai review`."""
 
 import argparse
 import sys
@@ -8,8 +8,10 @@ import yaml
 from dotenv import load_dotenv
 
 from invoiceai.adapters.loaders import IMAGE_SUFFIXES
+from invoiceai.core.checks import CHECKS
 from invoiceai.models import Status
 from invoiceai.pipeline import build_pipeline
+from invoiceai.review.session import ReviewSession
 
 SUPPORTED_SUFFIXES = {".pdf"} | IMAGE_SUFFIXES
 
@@ -20,10 +22,16 @@ def main(argv: list[str] | None = None) -> int:
     run = commands.add_parser("run", help="Extract invoices and save each result to approved/ or needs_review/.")
     run.add_argument("paths", nargs="+", type=Path, help="Invoice files, or folders of invoices.")
     run.add_argument("--config", type=Path, default=Path("config.yaml"), help="Config file (default: config.yaml).")
+    review = commands.add_parser("review", help="Work through needs_review/: pick a reading or type each flagged value.")
+    review.add_argument("--config", type=Path, default=Path("config.yaml"), help="Config file (default: config.yaml).")
     args = parser.parse_args(argv)
 
-    load_dotenv()  # ANTHROPIC_API_KEY from .env, if present
     config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    if args.command == "review":
+        checks = [CHECKS[name]() for name in config["checks"]]
+        ReviewSession(Path(config["output_dir"]), checks).run()
+        return 0
+    load_dotenv()  # ANTHROPIC_API_KEY from .env, if present
     return run_files(build_pipeline(config), collect_files(args.paths))
 
 
