@@ -1,0 +1,47 @@
+{
+  "file": "01_maple_tech_invoice_sample.pdf",
+  "expected_status": "approved",
+  "note": "",
+  "vendor_name": "MAPLE TECH SOLUTIONS INC.",
+  "invoice_number": "INV-2026-0842",
+  "invoice_date": "2026-07-15",
+  "due_date": "2026-08-14",
+  "currency": "CAD",
+  "subtotal": "2450.00",
+  "taxes": [
+    {
+      "label": "GST",
+      "rate": "5",
+      "amount": "122.50"
+    },
+    {
+      "label": "QST",
+      "rate": "9.975",
+      "amount": "244.39"
+    }
+  ],
+  "total": "2816.89",
+  "line_items": [
+    {
+      "item_code": null,
+      "description": "AI workstation setup and configuration",
+      "quantity": "1",
+      "unit_price": "1650.00",
+      "amount": "1650.00"
+    },
+    {
+      "item_code": null,
+      "description": "Secure data migration service",
+      "quantity": "4",
+      "unit_price": "150.00",
+      "amount": "600.00"
+    },
+    {
+      "item_code": null,
+      "description": "Priority support package",
+      "quantity": "1",
+      "unit_price": "200.00",
+      "amount": "200.00"
+    }
+  ]
+}
