@@ -1,0 +1,17 @@
+# One local model alone, run on silver dev only: its real speed without a second model sharing the GPU.
+reader:
+  type: ollama
+  model: gemma3:12b
+
+checks:
+  - unreadable
+  - required_fields
+  - ambiguous_format
+  - line_math
+  - line_sum
+  - tax_math
+  - total
+  - dates
+  - currency_match
+
+output_dir: results/runs/  # replaced per run by the eval runner

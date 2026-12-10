@@ -1,8 +1,8 @@
 # InvoiceAI evaluation report
 
-Split: **test**. Setup: **reference** (two models read in parallel and are compared field by field). Generated 2026-12-10 from `results/runs/reference/` by `invoiceai-eval report`.
+Split: **test**. Setups: **reference**. Generated 2026-12-10 from `results/runs/` by `invoiceai-eval report`.
 
-Rows: **Reference** is the pipeline as built. **<model> alone** replays that model's own readings from the same run in single-reader mode (same readings, no second model, no extra API call). A field is right, wrong, or sent to a human (left empty on purpose; not counted as wrong). Golden values are the mean over its runs, with the min–max range when the runs differ.
+Rows: **<setup> (both models)** is a setup as built: two models read in parallel and are compared field by field (**reference** is Sonnet + Haiku, the pipeline as delivered). **<model> alone** replays that model's own readings from the same run in single-reader mode (same readings, no second model, no extra call). **<model> solo run** is a real run with that model alone (dev only, to measure speed). A field is right, wrong, or sent to a human (left empty on purpose; not counted as wrong). Golden values are the mean over its runs, with the min–max range when the runs differ.
 
 ## 1. Summary
 
@@ -10,7 +10,7 @@ Rows: **Reference** is the pipeline as built. **<model> alone** replays that mod
 
 | Row | Approved but wrong | Recall | Precision | False alarms | Automation | F1 | Field precision | Field coverage | Field accuracy | Line-item F1 | $ / invoice | s / invoice |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Reference | 0.0% | 100.0% | 100.0% | 0.0% | 83.3% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | $0.0272 ($0.0272–$0.0272) | 4.3 (4.3–4.4) |
+| reference (both models) | 0.0% | 100.0% | 100.0% | 0.0% | 83.3% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | $0.0272 ($0.0272–$0.0272) | 4.3 (4.3–4.4) |
 | claude-sonnet-5-5 alone | 0.0% | 100.0% | 100.0% | 0.0% | 83.3% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | $0.0259 ($0.0259–$0.0259) | 4.2 (4.2–4.3) |
 | claude-haiku-5-5 alone | 0.0% | 100.0% | 100.0% | 0.0% | 83.3% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | $0.0013 ($0.0013–$0.0013) | 2.9 (2.8–3.0) |
 
@@ -25,7 +25,7 @@ Each model's own reading (component eval, all runs together):
 
 | Row | Approved but wrong | Recall | Precision | False alarms | Automation | F1 | Field precision | Field coverage | Field accuracy | Line-item F1 | $ / invoice | s / invoice |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Reference | 0.0% | 100.0% | 91.7% | 5.3% | 60.0% | 95.7% | 100.0% | 98.6% | 98.6% | 97.7% | $0.0311 | 5.2 |
+| reference (both models) | 0.0% | 100.0% | 91.7% | 5.3% | 60.0% | 95.7% | 100.0% | 98.6% | 98.6% | 97.7% | $0.0311 | 5.2 |
 | claude-sonnet-5-5 alone | 0.0% | 100.0% | 91.7% | 5.3% | 60.0% | 95.7% | 100.0% | 98.6% | 98.6% | 97.7% | $0.0295 | 5.2 |
 | claude-haiku-5-5 alone | 0.0% | 100.0% | 91.7% | 5.3% | 60.0% | 95.7% | 100.0% | 98.6% | 98.6% | 97.7% | $0.0015 | 3.6 |
 
@@ -38,11 +38,11 @@ Each model's own reading (component eval, all runs together):
 
 ## 2. Per-field accuracy
 
-Share of fields right. Reference is the final output; the other columns are each model's own reading.
+Share of fields right. '(both models)' is a setup's final output; the other columns are each model's own reading.
 
 ### Golden (real invoices)
 
-| Field | Reference | claude-sonnet-5-5 reading | claude-haiku-5-5 reading |
+| Field | reference (both models) | claude-sonnet-5-5 reading | claude-haiku-5-5 reading |
 | --- | --- | --- | --- |
 | vendor_name | 100.0% | 100.0% | 100.0% |
 | invoice_number | 100.0% | 100.0% | 100.0% |
@@ -62,7 +62,7 @@ Share of fields right. Reference is the final output; the other columns are each
 
 ### Silver test
 
-| Field | Reference | claude-sonnet-5-5 reading | claude-haiku-5-5 reading |
+| Field | reference (both models) | claude-sonnet-5-5 reading | claude-haiku-5-5 reading |
 | --- | --- | --- | --- |
 | vendor_name | 96.7% | 100.0% | 100.0% |
 | invoice_number | 96.7% | 100.0% | 100.0% |
@@ -92,7 +92,7 @@ No errors.
 
 | Row | Run | Invoice | Field | Expected | Actual | Reason |
 | --- | --- | --- | --- | --- | --- | --- |
-| Reference | 1 | A05.pdf | (invoice) | approved | needs_review | false alarm: Could not convert '¥30,600' with certainty. / Could not convert '¥33,660' with certainty. / Could not convert '¥3,060' with certainty. / Could not convert '¥2,150' with certainty. / Could not convert '¥12,900' with certainty. / Could not convert '¥2,880' with certainty. / Could not convert '¥11,520' with certainty. / Could not convert '¥2,060' with certainty. / Could not convert '¥6,180' with certainty. |
+| reference (both models) | 1 | A05.pdf | (invoice) | approved | needs_review | false alarm: Could not convert '¥30,600' with certainty. / Could not convert '¥33,660' with certainty. / Could not convert '¥3,060' with certainty. / Could not convert '¥2,150' with certainty. / Could not convert '¥12,900' with certainty. / Could not convert '¥2,880' with certainty. / Could not convert '¥11,520' with certainty. / Could not convert '¥2,060' with certainty. / Could not convert '¥6,180' with certainty. |
 | claude-sonnet-5-5 alone | 1 | A05.pdf | (invoice) | approved | needs_review | false alarm: Could not convert '¥30,600' with certainty. / Could not convert '¥33,660' with certainty. / Could not convert '¥3,060' with certainty. / Could not convert '¥2,150' with certainty. / Could not convert '¥12,900' with certainty. / Could not convert '¥2,880' with certainty. / Could not convert '¥11,520' with certainty. / Could not convert '¥2,060' with certainty. / Could not convert '¥6,180' with certainty. |
 | claude-haiku-5-5 alone | 1 | A05.pdf | (invoice) | approved | needs_review | false alarm: Could not convert '¥30,600' with certainty. / Could not convert '¥33,660' with certainty. / Could not convert '¥3,060' with certainty. / Could not convert '¥2,150' with certainty. / Could not convert '¥12,900' with certainty. / Could not convert '¥2,880' with certainty. / Could not convert '¥11,520' with certainty. / Could not convert '¥2,060' with certainty. / Could not convert '¥6,180' with certainty. |
 
@@ -110,4 +110,5 @@ No errors.
 - Silver invoices are clean renders whose content was written by a model (OpenAI gpt-6.2-sol); they may be easier than real invoices, so golden is reported separately. 19 of the 40 silver invoices share the invoice date 2026-07-22.
 - The golden labels and the silver dev set were seen while building, so they are not fully blind.
 - Yen amounts such as '¥30,600' are read as unclear by the pipeline (decision 20 flags any 1,234 pattern), so the JPY silver invoice is expected to go to review although it is correct.
-- The 'alone' rows replay the reference run's own readings in single-reader mode: same readings, no second model.
+- The 'alone' rows replay a two-model run's own readings in single-reader mode: same readings, no second model.
+- Local models share one GPU: in a two-model local run each reading is slowed by the other, so the 'alone' latency of local models is too high. The solo runs on silver dev measure their real speed.

@@ -1,10 +1,13 @@
 """The report: from the saved runs to results/report.md. Pure computation from files, no API calls.
 
-For every invoice of every run:
+For every setup found in results/runs/ and every invoice of every run:
 
-    Reference           the saved final output, scored against its key
-    <model> alone       that model's logged reading replayed in single-reader mode (ablation.py)
-    component           that model's own reading, normalized and scored (accuracy only)
+    <setup> (both models)   the saved final output, scored against its key
+    <model> alone           that model's logged reading replayed in single-reader mode (ablation.py)
+    component               that model's own reading, normalized and scored (accuracy only)
+
+A setup with only one model (e.g. local-qwen) gives one row, "<model> solo run": it is
+run on dev only, to measure how fast a local model is without a second one sharing the GPU.
 
 Four parts, as in the design: summary, per-field accuracy, error list, dataset notes.
 
@@ -28,11 +31,10 @@ from evaluation.score import DocumentScore, FieldScore, Outcome, score_document,
 from invoiceai.core.checks import CHECKS
 from invoiceai.models import Invoice, Issue, State
 
-SETUP = "reference"
+FIRST = "reference"  # the pipeline as built: listed first
 REPORT = Path("results/report.md")
 DATASETS = {"dev": ("silver-dev",), "test": ("golden", "silver-test")}
 TITLES = {"golden": "Golden (real invoices)", "silver-dev": "Silver dev", "silver-test": "Silver test"}
-REFERENCE = "Reference"
 CAVEATS = (
     "The numbers are small: one miss out of 18 golden invoices is already 6%. Results show direction, not precise rates.",
     "Silver invoices are clean renders whose content was written by a model (OpenAI gpt-6.2-sol); they may be easier than "
@@ -40,7 +42,9 @@ CAVEATS = (
     "The golden labels and the silver dev set were seen while building, so they are not fully blind.",
     "Yen amounts such as '¥30,600' are read as unclear by the pipeline (decision 20 flags any 1,234 pattern), "
     "so the JPY silver invoice is expected to go to review although it is correct.",
-    "The 'alone' rows replay the reference run's own readings in single-reader mode: same readings, no second model.",
+    "The 'alone' rows replay a two-model run's own readings in single-reader mode: same readings, no second model.",
+    "Local models share one GPU: in a two-model local run each reading is slowed by the other, so the 'alone' latency "
+    "of local models is too high. The solo runs on silver dev measure their real speed.",
 )
 
 
@@ -59,6 +63,7 @@ class DatasetResult:
     name: str
     runs: int = 0
     rows: dict[str, list[list[Item]]] = field(default_factory=dict)  # row -> runs -> invoices
+    finals: list[str] = field(default_factory=list)  # rows that are a two-model setup's final output
     readings: dict[str, list[DocumentScore]] = field(default_factory=dict)  # model -> component scores, all runs
     commits: set[str] = field(default_factory=set)
 
@@ -66,32 +71,49 @@ class DatasetResult:
 # --- Loading and scoring ---------------------------------------------------------------
 
 
+def setups_in(results: Path) -> list[str]:
+    names = sorted(path.name for path in results.iterdir() if path.is_dir()) if results.is_dir() else []
+    return sorted(names, key=lambda name: name != FIRST)
+
+
 def evaluate_dataset(name: str, results: Path = RESULTS, golden: Path = GOLDEN, silver: Path = SILVER) -> DatasetResult:
-    """Score every run of one dataset: the reference outputs, the replayed single models, and each reading."""
-    keys = (golden if name == "golden" else silver) / "keys"
+    """Score every run of every setup on one dataset: final outputs, replayed single models, and each reading."""
     result = DatasetResult(name)
-    for run_dir in sorted((results / SETUP / name).glob("run*"), key=lambda path: int(path.name[3:])):
-        result.runs += 1
-        manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
-        result.commits.add(manifest["git_commit"])
-        checks = [CHECKS[check]() for check in manifest["config"]["checks"]]
-        readings = load_readings(run_dir / "readings.jsonl")
-        run_rows: dict[str, list[Item]] = defaultdict(list)
-        for path in sorted(p for folder in OUTPUT_FOLDERS for p in (run_dir / folder).glob("*.json")):
-            file = path.name.removesuffix(".json")
-            key = load_key(keys / f"{file}.json")
-            output = Invoice.model_validate_json(path.read_text(encoding="utf-8"))
-            run_rows[REFERENCE].append(Item(file, result.runs, Measured(score_document(output, key), output.meta.cost_usd, output.meta.latency_ms), output.issues))
-            for model, reading in readings.get(file, {}).items():
-                alone = replay(model, reading, checks)
-                answered = isinstance(reading, Invoice)
-                cost = reading.meta.cost_usd if answered else Decimal("0")
-                latency = reading.meta.latency_ms if answered else 0
-                run_rows[f"{model} alone"].append(Item(file, result.runs, Measured(score_document(alone, key), cost, latency), alone.issues))
-                result.readings.setdefault(model, []).append(score_reading(reading if answered else alone, key))
-        for row, items in run_rows.items():
-            result.rows.setdefault(row, []).append(items)
+    for setup in setups_in(results):
+        run_dirs = sorted((results / setup / name).glob("run*"), key=lambda path: int(path.name[3:]))
+        for number, run_dir in enumerate(run_dirs, start=1):
+            result.runs = max(result.runs, number)
+            for row, items in _score_run(run_dir, number, result, (golden if name == "golden" else silver) / "keys").items():
+                result.rows.setdefault(row, []).append(items)
     return result
+
+
+def _score_run(run_dir: Path, number: int, result: DatasetResult, keys: Path) -> dict[str, list[Item]]:
+    manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
+    result.commits.add(manifest["git_commit"])
+    config = manifest["config"]
+    checks = [CHECKS[check]() for check in config["checks"]]
+    readings = load_readings(run_dir / "readings.jsonl")
+    pair = "checker" in config
+    final = f"{manifest['setup']} (both models)" if pair else f"{config['reader']['model']} solo run"
+    if pair and final not in result.finals:
+        result.finals.append(final)
+    rows: dict[str, list[Item]] = defaultdict(list)
+    for path in sorted(p for folder in OUTPUT_FOLDERS for p in (run_dir / folder).glob("*.json")):
+        file = path.name.removesuffix(".json")
+        key = load_key(keys / f"{file}.json")
+        output = Invoice.model_validate_json(path.read_text(encoding="utf-8"))
+        rows[final].append(Item(file, number, Measured(score_document(output, key), output.meta.cost_usd, output.meta.latency_ms), output.issues))
+        if not pair:
+            continue
+        for model, reading in readings.get(file, {}).items():
+            alone = replay(model, reading, checks)
+            answered = isinstance(reading, Invoice)
+            cost = reading.meta.cost_usd if answered else Decimal("0")
+            latency = reading.meta.latency_ms if answered else 0
+            rows[f"{model} alone"].append(Item(file, number, Measured(score_document(alone, key), cost, latency), alone.issues))
+            result.readings.setdefault(model, []).append(score_reading(reading if answered else alone, key))
+    return rows
 
 
 # --- Formatting --------------------------------------------------------------------------
@@ -155,7 +177,7 @@ def table(header: list[str], rows: list[list[str]]) -> list[str]:
 def summary_section(results: list[DatasetResult]) -> list[str]:
     lines = ["## 1. Summary", ""]
     for result in results:
-        invoices = len(result.rows[REFERENCE][0]) if result.rows else 0
+        invoices = max(len(items) for runs in result.rows.values() for items in runs)
         lines += [f"### {TITLES[result.name]}: {invoices} invoices × {result.runs} run{'s' if result.runs > 1 else ''}", ""]
         header = ["Row"] + [title for _, title in METRICS]
         rows = []
@@ -174,9 +196,9 @@ def summary_section(results: list[DatasetResult]) -> list[str]:
 
 
 def field_section(results: list[DatasetResult]) -> list[str]:
-    lines = ["## 2. Per-field accuracy", "", "Share of fields right. Reference is the final output; the other columns are each model's own reading.", ""]
+    lines = ["## 2. Per-field accuracy", "", "Share of fields right. '(both models)' is a setup's final output; the other columns are each model's own reading.", ""]
     for result in results:
-        columns: dict[str, list[DocumentScore]] = {REFERENCE: [item.measured.score for items in result.rows.get(REFERENCE, []) for item in items]}
+        columns = {final: [item.measured.score for items in result.rows[final] for item in items] for final in result.finals}
         columns |= {f"{model} reading": scores for model, scores in result.readings.items()}
         counts: dict[str, dict[str, list[int]]] = {name: defaultdict(lambda: [0, 0]) for name in columns}
         for name, scores in columns.items():
@@ -209,6 +231,16 @@ def error_section(results: list[DatasetResult]) -> list[str]:
         lines += table(["Row", "Run", "Invoice", "Field", "Expected", "Actual", "Reason"], rows) if rows else ["No errors."]
         lines.append("")
     return lines
+
+
+def solo_section(dev: DatasetResult) -> list[str]:
+    """Local models measured alone on silver dev: their real speed, without a second model sharing the GPU."""
+    solo = {row: runs for row, runs in dev.rows.items() if row.endswith("solo run")}
+    if not solo:
+        return []
+    rows = [[row, show("latency", summarize([item.measured for items in runs for item in items])["latency"])] for row, runs in solo.items()]
+    lines = ["### Speed of each model run alone (silver dev)", ""]
+    return lines + table(["Run", "s / invoice"], rows) + [""]
 
 
 def notes_section(results: list[DatasetResult], golden: Path = GOLDEN, silver: Path = SILVER) -> list[str]:
@@ -253,18 +285,23 @@ def build_report(split: str, results: Path = RESULTS, golden: Path = GOLDEN, sil
     lines = [
         "# InvoiceAI evaluation report",
         "",
-        f"Split: **{split}**. Setup: **{SETUP}** (two models read in parallel and are compared field by field). "
-        f"Generated {date.today().isoformat()} from `results/runs/{SETUP}/` by `invoiceai-eval report`.",
+        f"Split: **{split}**. Setups: **{', '.join(setups_in(results)) or 'none'}**. "
+        f"Generated {date.today().isoformat()} from `results/runs/` by `invoiceai-eval report`.",
         "",
-        "Rows: **Reference** is the pipeline as built. **<model> alone** replays that model's own readings from the same "
-        "run in single-reader mode (same readings, no second model, no extra API call). "
+        "Rows: **<setup> (both models)** is a setup as built: two models read in parallel and are compared field by field "
+        "(**reference** is Sonnet + Haiku, the pipeline as delivered). **<model> alone** replays that model's own readings "
+        "from the same run in single-reader mode (same readings, no second model, no extra call). "
+        "**<model> solo run** is a real run with that model alone (dev only, to measure speed). "
         "A field is right, wrong, or sent to a human (left empty on purpose; not counted as wrong). "
         "Golden values are the mean over its runs, with the min–max range when the runs differ.",
         "",
     ]
     if not datasets:
         return "\n".join(lines + ["No runs found.", ""])
-    lines += summary_section(datasets) + field_section(datasets) + error_section(datasets) + notes_section(datasets, golden, silver)
+    lines += summary_section(datasets)
+    if split == "test":
+        lines += solo_section(evaluate_dataset("silver-dev", results, golden, silver))
+    lines += field_section(datasets) + error_section(datasets) + notes_section(datasets, golden, silver)
     return "\n".join(lines)
 
 

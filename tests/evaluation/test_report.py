@@ -11,7 +11,7 @@ from evaluation.ablation import load_readings, replay
 from evaluation.answer_key import load_key, save_key
 from evaluation.cli import report_command
 from evaluation.metrics import Measured, f1, flag_metrics, line_metrics, ratio, summarize
-from evaluation.report import build_report, evaluate_dataset, field_group, show_runs
+from evaluation.report import build_report, evaluate_dataset, field_group, setups_in, show_runs
 from evaluation.run import Job, jobs_for, load_setup, run_setup
 from evaluation.score import DocumentScore, FieldScore, Outcome, score_reading
 from invoiceai.adapters.json_writer import JsonFileWriter
@@ -140,6 +140,7 @@ def run_folder(tmp_path):
     (golden / "files").mkdir(parents=True)
     (golden / "keys").mkdir()
     (silver / "files").mkdir(parents=True)
+    (silver / "keys").mkdir()
     (silver / "split.json").write_text(json.dumps({"dev": [], "test": [], "audit_round": 1}))
     for name in ("g1.png", "g2.png"):
         (golden / "files" / name).write_bytes(b"x")
@@ -148,20 +149,23 @@ def run_folder(tmp_path):
             key = key.model_copy(update={"total": Decimal("1600.00")})
         save_key(key, golden / "keys" / f"{name}.json")
 
-    def build(config: dict) -> Pipeline:
-        return Pipeline(
-            reader=FakeReader("sonnet", atlas_reply()),
-            checker=FakeReader("haiku", atlas_reply()),
-            checks=[CHECKS[name]() for name in config["checks"]],
-            writer=JsonFileWriter(Path(config["output_dir"])),
-            load=fake_load,
-        )
-
     [golden_job, _] = jobs_for("test", golden, silver)
     jobs = [Job(golden_job.dataset, golden_job.files, runs=1)]
     results = tmp_path / "results"
-    run_setup("reference", load_setup("reference"), jobs, results, build, say=lambda line: None)
+    run_setup("reference", load_setup("reference"), jobs, results, fake_build, say=lambda line: None)
     return results, golden, silver
+
+
+def fake_build(config: dict) -> Pipeline:
+    """Fake readers named after the setup's own models, all reading Atlas."""
+    checker = FakeReader(config["checker"]["model"], atlas_reply()) if "checker" in config else None
+    return Pipeline(
+        reader=FakeReader(config["reader"]["model"], atlas_reply()),
+        checker=checker,
+        checks=[CHECKS[name]() for name in config["checks"]],
+        writer=JsonFileWriter(Path(config["output_dir"])),
+        load=fake_load,
+    )
 
 
 def test_every_row_is_scored(run_folder):
@@ -169,9 +173,9 @@ def test_every_row_is_scored(run_folder):
 
     result = evaluate_dataset("golden", results, golden, silver)
 
-    assert list(result.rows) == ["Reference", "sonnet alone", "haiku alone"]
-    assert [item.file for item in result.rows["Reference"][0]] == ["g1.png", "g2.png"]
-    assert sorted(result.readings) == ["haiku", "sonnet"]
+    assert list(result.rows) == ["reference (both models)", "claude-sonnet-5-5 alone", "claude-haiku-5-5 alone"]
+    assert [item.file for item in result.rows["reference (both models)"][0]] == ["g1.png", "g2.png"]
+    assert sorted(result.readings) == ["claude-haiku-5-5", "claude-sonnet-5-5"]
 
 
 def test_report_has_four_parts_and_the_error(run_folder):
@@ -181,9 +185,9 @@ def test_report_has_four_parts_and_the_error(run_folder):
 
     for part in ("## 1. Summary", "## 2. Per-field accuracy", "## 3. Error list", "## 4. Dataset notes"):
         assert part in report
-    assert "| Reference | 1 | g2.png | (invoice) | approved | approved | approved but needed a human |" in report
-    assert "| Reference | 1 | g2.png | total | 1600.00 | 1569.63 | no check flagged it |" in report
-    assert "| Reference | 50.0% |" in report  # 1 of 2 approved invoices was wrong
+    assert "| reference (both models) | 1 | g2.png | (invoice) | approved | approved | approved but needed a human |" in report
+    assert "| reference (both models) | 1 | g2.png | total | 1600.00 | 1569.63 | no check flagged it |" in report
+    assert "| reference (both models) | 50.0% |" in report  # 1 of 2 approved invoices was wrong
 
 
 def test_report_without_runs(tmp_path):
@@ -203,3 +207,26 @@ def test_formatting():
     assert show_runs("recall", [0.5]) == "50.0%"
     assert show_runs("recall", [0.5, 1.0, 1.0]) == "83.3% (50.0%–100.0%)"
     assert show_runs("recall", [None, None]) == "–"
+
+
+def test_every_setup_gets_its_rows_reference_first(run_folder):
+    results, golden, silver = run_folder
+    [golden_job, _] = jobs_for("test", golden, silver)
+    run_setup("local", load_setup("local"), [Job("golden", golden_job.files, runs=1)], results, fake_build, say=lambda line: None)
+
+    result = evaluate_dataset("golden", results, golden, silver)
+
+    assert setups_in(results) == ["reference", "local"]
+    assert result.finals == ["reference (both models)", "local (both models)"]
+    assert "qwen2.5vl:7b alone" in result.rows and "gemma3:12b alone" in result.rows
+
+
+def test_a_solo_run_is_one_row_and_its_speed_is_reported(run_folder):
+    results, golden, silver = run_folder
+    (silver / "files" / "A01.png").write_bytes(b"x")
+    save_key(load_key(ATLAS_KEY).model_copy(update={"file": "A01.png"}), silver / "keys" / "A01.png.json")
+    dev = [Job("silver-dev", [silver / "files" / "A01.png"], runs=1)]
+    run_setup("local-qwen", load_setup("local-qwen"), dev, results, fake_build, say=lambda line: None)
+
+    assert list(evaluate_dataset("silver-dev", results, golden, silver).rows) == ["qwen2.5vl:7b solo run"]
+    assert "| qwen2.5vl:7b solo run | 0.0 |" in build_report("test", results, golden, silver)  # fakes take 10 ms

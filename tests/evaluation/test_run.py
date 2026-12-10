@@ -111,9 +111,18 @@ def test_the_reference_setup_is_the_main_config(monkeypatch):
     main_config = yaml.safe_load(Path("config.yaml").read_text())
     reference = load_setup("reference")
 
-    assert setup_names() == ["reference"]
+    assert setup_names() == ["local", "local-gemma", "local-qwen", "reference"]
     assert {key: reference[key] for key in ("reader", "checker", "checks")} == {key: main_config[key] for key in ("reader", "checker", "checks")}
     assert build_pipeline(reference).checker.model == "claude-haiku-5-5"
+
+
+def test_local_setups_use_the_same_checks():
+    reference = load_setup("reference")
+    pair, qwen, gemma = load_setup("local"), load_setup("local-qwen"), load_setup("local-gemma")
+
+    assert (pair["reader"]["model"], pair["checker"]["model"]) == ("qwen2.5vl:7b", "gemma3:12b")
+    assert "checker" not in qwen and "checker" not in gemma
+    assert pair["checks"] == qwen["checks"] == gemma["checks"] == reference["checks"]
 
 
 def test_unknown_setup():
