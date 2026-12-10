@@ -19,7 +19,7 @@ The design is **ports and adapters** (hexagonal architecture). The core is pure,
 | Port | Takes and returns | Phase 1 adapters | Later adapters |
 | --- | --- | --- | --- |
 | Loader | A file path in, a list of page images out | PdfLoader (renders at 200 DPI), ImageLoader | Multi-page TIFF, email attachments |
-| Reader | Page images in, one Reading out | ClaudeReader, used twice: Sonnet 5.5 as reader, Haiku 5.5 as checker | OllamaReader (option E), OcrLlmReader (option B) |
+| Reader | Page images in, one Invoice out (raises ReaderError on failure) | ClaudeReader, used twice: Sonnet 5.5 as reader, Haiku 5.5 as checker; OllamaReader for a local model (option E) | OcrLlmReader (option B), other providers |
 | Writer | A final result in, saved somewhere | JsonFileWriter | Review queue, database |
 
 **Core** (no I/O, no model calls, fully unit-tested):
@@ -252,7 +252,7 @@ The build order is inside-out: the pure core first, with unit tests and no API c
 | 5 | Checks | `core/checks/`: unreadable, required fields, ambiguous format, line math, line sum, tax math, total, dates, currency match |
 | 6 | Decide | `core/decide.py`: confidence per field, issues list, status |
 | 7 | Loaders | `adapters/loaders.py`: PdfLoader (pypdfium2, 200 DPI), ImageLoader, choice by file extension |
-| 8 | Claude reader | `adapters/claude_reader.py`, `prompts/extract.md`: structured output, temperature 0, network retries, latency, tokens and cost |
+| 8 | Readers | `adapters/vlm.py` (shared prompt, schema, reply parsing, cost), `adapters/claude_reader.py`, `adapters/ollama_reader.py`, `prompts/extract.md`: structured output, network retries, latency, tokens and cost |
 | 9 | Pipeline and CLI | `pipeline.py` (`build_pipeline(config)`, parallel reader and checker), `adapters/json_writer.py` (approved and needs_review folders), `cli.py` (`invoiceai run`) |
 | 10 | Sample outputs | Run on the 3 samples; commit `outputs/` |
 | 11 | Human review | `invoiceai review`: shows issues and both readings, accepts a choice or a typed value, moves the file, appends to `corrections.jsonl` |
