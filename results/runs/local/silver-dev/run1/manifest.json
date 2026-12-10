@@ -1,0 +1,40 @@
+{
+  "setup": "local",
+  "dataset": "silver-dev",
+  "run": 1,
+  "started": "2026-12-10T17:41:43+00:00",
+  "git_commit": "169fe6f",
+  "files": [
+    "A01.pdf",
+    "A04.png",
+    "A12.png",
+    "A15.pdf",
+    "A19.pdf",
+    "A24.png",
+    "B01.pdf",
+    "B06.png",
+    "B09.pdf",
+    "B14.png"
+  ],
+  "config": {
+    "reader": {
+      "type": "ollama",
+      "model": "qwen2.5vl:7b"
+    },
+    "checker": {
+      "type": "ollama",
+      "model": "gemma3:12b"
+    },
+    "checks": [
+      "unreadable",
+      "required_fields",
+      "ambiguous_format",
+      "line_math",
+      "line_sum",
+      "tax_math",
+      "total",
+      "dates",
+      "currency_match"
+    ]
+  }
+}

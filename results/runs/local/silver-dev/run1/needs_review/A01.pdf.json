@@ -1,0 +1,194 @@
+{
+  "vendor_name": {
+    "raw": "COPPERFOLD COMMERCIAL PRINTING",
+    "state": "found",
+    "value": "COPPERFOLD COMMERCIAL PRINTING",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "CF-260714",
+    "state": "found",
+    "value": "CF-260714",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-07-22",
+    "state": "found",
+    "value": "2026-07-22",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-08-21",
+    "state": "found",
+    "value": "2026-08-21",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "CAD",
+    "state": "found",
+    "value": "CAD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$822.50",
+    "state": "found",
+    "value": "822.50",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "found",
+    "items": [
+      {
+        "label": {
+          "raw": "HST (13%)",
+          "state": "found",
+          "value": "HST (13%)",
+          "confidence": "high"
+        },
+        "rate": {
+          "raw": "13%",
+          "state": "found",
+          "value": "13",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$106.93",
+          "state": "found",
+          "value": "106.93",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "total": {
+    "raw": "$929.43",
+    "state": "found",
+    "value": "929.43",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "PC-46",
+          "state": "found",
+          "value": "PC-46",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "4 × 6 in. full-colour postcards, matte cardstock",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "500",
+          "state": "found",
+          "value": "500",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$0.84",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$420.00",
+          "state": "found",
+          "value": "420.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "BR-TRI",
+          "state": "found",
+          "value": "BR-TRI",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Full-colour tri-fold brochures, satin paper",
+          "state": "found",
+          "value": "Full-colour tri-fold brochures, satin paper",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "250",
+          "state": "found",
+          "value": "250",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$1.35",
+          "state": "found",
+          "value": "1.35",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$337.50",
+          "state": "found",
+          "value": "337.50",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "missing",
+          "state": "missing",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Prepress file check and digital proofs",
+          "state": "found",
+          "value": "Prepress file check and digital proofs",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "1",
+          "state": "found",
+          "value": "1",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$65.00",
+          "state": "found",
+          "value": "65.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$65.00",
+          "state": "found",
+          "value": "65.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "needs_review",
+  "reviewed": false,
+  "issues": [
+    {
+      "field": "line_items[0].description",
+      "reason": "qwen2.5vl:7b read '4 × 6 in. full-colour postcards, matte cardstock', gemma3:12b read '4 x 6 in. full-colour postcards, matte cardstock'."
+    },
+    {
+      "field": "line_items[0].unit_price",
+      "reason": "qwen2.5vl:7b read '$0.84', gemma3:12b read '$0.8'."
+    },
+    {
+      "field": "line_items[2].item_code",
+      "reason": "qwen2.5vl:7b read missing, gemma3:12b read unreadable."
+    }
+  ],
+  "meta": {
+    "models": [
+      "qwen2.5vl:7b",
+      "gemma3:12b"
+    ],
+    "latency_ms": 96119,
+    "cost_usd": "0.00"
+  }
+}

@@ -129,6 +129,8 @@ Values are compared after normalization, never as raw text. The answer key store
 
 ## Setups compared
 
+> **Changed during the build (decisions 38 and 42).** Only the reference was run; "Sonnet alone" and "Haiku alone" come from replaying its logged readings in single-reader mode. The OCR setup was not evaluated. The local setup became two local models (Qwen 2.5-VL 7B + Gemma 3 12B), compared on the 10 dev invoices only. The table below is the original plan.
+
 The Phase 1 design is the reference. Each alternative changes one thing, so a difference in the results can be traced to that change.
 
 | Setup | Readers | What it tests |
@@ -147,7 +149,7 @@ Every setup is a config file (`evaluation/setups/*.yaml`), so adding one needs n
 
 ## Eval run and report
 
-One command, `invoiceai eval`, runs every setup on the chosen split and writes `results/report.md`. Anyone can rerun it and get the same report structure.
+`invoiceai-eval run` runs a setup on the chosen split and `invoiceai-eval report` writes `results/report.md`. Anyone can rerun it and get the same report structure.
 
 The report has four parts:
 
@@ -172,7 +174,7 @@ Evaluation code lives in its own package, `evaluation/`, next to `invoiceai/`, s
 invoiceai/
   adapters/ocr_reader.py     Tesseract text + text-only LLM (new Reader)
   pipeline.py                single-reader mode (config flag)
-  cli.py                     + invoiceai dataset ... / invoiceai eval
+  cli.py                     invoiceai-eval run / report / dataset ... (separate entry point)
 evaluation/
   dataset/
     generate.py              LLM writes silver specs from the case list

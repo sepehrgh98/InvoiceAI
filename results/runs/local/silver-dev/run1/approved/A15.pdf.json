@@ -1,0 +1,63 @@
+{
+  "vendor_name": {
+    "raw": "Thimblefern Medical Uniforms",
+    "state": "found",
+    "value": "Thimblefern Medical Uniforms",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "TMU-260819",
+    "state": "found",
+    "value": "TMU-260819",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-08-19",
+    "state": "found",
+    "value": "2026-08-19",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": null,
+    "state": "missing",
+    "value": null,
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$175.00",
+    "state": "found",
+    "value": "175.00",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "missing",
+    "items": []
+  },
+  "total": {
+    "raw": "$175.00",
+    "state": "found",
+    "value": "175.00",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "missing",
+    "items": []
+  },
+  "status": "approved",
+  "reviewed": false,
+  "issues": [],
+  "meta": {
+    "models": [
+      "qwen2.5vl:7b",
+      "gemma3:12b"
+    ],
+    "latency_ms": 50387,
+    "cost_usd": "0.00"
+  }
+}

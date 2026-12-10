@@ -1,0 +1,174 @@
+{
+  "vendor_name": {
+    "raw": "Laboratoire dentaire Ormemaille",
+    "state": "found",
+    "value": "Laboratoire dentaire Ormemaille",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "ODM-2026-0148",
+    "state": "found",
+    "value": "ODM-2026-0148",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-07-22",
+    "state": "found",
+    "value": "2026-07-22",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-08-21",
+    "state": "found",
+    "value": "2026-08-21",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "CAD",
+    "state": "found",
+    "value": "CAD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$300.00",
+    "state": "found",
+    "value": "300.00",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "found",
+    "items": [
+      {
+        "label": {
+          "raw": "GST (5%)",
+          "state": "found",
+          "value": "GST (5%)",
+          "confidence": "high"
+        },
+        "rate": {
+          "raw": "5%",
+          "state": "found",
+          "value": "5",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$15.00",
+          "state": "found",
+          "value": "15.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "label": {
+          "raw": "QST (9.975%)",
+          "state": "found",
+          "value": "QST (9.975%)",
+          "confidence": "high"
+        },
+        "rate": {
+          "raw": "9.975%",
+          "state": "found",
+          "value": "9.975",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$29.93",
+          "state": "found",
+          "value": "29.93",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "total": {
+    "raw": "$344.93",
+    "state": "found",
+    "value": "344.93",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "DM-120",
+          "state": "found",
+          "value": "DM-120",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Resin dental arch model for in-office display, non-patient-specific",
+          "state": "found",
+          "value": "Resin dental arch model for in-office display, non-patient-specific",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "3",
+          "state": "found",
+          "value": "3",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$80.00",
+          "state": "found",
+          "value": "80.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$240.00",
+          "state": "found",
+          "value": "240.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "missing",
+          "state": "missing",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Lidded storage tray for dental display models",
+          "state": "found",
+          "value": "Lidded storage tray for dental display models",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "4",
+          "state": "found",
+          "value": "4",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$15.00",
+          "state": "found",
+          "value": "15.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$60.00",
+          "state": "found",
+          "value": "60.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "needs_review",
+  "reviewed": false,
+  "issues": [
+    {
+      "field": "line_items[1].item_code",
+      "reason": "qwen2.5vl:7b read missing, gemma3:12b read unreadable."
+    }
+  ],
+  "meta": {
+    "models": [
+      "qwen2.5vl:7b",
+      "gemma3:12b"
+    ],
+    "latency_ms": 78699,
+    "cost_usd": "0.00"
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "vendor_name": {
+    "raw": "Brindlelock Industrial Cleaning",
+    "state": "found",
+    "value": "Brindlelock Industrial Cleaning",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "BIC-2026-0417",
+    "state": "found",
+    "value": "BIC-2026-0417",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-08-19",
+    "state": "found",
+    "value": "2026-08-19",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-08-19",
+    "state": "found",
+    "value": null,
+    "confidence": "low"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$1,512.50",
+    "state": "found",
+    "value": null,
+    "confidence": "low"
+  },
+  "taxes": {
+    "state": "found",
+    "items": [
+      {
+        "label": {
+          "raw": "Sales Tax (7.75%)",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "rate": {
+          "raw": "7.75%",
+          "state": "found",
+          "value": "7.75",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$117.22",
+          "state": "found",
+          "value": "117.22",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "total": {
+    "raw": "$1,629.72",
+    "state": "found",
+    "value": "1629.72",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "FL-120",
+          "state": "found",
+          "value": "FL-120",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Machine shop floor degreasing and scrubber cleaning (crew hours)",
+          "state": "found",
+          "value": "Machine shop floor degreasing and scrubber cleaning (crew hours)",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "8",
+          "state": "found",
+          "value": "8",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$112.50",
+          "state": "found",
+          "value": "112.50",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$900.00",
+          "state": "found",
+          "value": "900.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "DB-210",
+          "state": "found",
+          "value": "DB-210",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Loading dock pressure washing (per bay)",
+          "state": "found",
+          "value": "Loading dock pressure washing (per bay)",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "2",
+          "state": "found",
+          "value": "2",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$245.00",
+          "state": "found",
+          "value": "245.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$490.00",
+          "state": "found",
+          "value": "490.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "missing",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Cleaning of floor drain grates and catch baskets (per drain)",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "5",
+          "state": "found",
+          "value": "5",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$24.50",
+          "state": "found",
+          "value": "24.50",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$122.50",
+          "state": "found",
+          "value": "122.50",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "needs_review",
+  "reviewed": false,
+  "issues": [
+    {
+      "field": "due_date",
+      "reason": "qwen2.5vl:7b read '2026-08-19', gemma3:12b read missing."
+    },
+    {
+      "field": "subtotal",
+      "reason": "qwen2.5vl:7b read '$1,512.50', gemma3:12b read '$1,112.50'."
+    },
+    {
+      "field": "taxes[0].label",
+      "reason": "qwen2.5vl:7b read 'Sales Tax (7.75%)', gemma3:12b read 'Sales Tax'."
+    },
+    {
+      "field": "line_items[2].item_code",
+      "reason": "qwen2.5vl:7b read 'missing', gemma3:12b read 'Cleaning of floor drain grates and catch baskets (per drain)'."
+    },
+    {
+      "field": "line_items[2].description",
+      "reason": "qwen2.5vl:7b read 'Cleaning of floor drain grates and catch baskets (per drain)', gemma3:12b read missing."
+    }
+  ],
+  "meta": {
+    "models": [
+      "qwen2.5vl:7b",
+      "gemma3:12b"
+    ],
+    "latency_ms": 98538,
+    "cost_usd": "0.00"
+  }
+}

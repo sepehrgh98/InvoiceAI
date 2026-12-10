@@ -33,6 +33,7 @@ from invoiceai.models import Invoice, Issue, State
 
 FIRST = "reference"  # the pipeline as built: listed first
 REPORT = Path("results/report.md")
+DEV_REPORT = Path("results/report-dev.md")  # the dev split, kept apart from the test report
 DATASETS = {"dev": ("silver-dev",), "test": ("golden", "silver-test")}
 TITLES = {"golden": "Golden (real invoices)", "silver-dev": "Silver dev", "silver-test": "Silver test"}
 CAVEATS = (
@@ -282,10 +283,11 @@ def build_report(split: str, results: Path = RESULTS, golden: Path = GOLDEN, sil
     """The whole report as Markdown."""
     datasets = [evaluate_dataset(name, results, golden, silver) for name in DATASETS[split]]
     datasets = [result for result in datasets if result.runs]
+    ran = [setup for setup in setups_in(results) if any((results / setup / name).is_dir() for name in DATASETS[split])]
     lines = [
         "# InvoiceAI evaluation report",
         "",
-        f"Split: **{split}**. Setups: **{', '.join(setups_in(results)) or 'none'}**. "
+        f"Split: **{split}**. Setups: **{', '.join(ran) or 'none'}**. "
         f"Generated {date.today().isoformat()} from `results/runs/` by `invoiceai-eval report`.",
         "",
         "Rows: **<setup> (both models)** is a setup as built: two models read in parallel and are compared field by field "

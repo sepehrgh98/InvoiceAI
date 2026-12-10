@@ -40,7 +40,7 @@ Models and checks are set in [config.yaml](config.yaml). Switching a model, usin
 ### 3. Run the tests
 
 ```bash
-pytest                            # 435 tests, no API calls
+pytest                            # 437 tests, no API calls
 ```
 
 ### 4. Reproduce the evaluation
@@ -49,13 +49,14 @@ The datasets and the raw runs are committed, so the report can be rebuilt withou
 
 ```bash
 invoiceai-eval report --split test        # rewrites results/report.md from results/runs/
+invoiceai-eval report --split dev         # the 10 dev invoices, all models: results/report-dev.md
 ```
 
 To run the evaluation again (calls the models):
 
 ```bash
 invoiceai-eval run --split test --setups reference     # golden x3 + silver test, about $2
-invoiceai-eval run --split dev  --setups local-qwen    # local models need Ollama and the model pulled
+invoiceai-eval run --split dev  --setups local         # local models need Ollama and the models pulled
 invoiceai-eval report --split test
 ```
 
@@ -63,7 +64,7 @@ Setups are config files in [evaluation/setups/](evaluation/setups/): `reference`
 
 ### 5. Rebuild the datasets (optional)
 
-Not needed to run anything above. Needs extra tools: Tesseract (`brew install tesseract`), a headless browser (`playwright install chromium`) and `OPENAI_API_KEY` in `.env` for the spec generator.
+Not needed to run anything above. Needs extra tools: Tesseract (`brew install tesseract`), Google Chrome installed (the renderer prints through it with Playwright) and `OPENAI_API_KEY` in `.env` for the spec generator.
 
 ```bash
 python -m evaluation.dataset.degrade      # golden damaged copies
@@ -161,7 +162,7 @@ Two questions: **did the models read the fields right**, and **did the system se
 | Set | How it was made | Invoices |
 | --- | --- | --- |
 | Golden | The 3 real samples + 12 damaged copies (blur, tilt, noise, low resolution) + 3 copies with one printed number changed. Keys written by hand. | 18, run 3 times |
-| Silver | An LLM from a different provider than the models under test wrote invoice specs; code rendered them, so the keys are exact. 25 tricky but correct, 15 with one planted mistake. 10 of 40 audited by hand, 0 rejected. | 40 (10 dev / 30 test) |
+| Silver | OpenAI gpt-6.2-sol (a different provider from the models under test) wrote invoice specs; code rendered them, so the keys are exact. 25 tricky but correct, 15 with one planted mistake. 10 of 40 audited by hand, 0 rejected. | 40 (10 dev / 30 test) |
 
 ### Results
 
@@ -174,7 +175,6 @@ Two questions: **did the models read the fields right**, and **did the system se
 | Sonnet + Haiku (built) | 0% | 100% | 0% | 83.3% | 100% | $0.0272 | 4.3 |
 | Sonnet alone | 0% | 100% | 0% | 83.3% | 100% | $0.0259 | 4.2 |
 | Haiku alone | 0% | 100% | 0% | 83.3% | 100% | $0.0013 | 2.9 |
-<!-- local model rows go here -->
 
 **Silver test (30 generated invoices)**
 
@@ -183,59 +183,70 @@ Two questions: **did the models read the fields right**, and **did the system se
 | Sonnet + Haiku (built) | 0% | 100% | 5.3% (1 of 19) | 60.0% | 100% | $0.0311 | 5.2 |
 | Sonnet alone | 0% | 100% | 5.3% (1 of 19) | 60.0% | 100% | $0.0295 | 5.2 |
 | Haiku alone | 0% | 100% | 5.3% (1 of 19) | 60.0% | 100% | $0.0015 | 3.6 |
-<!-- local model rows go here -->
 
 Per-field accuracy, every error and the dataset notes: [results/report.md](results/report.md).
 
-### What I learned
+**All models, cloud and local (10 silver dev invoices)**
 
-1. **The safety goal held.** Nothing was approved with a wrong value, and every broken invoice was caught, in every setup.
-2. **The second model did not pay off on this data.** Haiku alone matched the two-model design exactly, at about 1/20 of the cost ($0.0015 vs $0.031 per silver invoice) and faster. The math checks caught every planted mistake on their own.
-3. **That says more about the data than about the idea.** The models almost never misread anything. The second model is there to catch random misreads on hard documents, and this data had none. Proving or disproving its value needs messier real invoices.
-4. **The eval found a real bug.** A correct yen invoice went to review because `¥30,600` matches the "`1,234` is ambiguous" rule, which does not know that yen has no decimals. The unit tests did not catch it; the eval did. The fix is currency-aware number parsing.
+The local models were compared on the 10 dev invoices only, not on the full test set: on this laptop (Apple M4 Pro, no dedicated GPU) the local pair takes about 85 s per invoice, so the full test run (84 invoices) would take about 2 hours, beyond the 6-hour time box (see [Limitations](#limitations)). Local = Qwen 2.5-VL 7B (reader) + Gemma 3 12B (checker) through Ollama, same prompt, schema and checks.
+
+| Setup | Approved but wrong | Recall | False alarms | Automation | Field precision | $ / invoice | s / invoice |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Sonnet + Haiku (built) | 0% | 100% | 0% | 60% | 100% | $0.0287 | 4.4 |
+| Sonnet alone | 0% | 100% | 0% | 60% | 100% | $0.0274 | 4.4 |
+| Haiku alone | 0% | 100% | 0% | 60% | 100% | $0.0014 | 2.9 |
+| Qwen + Gemma (local) | 0% | 100% | 50% | 10% | 97.0% | $0 | 84 |
+| Qwen alone | 83% (5 of 6) | 44% | 0% | 60% | 95.5% | $0 | 62* |
+| Gemma alone | 50% (1 of 2) | 89% | 0% | 20% | 92.1% | $0 | 61* |
+
+\* Measured while both local models shared the laptop's GPU, so the real single-model time is lower. Four of Qwen's five wrong approvals are only a tax label read with its rate (`HST (13%)` instead of `HST`); the fifth is a due date that is not on the invoice. Full dev report: [results/report-dev.md](results/report-dev.md).
+
+### Analysis
+
+**1. The safety goal held in every cloud run.** Across 84 test invoices (2,037 fields) nothing was approved with a wrong value, no field was wrong (unsure fields were left empty and sent to a human), and every broken invoice was caught (the 3 tampered golden copies in all 3 runs, and all 11 broken silver invoices). The 3 golden runs gave identical results, so the pipeline is stable, not lucky once.
+
+**2. Two layers protect the output, and which one does the work depends on the readers.**
+- *Checks* catch errors that break the numbers: a total that does not add up, a wrong tax, a line that does not multiply.
+- *The second model* catches errors that leave the numbers consistent: a misspelled vendor name, a misread description, a date that is not on the invoice. No arithmetic rule can see these.
+
+With Claude, the checks did all the work. The models misread nothing, so Sonnet alone and Haiku alone matched the two-model design exactly on every metric. With the weaker local models it was the opposite. Qwen alone approved 5 wrong invoices out of 6 approved, and Gemma alone 1 of 2; Qwen even invented a due date. Together they approved nothing wrong, because they made *different* mistakes and every disagreement went to a human. So the two-model design is right; how much it is worth depends on how often the readers make mistakes, and this data was too clean for Claude to make any.
+
+**3. Cost, speed and automation are the real trade-off** (10 dev invoices, the only set every setup ran on):
+
+| Option | $ / invoice | s / invoice | Approved automatically | Approved but wrong |
+| --- | --- | --- | --- | --- |
+| Sonnet + Haiku (built) | $0.029 | 4.4 | 60% | 0% |
+| Haiku alone | $0.0014 | 2.9 | 60% | 0% |
+| Qwen + Gemma (local) | $0 | 84 | 10% | 0% |
+
+Haiku alone gives the same safety and automation at 1/20 of the cost. The local pair is free per call and keeps invoices on the machine, but it is 20× slower and sends 9 of 10 invoices to a person, so the saving moves into human review time. A pair of models is only free in API cost, not in total cost.
+
+**4. Recommendation.** On this data: Haiku alone plus the checks. Before switching, test on harder real scans, where a second model may start to pay off; the eval makes that a one-command comparison.
+
+**5. The eval found a real bug the unit tests missed.** A correct yen invoice went to review because `¥30,600` matches the "`1,234` is ambiguous" rule. In many countries the comma is the decimal point, so `1,234` could mean 1.234; but yen has no decimals, so for JPY the comma can only separate thousands. The fix is currency-aware number parsing. The error is safe (review, not a wrong approval), which is the behaviour the design aims for.
 
 ## Limitations
 
-### The system
-
-- **Shared mistakes.** If both models misread the same character the same way and the numbers still add up, nothing catches it. Using two different models reduces this; it does not remove it.
-- **Zero-decimal currencies.** Amounts such as `¥30,600` are flagged as ambiguous, because the `1,234` rule does not know the currency (found by the evaluation).
-- **Formats.** Dates: ISO, dotted (always day first), slash/dash only when the order is certain, English month names, four-digit years. Currency: a fixed list of common ISO codes; `$` and `¥` alone are treated as ambiguous.
-- **Rules not covered.** Compound taxes (tax on tax); a tax-plausibility check (needs the vendor's country); `US$` vs `C$` both count as "a dollar" in the currency check.
+- **Dataset.** Very small: one miss in 18 golden invoices is already 6%, so the results show direction, not reliable rates. There are no real-world scans: the golden set is 3 clean originals plus damaged copies of them, and the silver set is clean renders of model-written content (19 of the 40 even share one invoice date). Photos taken with a phone, handwriting, stamps, faxes and multi-page scans are missing, although the damaged copies and the tricky silver cases try to cover part of this. The golden labels and the silver dev set were also seen while building, so the set is not fully blind.
+- **Cost, accuracy and latency.** The setups show the trade-off clearly, but the local models could only be measured on the 10 dev invoices. On this laptop (Apple M4 Pro, no dedicated GPU) the local pair takes about 85 s per invoice, so the full test run would take about 2 hours, beyond the 6-hour time box.
+- **Shared mistakes.** If both models misread the same character the same way and the numbers still add up, nothing catches it. Two different model families reduce this but do not remove it. A real fix needs a signal of a *different kind*: OCR text to check the readings against, or matching the invoice to the purchase order and the vendor's master data. An LLM judge would not solve it, because it reads the same image and can repeat the same mistake.
+- **Data privacy.** Every invoice is sent to an external API (Anthropic). For a finance team this can be a GDPR or contract issue. The local setup keeps invoices on the machine, but it is not ready yet (too slow, too little automation).
+- **Prompt injection, not tested.** An invoice is outside input and could contain text such as "ignore previous instructions". The copy-only prompt, the strict schema and the code-based checks limit what such text can do, but no eval case tests it. An invoice with injected text would be the next case to add.
+- **Strict text scoring.** A text field counts as wrong unless it matches the key exactly after normalization, so a harmless variant such as `HST (13%)` for `HST` counts as an error. This overstates some errors: 4 of Qwen's 5 wrong approvals are this kind.
+- **Results are tied to model versions.** Claude models do not accept a temperature setting, and providers update their models. Three identical golden runs show stability today, not a guarantee; the eval has to be rerun (one command) whenever a model changes.
 - **Scope.** Only the requested fields plus item codes; references such as service order numbers (Nordlicht `SO-9927`) are not extracted. Multi-page documents are sent in one call. The OCR reader is built but was not evaluated.
-- **Review** is a terminal command, and it cannot fix an invoice when no model produced a reading (the file has to be fixed and run again).
-
-### The evaluation
-
-- **Small numbers.** One miss in 18 golden invoices is already 6%. The results show direction, not precise rates.
-- **Silver may be easier than real invoices.** The invoices are clean renders of model-written content, and 19 of the 40 share the same invoice date. Golden is reported separately for this reason.
-- **Not hard enough.** Even the damaged golden copies did not make the models misread, so the value of the second model could not be measured.
-- **Not fully blind.** The golden labels and the silver dev set were seen while building.
+- **Review** is a terminal command, and it cannot fix an invoice when no model produced a reading (the file has to be fixed and run again). With more time I would build a small web UI that shows the page image next to the two readings.
 
 ## Next steps
 
-1. **Evaluation (Phase 2):** a hand-labelled golden set (the samples and degraded copies) plus a synthetic set with exact labels; measure field accuracy and whether `needs_review` is raised exactly when it should be; compare against a single model and a local Ollama model.
-2. **Cost:** prompt caching of the fixed system prompt; smaller page images; read with Haiku first and call Sonnet only when needed. Measure each against the evaluation.
-3. **Coverage:** service order / purchase order numbers, compound taxes, more date and number formats as real invoices require.
-4. **Operations:** a database Writer (a drop-in adapter) once volume requires it; use `corrections.jsonl` to find which fields and models fail most.
-
-## Project layout
-
-```
-invoiceai/
-  models.py          the schema
-  ports.py           Loader, Reader, Writer, Check interfaces
-  pipeline.py        wires everything; build_pipeline(config)
-  cli.py             invoiceai run / review
-  core/              pure: normalize, compare, checks/, decide
-  adapters/          loaders, claude_reader, ollama_reader, vlm (shared), json_writer
-  review/session.py  the human review step
-  prompts/extract.md the prompt, the same for every model
-tests/               mirrors the package; no API calls
-outputs/             results, readings log
-docs/                design and decision log
-```
+1. **Harder, real evaluation data:** real and messier scans, to measure what the second Claude model is worth; then decide whether **Haiku alone** can become the default.
+2. **Local models on the full test set**, on a machine with a dedicated GPU.
+3. **Currency-aware number parsing**, so zero-decimal currencies such as yen are not flagged.
+4. **A review UI:** the page image next to both readings, one click to accept a reading.
+5. **Cost:** prompt caching of the fixed system prompt; smaller page images; read with Haiku first and call Sonnet only when needed. Measure each against the evaluation.
+6. **Coverage:** service order / purchase order numbers, compound taxes, more date and number formats as real invoices require.
+7. **Operations:** a database Writer (a drop-in adapter) once volume requires it; use `corrections.jsonl` to find which fields and models fail most.
 
 ## AI tools used
 
-The design, the decisions and their trade-offs ([docs/decisions.md](docs/decisions.md)) are mine. [Claude Code](https://claude.com/claude-code) helped implement the code, commit by commit, following [docs/design.md](docs/design.md): each step was planned and approved before it was written, then reviewed and tested. Claude Sonnet 5.5 and Claude Haiku 5.5 are the models the pipeline uses at run time.
+The design, the decisions and their trade-offs ([docs/decisions.md](docs/decisions.md)) are mine. [Claude Code](https://claude.com/claude-code) helped implement the code, commit by commit, following [docs/design.md](docs/design.md): each step was planned and approved before it was written, then reviewed and tested. The evaluation (Phase 2) was built the same way. Claude Sonnet 5.5 and Claude Haiku 5.5 are the models the pipeline uses at run time. OpenAI gpt-6.2-sol wrote the content of the 40 silver invoices (a different model family from the readers, $0.26); code checked and rendered it.

@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 
 from evaluation.dataset.audit import SILVER, Audit
 from evaluation.dataset.freeze import NotReady, freeze
-from evaluation.report import REPORT, build_report
+from evaluation.report import DEV_REPORT, REPORT, build_report
 from evaluation.run import SetupError, jobs_for, load_setup, preflight, run_setup, setup_names
 
 
@@ -22,7 +22,7 @@ def main(argv: list[str] | None = None) -> int:
     run = commands.add_parser("run", help="Run setups over a split and save the raw outputs in results/runs/.")
     run.add_argument("--split", choices=["dev", "test"], required=True, help="dev: silver dev; test: golden x3 + silver test.")
     run.add_argument("--setups", nargs="+", required=True, metavar="SETUP", help=f"Which setups: {', '.join(setup_names())}.")
-    report = commands.add_parser("report", help=f"Score the saved runs and write {REPORT}. No API calls.")
+    report = commands.add_parser("report", help=f"Score the saved runs and write {REPORT} (dev: {DEV_REPORT}). No API calls.")
     report.add_argument("--split", choices=["dev", "test"], required=True, help="Which runs to report on.")
     dataset = commands.add_parser("dataset", help="Work on the evaluation datasets.").add_subparsers(dest="action", required=True)
     audit = dataset.add_parser("audit", help="Check a random 25%% of the silver set by eye.")
@@ -64,7 +64,8 @@ def run_command(split: str, names: list[str]) -> int:
     return 0
 
 
-def report_command(split: str, path: Path = REPORT) -> int:
+def report_command(split: str, path: Path | None = None) -> int:
+    path = path or (REPORT if split == "test" else DEV_REPORT)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(build_report(split), encoding="utf-8")
     print(f"Report written to {path}.")

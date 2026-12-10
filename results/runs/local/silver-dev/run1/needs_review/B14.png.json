@@ -1,0 +1,202 @@
+{
+  "vendor_name": {
+    "raw": "Klarbogen Laborglas GmbH",
+    "state": "found",
+    "value": "Klarbogen Laborglas GmbH",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "KL-2026-0148",
+    "state": "found",
+    "value": "KL-2026-0148",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-07-22",
+    "state": "found",
+    "value": "2026-07-22",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-08-21",
+    "state": "found",
+    "value": "2026-08-21",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "EUR",
+    "state": "found",
+    "value": "EUR",
+    "confidence": "low"
+  },
+  "subtotal": {
+    "raw": "£182.00",
+    "state": "found",
+    "value": "182.00",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "found",
+    "items": [
+      {
+        "label": {
+          "raw": "Umsatzsteuer (19%)",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "rate": {
+          "raw": "19%",
+          "state": "found",
+          "value": "19",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "£34.58",
+          "state": "found",
+          "value": "34.58",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "total": {
+    "raw": "£216.58",
+    "state": "found",
+    "value": "216.58",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "BG-250",
+          "state": "found",
+          "value": "BG-250",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Borosilikat-Becherglas, niedrige Form, 250 ml",
+          "state": "found",
+          "value": "Borosilikat-Becherglas, niedrige Form, 250 ml",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "6",
+          "state": "found",
+          "value": "6",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "£12.40",
+          "state": "found",
+          "value": "12.40",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "£74.40",
+          "state": "found",
+          "value": "74.40",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "MZ-100",
+          "state": "found",
+          "value": "MZ-100",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Glasmesszylinder mit Glasfuß, 100 ml",
+          "state": "found",
+          "value": "Glasmesszylinder mit Glasfuß, 100 ml",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "4",
+          "state": "found",
+          "value": "4",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "£18.75",
+          "state": "found",
+          "value": "18.75",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "£75.00",
+          "state": "found",
+          "value": "75.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "missing",
+          "state": "missing",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Uhrglas, Durchmesser 90 mm",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "10",
+          "state": "found",
+          "value": "10",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "£3.26",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "£32.60",
+          "state": "found",
+          "value": "32.60",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "needs_review",
+  "reviewed": false,
+  "issues": [
+    {
+      "field": "taxes[0].label",
+      "reason": "qwen2.5vl:7b read 'Umsatzsteuer (19%)', gemma3:12b read 'Umsatzsteuer'."
+    },
+    {
+      "field": "line_items[2].item_code",
+      "reason": "qwen2.5vl:7b read missing, gemma3:12b read 'Uhrglas, Durchmesser 90 mm'."
+    },
+    {
+      "field": "line_items[2].description",
+      "reason": "qwen2.5vl:7b read 'Uhrglas, Durchmesser 90 mm', gemma3:12b read unreadable."
+    },
+    {
+      "field": "line_items[2].unit_price",
+      "reason": "qwen2.5vl:7b read '£3.26', gemma3:12b read '£3.25'."
+    },
+    {
+      "field": "currency",
+      "reason": "Amounts show '£', but the currency is EUR."
+    }
+  ],
+  "meta": {
+    "models": [
+      "qwen2.5vl:7b",
+      "gemma3:12b"
+    ],
+    "latency_ms": 94157,
+    "cost_usd": "0.00"
+  }
+}
