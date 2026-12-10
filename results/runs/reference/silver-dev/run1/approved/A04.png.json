@@ -1,0 +1,181 @@
+{
+  "vendor_name": {
+    "raw": "Klarwerk Anlagenreinigung GmbH",
+    "state": "found",
+    "value": "Klarwerk Anlagenreinigung GmbH",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "KR-2026-047",
+    "state": "found",
+    "value": "KR-2026-047",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-06-18",
+    "state": "found",
+    "value": "2026-06-18",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-07-18",
+    "state": "found",
+    "value": "2026-07-18",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "CHF",
+    "state": "found",
+    "value": "CHF",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "CHF 1,600.00",
+    "state": "found",
+    "value": "1600.00",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "found",
+    "items": [
+      {
+        "label": {
+          "raw": "MWST",
+          "state": "found",
+          "value": "MWST",
+          "confidence": "high"
+        },
+        "rate": {
+          "raw": "8.1%",
+          "state": "found",
+          "value": "8.1",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "CHF 129.60",
+          "state": "found",
+          "value": "129.60",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "total": {
+    "raw": "CHF 1,729.60",
+    "state": "found",
+    "value": "1729.60",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "BR-120",
+          "state": "found",
+          "value": "BR-120",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Maschinelle Reinigung der Produktionshallenböden (Stunden)",
+          "state": "found",
+          "value": "Maschinelle Reinigung der Produktionshallenböden (Stunden)",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "12",
+          "state": "found",
+          "value": "12",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "CHF 95.00",
+          "state": "found",
+          "value": "95.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "CHF 1,140.00",
+          "state": "found",
+          "value": "1140.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "AE-240",
+          "state": "found",
+          "value": "AE-240",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Entfettung der Maschinenverkleidungen (Stunden)",
+          "state": "found",
+          "value": "Entfettung der Maschinenverkleidungen (Stunden)",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "2.5",
+          "state": "found",
+          "value": "2.5",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "CHF 148.00",
+          "state": "found",
+          "value": "148.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "CHF 370.00",
+          "state": "found",
+          "value": "370.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": null,
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Anfahrtspauschale",
+          "state": "found",
+          "value": "Anfahrtspauschale",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "1",
+          "state": "found",
+          "value": "1",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "CHF 90.00",
+          "state": "found",
+          "value": "90.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "CHF 90.00",
+          "state": "found",
+          "value": "90.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "approved",
+  "reviewed": false,
+  "issues": [],
+  "meta": {
+    "models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "latency_ms": 4734,
+    "cost_usd": "0.0296646"
+  }
+}

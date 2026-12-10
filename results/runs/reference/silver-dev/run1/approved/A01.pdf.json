@@ -1,0 +1,181 @@
+{
+  "vendor_name": {
+    "raw": "Copperfold Commercial Printing",
+    "state": "found",
+    "value": "Copperfold Commercial Printing",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "CF-260714",
+    "state": "found",
+    "value": "CF-260714",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-07-22",
+    "state": "found",
+    "value": "2026-07-22",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-08-21",
+    "state": "found",
+    "value": "2026-08-21",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "CAD",
+    "state": "found",
+    "value": "CAD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$822.50",
+    "state": "found",
+    "value": "822.50",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "found",
+    "items": [
+      {
+        "label": {
+          "raw": "HST",
+          "state": "found",
+          "value": "HST",
+          "confidence": "high"
+        },
+        "rate": {
+          "raw": "13%",
+          "state": "found",
+          "value": "13",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$106.93",
+          "state": "found",
+          "value": "106.93",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "total": {
+    "raw": "$929.43",
+    "state": "found",
+    "value": "929.43",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "PC-46",
+          "state": "found",
+          "value": "PC-46",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "4 × 6 in. full-colour postcards, matte cardstock",
+          "state": "found",
+          "value": "4 × 6 in. full-colour postcards, matte cardstock",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "500",
+          "state": "found",
+          "value": "500",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$0.84",
+          "state": "found",
+          "value": "0.84",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$420.00",
+          "state": "found",
+          "value": "420.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "BR-TRI",
+          "state": "found",
+          "value": "BR-TRI",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Full-colour tri-fold brochures, satin paper",
+          "state": "found",
+          "value": "Full-colour tri-fold brochures, satin paper",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "250",
+          "state": "found",
+          "value": "250",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$1.35",
+          "state": "found",
+          "value": "1.35",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$337.50",
+          "state": "found",
+          "value": "337.50",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": null,
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Prepress file check and digital proofs",
+          "state": "found",
+          "value": "Prepress file check and digital proofs",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "1",
+          "state": "found",
+          "value": "1",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$65.00",
+          "state": "found",
+          "value": "65.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$65.00",
+          "state": "found",
+          "value": "65.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "approved",
+  "reviewed": false,
+  "issues": [],
+  "meta": {
+    "models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "latency_ms": 4704,
+    "cost_usd": "0.0294"
+  }
+}

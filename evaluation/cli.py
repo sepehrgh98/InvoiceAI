@@ -1,4 +1,4 @@
-"""Command line for the evaluation: `invoiceai-eval run`, `invoiceai-eval dataset audit` and `... dataset freeze`.
+"""Command line for the evaluation: `invoiceai-eval run`, `... report`, `... dataset audit` and `... dataset freeze`.
 
 A separate entry point from `invoiceai`, so the main package never imports the
 evaluation package.
@@ -12,6 +12,7 @@ from dotenv import load_dotenv
 
 from evaluation.dataset.audit import SILVER, Audit
 from evaluation.dataset.freeze import NotReady, freeze
+from evaluation.report import REPORT, build_report
 from evaluation.run import SetupError, jobs_for, load_setup, preflight, run_setup, setup_names
 
 
@@ -21,6 +22,8 @@ def main(argv: list[str] | None = None) -> int:
     run = commands.add_parser("run", help="Run setups over a split and save the raw outputs in results/runs/.")
     run.add_argument("--split", choices=["dev", "test"], required=True, help="dev: silver dev; test: golden x3 + silver test.")
     run.add_argument("--setups", nargs="+", required=True, metavar="SETUP", help=f"Which setups: {', '.join(setup_names())}.")
+    report = commands.add_parser("report", help=f"Score the saved runs and write {REPORT}. No API calls.")
+    report.add_argument("--split", choices=["dev", "test"], required=True, help="Which runs to report on.")
     dataset = commands.add_parser("dataset", help="Work on the evaluation datasets.").add_subparsers(dest="action", required=True)
     audit = dataset.add_parser("audit", help="Check a random 25%% of the silver set by eye.")
     audit.add_argument("--silver", type=Path, default=SILVER, help=f"Silver folder (default: {SILVER}).")
@@ -30,6 +33,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "run":
         return run_command(args.split, args.setups)
+    if args.command == "report":
+        return report_command(args.split)
     if args.action == "audit":
         Audit(args.silver).run()
         return 0
@@ -56,6 +61,13 @@ def run_command(split: str, names: list[str]) -> int:
     for name, config in configs.items():
         processed = run_setup(name, config, jobs)
         print(f"{name}: {processed} invoices processed.")
+    return 0
+
+
+def report_command(split: str, path: Path = REPORT) -> int:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(build_report(split), encoding="utf-8")
+    print(f"Report written to {path}.")
     return 0
 
 

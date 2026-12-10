@@ -1,0 +1,40 @@
+{
+  "setup": "reference",
+  "dataset": "silver-dev",
+  "run": 1,
+  "started": "2026-12-10T16:50:13+00:00",
+  "git_commit": "45cabfc",
+  "files": [
+    "A01.pdf",
+    "A04.png",
+    "A12.png",
+    "A15.pdf",
+    "A19.pdf",
+    "A24.png",
+    "B01.pdf",
+    "B06.png",
+    "B09.pdf",
+    "B14.png"
+  ],
+  "config": {
+    "reader": {
+      "type": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    "checker": {
+      "type": "claude",
+      "model": "claude-haiku-5-5"
+    },
+    "checks": [
+      "unreadable",
+      "required_fields",
+      "ambiguous_format",
+      "line_math",
+      "line_sum",
+      "tax_math",
+      "total",
+      "dates",
+      "currency_match"
+    ]
+  }
+}

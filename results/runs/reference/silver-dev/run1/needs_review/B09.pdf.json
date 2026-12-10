@@ -1,0 +1,154 @@
+{
+  "vendor_name": {
+    "raw": "Vellunook Licensing LLC",
+    "state": "found",
+    "value": "Vellunook Licensing LLC",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": null,
+    "state": "missing",
+    "value": null,
+    "confidence": "low"
+  },
+  "invoice_date": {
+    "raw": "2026-07-22",
+    "state": "found",
+    "value": "2026-07-22",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-08-21",
+    "state": "found",
+    "value": "2026-08-21",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$1,320.00",
+    "state": "found",
+    "value": "1320.00",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "found",
+    "items": [
+      {
+        "label": {
+          "raw": "Sales tax",
+          "state": "found",
+          "value": "Sales tax",
+          "confidence": "high"
+        },
+        "rate": {
+          "raw": "8.25%",
+          "state": "found",
+          "value": "8.25",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$108.90",
+          "state": "found",
+          "value": "108.90",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "total": {
+    "raw": "$1,428.90",
+    "state": "found",
+    "value": "1428.90",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "VW-110",
+          "state": "found",
+          "value": "VW-110",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Vellunook Workboard annual software license, per user",
+          "state": "found",
+          "value": "Vellunook Workboard annual software license, per user",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "8",
+          "state": "found",
+          "value": "8",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$120.00",
+          "state": "found",
+          "value": "120.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$960.00",
+          "state": "found",
+          "value": "960.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": null,
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Vellunook Reporting add-on annual license, per user",
+          "state": "found",
+          "value": "Vellunook Reporting add-on annual license, per user",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "2",
+          "state": "found",
+          "value": "2",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$180.00",
+          "state": "found",
+          "value": "180.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$360.00",
+          "state": "found",
+          "value": "360.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "needs_review",
+  "reviewed": false,
+  "issues": [
+    {
+      "field": "invoice_number",
+      "reason": "Required field is missing from the invoice."
+    }
+  ],
+  "meta": {
+    "models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "latency_ms": 4028,
+    "cost_usd": "0.028161"
+  }
+}
