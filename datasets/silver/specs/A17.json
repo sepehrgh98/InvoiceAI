@@ -1,0 +1,149 @@
+{
+  "case_id": "A17",
+  "kind": "A",
+  "title": "long table, 15+ rows",
+  "planted": null,
+  "expected_status": "approved",
+  "note": "silver A17: long table, 15+ rows",
+  "currency": "USD",
+  "presentation": {
+    "template": "modern",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "USD",
+    "amount_symbol": "$",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Alderquill Commercial Law PLLC",
+    "vendor_address": "418 Lantern Sedge Way, Suite 240\nMarlwick, OR 97000",
+    "customer_name": "Ternspoke Fixture Works LLC",
+    "customer_address": "72 Copper Spindle Lane\nMarlwick, OR 97000",
+    "invoice_number": "AQL-2026-0718",
+    "invoice_date": "2026-07-31",
+    "due_date": "2026-08-30",
+    "subtotal": "6286.00",
+    "taxes": [],
+    "total": "6286.00",
+    "line_items": [
+      {
+        "item_code": "LS-101",
+        "description": "Initial consultation on workshop lease and expansion plans",
+        "quantity": "1.5",
+        "unit_price": "360.00",
+        "amount": "540.00"
+      },
+      {
+        "item_code": "LS-102",
+        "description": "Review of landlord's proposed commercial lease",
+        "quantity": "2.25",
+        "unit_price": "360.00",
+        "amount": "810.00"
+      },
+      {
+        "item_code": null,
+        "description": "Analysis of rent escalations and operating expense provisions",
+        "quantity": "1.75",
+        "unit_price": "320.00",
+        "amount": "560.00"
+      },
+      {
+        "item_code": "LS-104",
+        "description": "Preparation of first lease redline",
+        "quantity": "3.5",
+        "unit_price": "320.00",
+        "amount": "1120.00"
+      },
+      {
+        "item_code": null,
+        "description": "Drafting of tenant improvement and delivery provisions",
+        "quantity": "1.25",
+        "unit_price": "320.00",
+        "amount": "400.00"
+      },
+      {
+        "item_code": "LS-106",
+        "description": "Negotiation call with landlord's counsel",
+        "quantity": "0.75",
+        "unit_price": "360.00",
+        "amount": "270.00"
+      },
+      {
+        "item_code": "LS-107",
+        "description": "Revision of assignment, subletting, and renewal provisions",
+        "quantity": "2",
+        "unit_price": "320.00",
+        "amount": "640.00"
+      },
+      {
+        "item_code": null,
+        "description": "Paralegal review of lease exhibits for completeness",
+        "quantity": "1.5",
+        "unit_price": "180.00",
+        "amount": "270.00"
+      },
+      {
+        "item_code": "LS-109",
+        "description": "Paralegal comparison of revised draft against agreed terms",
+        "quantity": "2.5",
+        "unit_price": "180.00",
+        "amount": "450.00"
+      },
+      {
+        "item_code": null,
+        "description": "Client call to resolve remaining lease terms",
+        "quantity": "0.5",
+        "unit_price": "360.00",
+        "amount": "180.00"
+      },
+      {
+        "item_code": "LS-111",
+        "description": "Final revisions to lease and tenant improvement exhibit",
+        "quantity": "1.25",
+        "unit_price": "320.00",
+        "amount": "400.00"
+      },
+      {
+        "item_code": null,
+        "description": "Preparation of signature packets and signing instructions",
+        "quantity": "0.75",
+        "unit_price": "180.00",
+        "amount": "135.00"
+      },
+      {
+        "item_code": "LS-113",
+        "description": "Final attorney review of lease before signing",
+        "quantity": "1",
+        "unit_price": "360.00",
+        "amount": "360.00"
+      },
+      {
+        "item_code": null,
+        "description": "Preparation of lease deadline calendar and closing index",
+        "quantity": "0.5",
+        "unit_price": "180.00",
+        "amount": "90.00"
+      },
+      {
+        "item_code": "DC-201",
+        "description": "Printing and binding of executed lease sets",
+        "quantity": "2",
+        "unit_price": "18.50",
+        "amount": "37.00"
+      },
+      {
+        "item_code": null,
+        "description": "Courier delivery of executed lease sets",
+        "quantity": "1",
+        "unit_price": "24.00",
+        "amount": "24.00"
+      }
+    ]
+  }
+}

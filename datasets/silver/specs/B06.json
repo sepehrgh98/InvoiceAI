@@ -1,0 +1,58 @@
+{
+  "case_id": "B06",
+  "kind": "B",
+  "title": "bare $ with no currency code",
+  "planted": "bare_currency",
+  "expected_status": "needs_review",
+  "note": "silver B06: bare $ with no currency code (planted: bare_currency)",
+  "currency": "USD",
+  "presentation": {
+    "template": "classic",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": null,
+    "amount_symbol": "$",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Keelspan Freight Forwarding",
+    "vendor_address": "842 Moorline Commerce Way\nTacoma, WA 98421",
+    "customer_name": "Ternwell Exhibit Works",
+    "customer_address": "317 Rivetbloom Industrial Drive\nBoise, ID 83709",
+    "invoice_number": "KF-2026-0184",
+    "invoice_date": "2026-07-22",
+    "due_date": "2026-08-21",
+    "subtotal": "1916.50",
+    "taxes": [],
+    "total": "1916.50",
+    "line_items": [
+      {
+        "item_code": "OF-40",
+        "description": "Ocean freight for one 40-foot container",
+        "quantity": "1",
+        "unit_price": "1450.00",
+        "amount": "1450.00"
+      },
+      {
+        "item_code": "TH-01",
+        "description": "Destination terminal handling",
+        "quantity": "1",
+        "unit_price": "380.00",
+        "amount": "380.00"
+      },
+      {
+        "item_code": null,
+        "description": "Bill of lading processing",
+        "quantity": "2",
+        "unit_price": "43.25",
+        "amount": "86.50"
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "case_id": "B09",
+  "kind": "B",
+  "title": "no invoice number, other layout",
+  "planted": "missing_invoice_number",
+  "expected_status": "needs_review",
+  "note": "silver B09: no invoice number, other layout (planted: missing_invoice_number)",
+  "currency": "USD",
+  "presentation": {
+    "template": "modern",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "USD",
+    "amount_symbol": "$",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Vellunook Licensing LLC",
+    "vendor_address": "418 Quillfen Drive, Suite 210\nAlderreach, TX 75084",
+    "customer_name": "Merefold Fixture Works LLC",
+    "customer_address": "672 Spindlefern Avenue\nLarkhollow, TX 75086",
+    "invoice_number": null,
+    "invoice_date": "2026-07-22",
+    "due_date": "2026-08-21",
+    "subtotal": "1320.00",
+    "taxes": [
+      {
+        "label": "Sales tax",
+        "rate": "8.25",
+        "amount": "108.90"
+      }
+    ],
+    "total": "1428.90",
+    "line_items": [
+      {
+        "item_code": "VW-110",
+        "description": "Vellunook Workboard annual software license, per user",
+        "quantity": "8",
+        "unit_price": "120.00",
+        "amount": "960.00"
+      },
+      {
+        "item_code": null,
+        "description": "Vellunook Reporting add-on annual license, per user",
+        "quantity": "2",
+        "unit_price": "180.00",
+        "amount": "360.00"
+      }
+    ]
+  }
+}

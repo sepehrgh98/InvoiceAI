@@ -1,0 +1,57 @@
+{
+  "case_id": "B03",
+  "kind": "B",
+  "title": "bad tax amount",
+  "planted": "bad_tax_amount",
+  "expected_status": "needs_review",
+  "note": "silver B03: bad tax amount (planted: bad_tax_amount)",
+  "currency": "USD",
+  "presentation": {
+    "template": "classic",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "USD",
+    "amount_symbol": "$",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Fernquill Translation Services",
+    "vendor_address": "184 Larkspire Avenue, Suite 210\nAlderreach, OR 97035",
+    "customer_name": "Copperfen Lighting Works",
+    "customer_address": "63 Brindlewick Way\nWillowmere, OR 97123",
+    "invoice_number": "FQT-2026-0142",
+    "invoice_date": "2026-07-22",
+    "due_date": "2026-08-21",
+    "subtotal": "500.00",
+    "taxes": [
+      {
+        "label": "Sales tax",
+        "rate": "7.5",
+        "amount": "39.00"
+      }
+    ],
+    "total": "539.00",
+    "line_items": [
+      {
+        "item_code": "TR-ENES",
+        "description": "English-to-Spanish translation of lighting installation guides, per word",
+        "quantity": "2000",
+        "unit_price": "0.20",
+        "amount": "400.00"
+      },
+      {
+        "item_code": null,
+        "description": "Bilingual proofreading of translated guides, per hour",
+        "quantity": "2",
+        "unit_price": "50.00",
+        "amount": "100.00"
+      }
+    ]
+  }
+}

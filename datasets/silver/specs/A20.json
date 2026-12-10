@@ -1,0 +1,69 @@
+{
+  "case_id": "A20",
+  "kind": "A",
+  "title": "labels Invoice ID, Issue date, Net amount, Balance due",
+  "planted": null,
+  "expected_status": "approved",
+  "note": "silver A20: labels Invoice ID, Issue date, Net amount, Balance due",
+  "currency": "USD",
+  "presentation": {
+    "template": "modern",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "USD",
+    "amount_symbol": "$",
+    "labels": {
+      "invoice_number": "Invoice ID",
+      "invoice_date": "Issue date",
+      "subtotal": "Net amount",
+      "total": "Balance due"
+    },
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Tackmere Furniture Upholstery",
+    "vendor_address": "1847 Threadfin Lane\nAustin, TX 78745",
+    "customer_name": "Brindlefen Guest Suites",
+    "customer_address": "629 Slatewren Court\nAustin, TX 78704",
+    "invoice_number": "TM-260817",
+    "invoice_date": "2026-08-17",
+    "due_date": "2026-09-16",
+    "subtotal": "1200.00",
+    "taxes": [
+      {
+        "label": "Sales tax",
+        "rate": "8.25",
+        "amount": "99.00"
+      }
+    ],
+    "total": "1299.00",
+    "line_items": [
+      {
+        "item_code": "UP-210",
+        "description": "Lounge chair reupholstery labor",
+        "quantity": "2",
+        "unit_price": "285.00",
+        "amount": "570.00"
+      },
+      {
+        "item_code": "FB-074",
+        "description": "Slate-blue woven upholstery fabric, per yard",
+        "quantity": "12",
+        "unit_price": "38.50",
+        "amount": "462.00"
+      },
+      {
+        "item_code": null,
+        "description": "Custom high-density foam cushion insert",
+        "quantity": "4",
+        "unit_price": "42.00",
+        "amount": "168.00"
+      }
+    ]
+  }
+}

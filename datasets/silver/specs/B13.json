@@ -1,0 +1,71 @@
+{
+  "case_id": "B13",
+  "kind": "B",
+  "title": "€ printed, invoice in USD",
+  "planted": "currency_clash",
+  "expected_status": "needs_review",
+  "note": "silver B13: € printed, invoice in USD (planted: currency_clash)",
+  "currency": "USD",
+  "presentation": {
+    "template": "modern",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "USD",
+    "amount_symbol": "€",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Rivet Hollow Fleet Maintenance",
+    "vendor_address": "418 Axle Fern Drive\nFort Worth, TX 76106",
+    "customer_name": "Copper Thicket Logistics",
+    "customer_address": "762 Spurwillow Lane\nFort Worth, TX 76131",
+    "invoice_number": "RHFM-2026-0418",
+    "invoice_date": "2026-08-12",
+    "due_date": "2026-09-11",
+    "subtotal": "1100.00",
+    "taxes": [
+      {
+        "label": "Sales tax",
+        "rate": "8.25",
+        "amount": "90.75"
+      }
+    ],
+    "total": "1190.75",
+    "line_items": [
+      {
+        "item_code": "PM-089",
+        "description": "Engine oil and filter service for fleet vans",
+        "quantity": "6",
+        "unit_price": "89.00",
+        "amount": "534.00"
+      },
+      {
+        "item_code": null,
+        "description": "Four-wheel tire rotation",
+        "quantity": "6",
+        "unit_price": "32.00",
+        "amount": "192.00"
+      },
+      {
+        "item_code": "BR-145",
+        "description": "Brake fluid exchange",
+        "quantity": "2",
+        "unit_price": "145.00",
+        "amount": "290.00"
+      },
+      {
+        "item_code": null,
+        "description": "Charging system diagnostic",
+        "quantity": "1",
+        "unit_price": "84.00",
+        "amount": "84.00"
+      }
+    ]
+  }
+}

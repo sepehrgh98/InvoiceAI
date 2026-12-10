@@ -1,0 +1,64 @@
+{
+  "case_id": "A02",
+  "kind": "A",
+  "title": "currency EUR",
+  "planted": null,
+  "expected_status": "approved",
+  "note": "silver A02: currency EUR",
+  "currency": "EUR",
+  "presentation": {
+    "template": "modern",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "EUR",
+    "amount_symbol": "€",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Nivrelis Conseil Informatique SARL",
+    "vendor_address": "18 rue des Ateliers d’Aulne\n44000 Nantes\nFrance",
+    "customer_name": "Brumécorce Emballages SAS",
+    "customer_address": "27 allée des Saules de Verne\n44100 Nantes\nFrance",
+    "invoice_number": "NCI-2026-041",
+    "invoice_date": "2026-04-14",
+    "due_date": "2026-05-14",
+    "subtotal": "2265.00",
+    "taxes": [
+      {
+        "label": "TVA",
+        "rate": "20",
+        "amount": "453.00"
+      }
+    ],
+    "total": "2718.00",
+    "line_items": [
+      {
+        "item_code": "AUD-IT",
+        "description": "Audit de l’infrastructure informatique (heures)",
+        "quantity": "12",
+        "unit_price": "110.00",
+        "amount": "1320.00"
+      },
+      {
+        "item_code": "MIG-PL",
+        "description": "Élaboration du plan de migration des serveurs (heures)",
+        "quantity": "5.5",
+        "unit_price": "120.00",
+        "amount": "660.00"
+      },
+      {
+        "item_code": null,
+        "description": "Atelier de restitution avec l’équipe informatique (heures)",
+        "quantity": "3",
+        "unit_price": "95.00",
+        "amount": "285.00"
+      }
+    ]
+  }
+}

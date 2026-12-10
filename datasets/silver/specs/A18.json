@@ -1,0 +1,58 @@
+{
+  "case_id": "A18",
+  "kind": "A",
+  "title": "quantities with units",
+  "planted": null,
+  "expected_status": "approved",
+  "note": "silver A18: quantities with units",
+  "currency": "USD",
+  "presentation": {
+    "template": "compact",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "USD",
+    "amount_symbol": "$",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": "hrs",
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Rivetmere Fleet Maintenance",
+    "vendor_address": "482 Greasewood Spur\nBellmarsh, OR 97045",
+    "customer_name": "Alderwake Route Services",
+    "customer_address": "216 Lantern Draw Road\nBellmarsh, OR 97045",
+    "invoice_number": "RFM-260818",
+    "invoice_date": "2026-08-18",
+    "due_date": "2026-09-17",
+    "subtotal": "1408.00",
+    "taxes": [],
+    "total": "1408.00",
+    "line_items": [
+      {
+        "item_code": "PM-110",
+        "description": "Scheduled preventive maintenance labor for fleet vans 14 and 19 (hrs)",
+        "quantity": "7.5",
+        "unit_price": "112.00",
+        "amount": "840.00"
+      },
+      {
+        "item_code": null,
+        "description": "Charging system diagnostic labor for fleet van 22 (hrs)",
+        "quantity": "2",
+        "unit_price": "95.00",
+        "amount": "190.00"
+      },
+      {
+        "item_code": "BR-205",
+        "description": "Rear brake service labor for fleet van 14 (hrs)",
+        "quantity": "3.5",
+        "unit_price": "108.00",
+        "amount": "378.00"
+      }
+    ]
+  }
+}

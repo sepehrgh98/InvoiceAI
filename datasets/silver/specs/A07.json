@@ -1,0 +1,57 @@
+{
+  "case_id": "A07",
+  "kind": "A",
+  "title": "number format 1 234,56",
+  "planted": null,
+  "expected_status": "approved",
+  "note": "silver A07: number format 1 234,56",
+  "currency": "EUR",
+  "presentation": {
+    "template": "classic",
+    "number_format": "1 234,56",
+    "date_format": "2026-07-22",
+    "currency_label": "EUR",
+    "amount_symbol": "€",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Héliovalon Installations Solaires SAS",
+    "vendor_address": "18 allée des Verrières-Claires\n31780 Montbelrive, France",
+    "customer_name": "Ateliers de la Combe d’Orme SARL",
+    "customer_address": "42 rue des Forges-Basses\n31790 Clairval-sur-Orme, France",
+    "invoice_number": "HVS-2026-047",
+    "invoice_date": "2026-07-22",
+    "due_date": "2026-08-21",
+    "subtotal": "11249.75",
+    "taxes": [
+      {
+        "label": "TVA",
+        "rate": "20",
+        "amount": "2249.95"
+      }
+    ],
+    "total": "13499.70",
+    "line_items": [
+      {
+        "item_code": "PV-27",
+        "description": "Fourniture et pose d’un lot de 6 panneaux photovoltaïques de 450 Wc avec rails de fixation",
+        "quantity": "4",
+        "unit_price": "2345.60",
+        "amount": "9382.40"
+      },
+      {
+        "item_code": null,
+        "description": "Fourniture et pose de l’onduleur triphasé et mise en service de l’installation",
+        "quantity": "1",
+        "unit_price": "1867.35",
+        "amount": "1867.35"
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "case_id": "B05",
+  "kind": "B",
+  "title": "unclear date 03/04/2026",
+  "planted": "unclear_date",
+  "expected_status": "needs_review",
+  "note": "silver B05: unclear date 03/04/2026 (planted: unclear_date)",
+  "currency": "USD",
+  "presentation": {
+    "template": "compact",
+    "number_format": "1,234.56",
+    "date_format": "03/04/2026",
+    "currency_label": "USD",
+    "amount_symbol": "$",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Duskspindle Event Lighting",
+    "vendor_address": "418 Lantern Wren Avenue\nBrindlewick, OR 97000",
+    "customer_name": "Fernquill Events",
+    "customer_address": "62 Alder Spool Lane\nBrindlewick, OR 97000",
+    "invoice_number": "DSL-2026-041",
+    "invoice_date": "2026-04-03",
+    "due_date": null,
+    "subtotal": "990.00",
+    "taxes": [],
+    "total": "990.00",
+    "line_items": [
+      {
+        "item_code": "UP-120",
+        "description": "Wireless LED uplight rental, one event day",
+        "quantity": "12",
+        "unit_price": "35.00",
+        "amount": "420.00"
+      },
+      {
+        "item_code": "SP-040",
+        "description": "LED spotlight rental with stand, one event day",
+        "quantity": "4",
+        "unit_price": "85.00",
+        "amount": "340.00"
+      },
+      {
+        "item_code": null,
+        "description": "On-site lighting setup and teardown",
+        "quantity": "1",
+        "unit_price": "230.00",
+        "amount": "230.00"
+      }
+    ]
+  }
+}

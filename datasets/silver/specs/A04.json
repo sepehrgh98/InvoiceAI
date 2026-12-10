@@ -1,0 +1,64 @@
+{
+  "case_id": "A04",
+  "kind": "A",
+  "title": "currency CHF",
+  "planted": null,
+  "expected_status": "approved",
+  "note": "silver A04: currency CHF",
+  "currency": "CHF",
+  "presentation": {
+    "template": "classic",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "CHF",
+    "amount_symbol": "CHF ",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Klarwerk Anlagenreinigung GmbH",
+    "vendor_address": "Kesselrainweg 14\n8400 Winterthur",
+    "customer_name": "Varnfeld Präzisionsguss AG",
+    "customer_address": "Formhallenweg 27\n8953 Dietikon",
+    "invoice_number": "KR-2026-047",
+    "invoice_date": "2026-06-18",
+    "due_date": "2026-07-18",
+    "subtotal": "1600.00",
+    "taxes": [
+      {
+        "label": "MWST",
+        "rate": "8.1",
+        "amount": "129.60"
+      }
+    ],
+    "total": "1729.60",
+    "line_items": [
+      {
+        "item_code": "BR-120",
+        "description": "Maschinelle Reinigung der Produktionshallenböden (Stunden)",
+        "quantity": "12",
+        "unit_price": "95.00",
+        "amount": "1140.00"
+      },
+      {
+        "item_code": "AE-240",
+        "description": "Entfettung der Maschinenverkleidungen (Stunden)",
+        "quantity": "2.5",
+        "unit_price": "148.00",
+        "amount": "370.00"
+      },
+      {
+        "item_code": null,
+        "description": "Anfahrtspauschale",
+        "quantity": "1",
+        "unit_price": "90.00",
+        "amount": "90.00"
+      }
+    ]
+  }
+}

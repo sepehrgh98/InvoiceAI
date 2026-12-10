@@ -1,0 +1,64 @@
+{
+  "case_id": "A10",
+  "kind": "A",
+  "title": "date format July 22, 2026",
+  "planted": null,
+  "expected_status": "approved",
+  "note": "silver A10: date format July 22, 2026",
+  "currency": "USD",
+  "presentation": {
+    "template": "classic",
+    "number_format": "1,234.56",
+    "date_format": "July 22, 2026",
+    "currency_label": "USD",
+    "amount_symbol": "$",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Lumenreed Event Lighting Rentals",
+    "vendor_address": "284 Lanternwick Drive\nAlderwake, TX",
+    "customer_name": "Copper Finch Assembly House",
+    "customer_address": "719 Brindle Arch Lane\nAlderwake, TX",
+    "invoice_number": "LR-2026-0718",
+    "invoice_date": "2026-07-22",
+    "due_date": "2026-08-21",
+    "subtotal": "800.00",
+    "taxes": [
+      {
+        "label": "Sales Tax",
+        "rate": "8.25",
+        "amount": "66.00"
+      }
+    ],
+    "total": "866.00",
+    "line_items": [
+      {
+        "item_code": "UL-60",
+        "description": "Wireless LED uplight rental (1 day)",
+        "quantity": "12",
+        "unit_price": "40.00",
+        "amount": "480.00"
+      },
+      {
+        "item_code": "PS-75",
+        "description": "LED pin spot rental with clamp (1 day)",
+        "quantity": "6",
+        "unit_price": "37.50",
+        "amount": "225.00"
+      },
+      {
+        "item_code": null,
+        "description": "Lighting equipment delivery and pickup",
+        "quantity": "1",
+        "unit_price": "95.00",
+        "amount": "95.00"
+      }
+    ]
+  }
+}

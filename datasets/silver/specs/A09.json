@@ -1,0 +1,58 @@
+{
+  "case_id": "A09",
+  "kind": "A",
+  "title": "date format 22.07.2026",
+  "planted": null,
+  "expected_status": "approved",
+  "note": "silver A09: date format 22.07.2026",
+  "currency": "USD",
+  "presentation": {
+    "template": "compact",
+    "number_format": "1,234.56",
+    "date_format": "22.07.2026",
+    "currency_label": "USD",
+    "amount_symbol": "$",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Crumbmere Wholesale Bakery",
+    "vendor_address": "1847 Siftstone Avenue\nAlderfen, OR",
+    "customer_name": "Juniper Tern Cafe",
+    "customer_address": "326 Fernspoke Lane\nBriarwake, OR",
+    "invoice_number": "CM-2026-0722",
+    "invoice_date": "2026-07-22",
+    "due_date": "2026-08-21",
+    "subtotal": "890.40",
+    "taxes": [],
+    "total": "890.40",
+    "line_items": [
+      {
+        "item_code": "SD-06",
+        "description": "Country sourdough loaves, case of 6",
+        "quantity": "12",
+        "unit_price": "28.50",
+        "amount": "342.00"
+      },
+      {
+        "item_code": "BR-24",
+        "description": "Brioche sandwich rolls, case of 24",
+        "quantity": "8",
+        "unit_price": "36.75",
+        "amount": "294.00"
+      },
+      {
+        "item_code": null,
+        "description": "Maple oat scones, case of 16",
+        "quantity": "6",
+        "unit_price": "42.40",
+        "amount": "254.40"
+      }
+    ]
+  }
+}

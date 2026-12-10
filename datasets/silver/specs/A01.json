@@ -1,0 +1,64 @@
+{
+  "case_id": "A01",
+  "kind": "A",
+  "title": "currency CAD",
+  "planted": null,
+  "expected_status": "approved",
+  "note": "silver A01: currency CAD",
+  "currency": "CAD",
+  "presentation": {
+    "template": "classic",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "CAD",
+    "amount_symbol": "$",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Copperfold Commercial Printing",
+    "vendor_address": "84 Inkstone Mews\nOttawa, ON K2G 6R4",
+    "customer_name": "Fernquay Interior Design",
+    "customer_address": "216 Loomfern Lane, Suite 204\nOttawa, ON K1S 4R8",
+    "invoice_number": "CF-260714",
+    "invoice_date": "2026-07-22",
+    "due_date": "2026-08-21",
+    "subtotal": "822.50",
+    "taxes": [
+      {
+        "label": "HST",
+        "rate": "13",
+        "amount": "106.93"
+      }
+    ],
+    "total": "929.43",
+    "line_items": [
+      {
+        "item_code": "PC-46",
+        "description": "4 × 6 in. full-colour postcards, matte cardstock",
+        "quantity": "500",
+        "unit_price": "0.84",
+        "amount": "420.00"
+      },
+      {
+        "item_code": "BR-TRI",
+        "description": "Full-colour tri-fold brochures, satin paper",
+        "quantity": "250",
+        "unit_price": "1.35",
+        "amount": "337.50"
+      },
+      {
+        "item_code": null,
+        "description": "Prepress file check and digital proofs",
+        "quantity": "1",
+        "unit_price": "65.00",
+        "amount": "65.00"
+      }
+    ]
+  }
+}

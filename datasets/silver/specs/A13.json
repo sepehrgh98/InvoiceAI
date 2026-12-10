@@ -1,0 +1,64 @@
+{
+  "case_id": "A13",
+  "kind": "A",
+  "title": "zero tax",
+  "planted": null,
+  "expected_status": "approved",
+  "note": "silver A13: zero tax",
+  "currency": "USD",
+  "presentation": {
+    "template": "classic",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "USD",
+    "amount_symbol": "$",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Fernbarrow Landscape Services",
+    "vendor_address": "184 Sedge Lantern Way\nWellsedge, OR 97000",
+    "customer_name": "Alderquill Community Learning Center",
+    "customer_address": "62 Pebble Finch Lane\nWellsedge, OR 97000",
+    "invoice_number": "FLS-2026-041",
+    "invoice_date": "2026-05-14",
+    "due_date": "2026-06-13",
+    "subtotal": "826.50",
+    "taxes": [
+      {
+        "label": "Sales Tax (Exempt)",
+        "rate": "0",
+        "amount": "0.00"
+      }
+    ],
+    "total": "826.50",
+    "line_items": [
+      {
+        "item_code": "MB-210",
+        "description": "Shredded bark mulch, cubic yard",
+        "quantity": "4",
+        "unit_price": "48.75",
+        "amount": "195.00"
+      },
+      {
+        "item_code": null,
+        "description": "Planting bed cleanup and edging, labor hour",
+        "quantity": "6",
+        "unit_price": "62.50",
+        "amount": "375.00"
+      },
+      {
+        "item_code": "PL-115",
+        "description": "Native sedge plug, installed",
+        "quantity": "18",
+        "unit_price": "14.25",
+        "amount": "256.50"
+      }
+    ]
+  }
+}

@@ -11,6 +11,7 @@ requires-python = ">=3.10"
 dependencies = [
     "anthropic",
     "ollama",
+    "openai",
     "pydantic>=2.6",
     "pypdfium2",
     "pytesseract",
@@ -30,6 +31,7 @@ include = ["invoiceai*", "evaluation*"]
 
 [tool.setuptools.package-data]
 invoiceai = ["prompts/*.md"]
+evaluation = ["dataset/prompts/*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,0 +1,62 @@
+{
+  "case_id": "A12",
+  "kind": "A",
+  "title": "two taxes",
+  "planted": null,
+  "expected_status": "approved",
+  "note": "silver A12: two taxes",
+  "currency": "CAD",
+  "presentation": {
+    "template": "compact",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "CAD",
+    "amount_symbol": "$",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Laboratoire dentaire Ormemaille",
+    "vendor_address": "184, rue des Aulnes-Dorés\nQuébec QC G1N 4B2",
+    "customer_name": "Clinique dentaire Clairivoire",
+    "customer_address": "627, avenue du Merle-Cendré\nLévis QC G6V 3K7",
+    "invoice_number": "ODM-2026-0148",
+    "invoice_date": "2026-07-22",
+    "due_date": "2026-08-21",
+    "subtotal": "300.00",
+    "taxes": [
+      {
+        "label": "GST",
+        "rate": "5",
+        "amount": "15.00"
+      },
+      {
+        "label": "QST",
+        "rate": "9.975",
+        "amount": "29.93"
+      }
+    ],
+    "total": "344.93",
+    "line_items": [
+      {
+        "item_code": "DM-120",
+        "description": "Resin dental arch model for in-office display, non-patient-specific",
+        "quantity": "3",
+        "unit_price": "80.00",
+        "amount": "240.00"
+      },
+      {
+        "item_code": null,
+        "description": "Lidded storage tray for dental display models",
+        "quantity": "4",
+        "unit_price": "15.00",
+        "amount": "60.00"
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "case_id": "B08",
+  "kind": "B",
+  "title": "no invoice number",
+  "planted": "missing_invoice_number",
+  "expected_status": "needs_review",
+  "note": "silver B08: no invoice number (planted: missing_invoice_number)",
+  "currency": "USD",
+  "presentation": {
+    "template": "compact",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "USD",
+    "amount_symbol": "$",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Fernspoke Landscape Care",
+    "vendor_address": "214 Brackenmill Lane\nOakhollow, OR 97000",
+    "customer_name": "Wrenbarrow Business Court",
+    "customer_address": "683 Slatefin Drive\nOakhollow, OR 97000",
+    "invoice_number": null,
+    "invoice_date": "2026-05-12",
+    "due_date": "2026-06-11",
+    "subtotal": "720.00",
+    "taxes": [],
+    "total": "720.00",
+    "line_items": [
+      {
+        "item_code": "MC-110",
+        "description": "Lawn mowing and walkway edging (per visit)",
+        "quantity": "3",
+        "unit_price": "85.00",
+        "amount": "255.00"
+      },
+      {
+        "item_code": null,
+        "description": "Shrub pruning and shaping (per crew hour)",
+        "quantity": "4",
+        "unit_price": "72.50",
+        "amount": "290.00"
+      },
+      {
+        "item_code": "CL-125",
+        "description": "Landscape bed cleanup and green waste hauling",
+        "quantity": "1",
+        "unit_price": "175.00",
+        "amount": "175.00"
+      }
+    ]
+  }
+}

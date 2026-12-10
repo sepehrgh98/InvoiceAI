@@ -1,0 +1,64 @@
+{
+  "case_id": "B10",
+  "kind": "B",
+  "title": "no vendor name",
+  "planted": "missing_vendor_name",
+  "expected_status": "needs_review",
+  "note": "silver B10: no vendor name (planted: missing_vendor_name)",
+  "currency": "USD",
+  "presentation": {
+    "template": "modern",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "USD",
+    "amount_symbol": "$",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": null,
+    "vendor_address": "4827 Indigo Hem Drive\nSuite 204\nAustin, TX 78758",
+    "customer_name": "Juniper Lantern Outpatient Clinic",
+    "customer_address": "1638 Copper Wren Avenue\nSuite 110\nAustin, TX 78727",
+    "invoice_number": "MU-260814",
+    "invoice_date": "2026-08-14",
+    "due_date": "2026-09-13",
+    "subtotal": "756.00",
+    "taxes": [
+      {
+        "label": "Sales Tax",
+        "rate": "8.25",
+        "amount": "62.37"
+      }
+    ],
+    "total": "818.37",
+    "line_items": [
+      {
+        "item_code": "ST-214",
+        "description": "Unisex V-neck scrub top, navy, medium",
+        "quantity": "12",
+        "unit_price": "30.00",
+        "amount": "360.00"
+      },
+      {
+        "item_code": "SP-316",
+        "description": "Unisex drawstring scrub pants, navy, medium",
+        "quantity": "8",
+        "unit_price": "36.00",
+        "amount": "288.00"
+      },
+      {
+        "item_code": null,
+        "description": "Snap-front scrub jacket, charcoal, large",
+        "quantity": "3",
+        "unit_price": "36.00",
+        "amount": "108.00"
+      }
+    ]
+  }
+}

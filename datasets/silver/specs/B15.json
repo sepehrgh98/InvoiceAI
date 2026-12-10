@@ -1,0 +1,64 @@
+{
+  "case_id": "B15",
+  "kind": "B",
+  "title": "€ printed, invoice in CAD",
+  "planted": "currency_clash",
+  "expected_status": "needs_review",
+  "note": "silver B15: € printed, invoice in CAD (planted: currency_clash)",
+  "currency": "CAD",
+  "presentation": {
+    "template": "classic",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "CAD",
+    "amount_symbol": "€",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Thimblegrove Furniture Upholstery",
+    "vendor_address": "48 Bobbinmere Lane\nOttawa, ON, Canada",
+    "customer_name": "Larkfen Interior Design Studio",
+    "customer_address": "173 Reedglass Crescent, Unit 4\nOttawa, ON, Canada",
+    "invoice_number": "TFU-2026-087",
+    "invoice_date": "2026-07-22",
+    "due_date": "2026-08-21",
+    "subtotal": "1045.00",
+    "taxes": [
+      {
+        "label": "HST (Ontario)",
+        "rate": "13",
+        "amount": "135.85"
+      }
+    ],
+    "total": "1180.85",
+    "line_items": [
+      {
+        "item_code": "UP-210",
+        "description": "Reupholster lounge chairs in customer-supplied fabric",
+        "quantity": "2",
+        "unit_price": "315.00",
+        "amount": "630.00"
+      },
+      {
+        "item_code": null,
+        "description": "Reupholster entry bench seat in customer-supplied fabric",
+        "quantity": "1",
+        "unit_price": "245.00",
+        "amount": "245.00"
+      },
+      {
+        "item_code": "FM-045",
+        "description": "Cut-to-size high-density foam inserts for lounge chair seats and backs",
+        "quantity": "4",
+        "unit_price": "42.50",
+        "amount": "170.00"
+      }
+    ]
+  }
+}

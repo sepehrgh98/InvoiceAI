@@ -1,0 +1,64 @@
+{
+  "case_id": "B14",
+  "kind": "B",
+  "title": "£ printed, invoice in EUR",
+  "planted": "currency_clash",
+  "expected_status": "needs_review",
+  "note": "silver B14: £ printed, invoice in EUR (planted: currency_clash)",
+  "currency": "EUR",
+  "presentation": {
+    "template": "compact",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "EUR",
+    "amount_symbol": "£",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Klarbogen Laborglas GmbH",
+    "vendor_address": "Quarzfalterweg 14\n90411 Nürnberg\nDeutschland",
+    "customer_name": "Silberweiden Werkstoffprüfung GmbH",
+    "customer_address": "Kupferfinkenstraße 27\n86167 Augsburg\nDeutschland",
+    "invoice_number": "KL-2026-0148",
+    "invoice_date": "2026-07-22",
+    "due_date": "2026-08-21",
+    "subtotal": "182.00",
+    "taxes": [
+      {
+        "label": "Umsatzsteuer",
+        "rate": "19",
+        "amount": "34.58"
+      }
+    ],
+    "total": "216.58",
+    "line_items": [
+      {
+        "item_code": "BG-250",
+        "description": "Borosilikat-Becherglas, niedrige Form, 250 ml",
+        "quantity": "6",
+        "unit_price": "12.40",
+        "amount": "74.40"
+      },
+      {
+        "item_code": "MZ-100",
+        "description": "Glasmesszylinder mit Glasfuß, 100 ml",
+        "quantity": "4",
+        "unit_price": "18.75",
+        "amount": "75.00"
+      },
+      {
+        "item_code": null,
+        "description": "Uhrglas, Durchmesser 90 mm",
+        "quantity": "10",
+        "unit_price": "3.26",
+        "amount": "32.60"
+      }
+    ]
+  }
+}

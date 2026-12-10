@@ -1,0 +1,71 @@
+{
+  "case_id": "B02",
+  "kind": "B",
+  "title": "bad subtotal",
+  "planted": "bad_subtotal",
+  "expected_status": "needs_review",
+  "note": "silver B02: bad subtotal (planted: bad_subtotal)",
+  "currency": "USD",
+  "presentation": {
+    "template": "compact",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "USD",
+    "amount_symbol": "$",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Copperwake Solar Installation",
+    "vendor_address": "1846 Sunspoke Drive\nAldertrace, CO 80938",
+    "customer_name": "Brindlefen Woodcraft Studio",
+    "customer_address": "376 Kilnfinch Lane\nAldertrace, CO 80938",
+    "invoice_number": "CWS-2026-084",
+    "invoice_date": "2026-08-12",
+    "due_date": "2026-09-11",
+    "subtotal": "7250.00",
+    "taxes": [
+      {
+        "label": "Sales tax",
+        "rate": "7.5",
+        "amount": "543.75"
+      }
+    ],
+    "total": "7793.75",
+    "line_items": [
+      {
+        "item_code": "PV-410",
+        "description": "410-watt rooftop solar panel",
+        "quantity": "12",
+        "unit_price": "285.00",
+        "amount": "3420.00"
+      },
+      {
+        "item_code": "INV-5K",
+        "description": "5-kilowatt grid-tied inverter",
+        "quantity": "1",
+        "unit_price": "1780.00",
+        "amount": "1780.00"
+      },
+      {
+        "item_code": "RM-12",
+        "description": "Roof mounting hardware kit per panel",
+        "quantity": "12",
+        "unit_price": "42.50",
+        "amount": "510.00"
+      },
+      {
+        "item_code": null,
+        "description": "Solar installation and commissioning labor (hours)",
+        "quantity": "16",
+        "unit_price": "95.00",
+        "amount": "1520.00"
+      }
+    ]
+  }
+}

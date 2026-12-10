@@ -1,0 +1,71 @@
+{
+  "case_id": "A03",
+  "kind": "A",
+  "title": "currency GBP",
+  "planted": null,
+  "expected_status": "approved",
+  "note": "silver A03: currency GBP",
+  "currency": "GBP",
+  "presentation": {
+    "template": "compact",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "GBP",
+    "amount_symbol": "£",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Copperfen Event Catering Ltd",
+    "vendor_address": "14 Saffronwold Mews\nMerewick, North Yorkshire",
+    "customer_name": "Thistlemere Studio Works Ltd",
+    "customer_address": "8 Loomfinch Yard\nBrindleford, West Yorkshire",
+    "invoice_number": "CEC-2026-083",
+    "invoice_date": "2026-07-22",
+    "due_date": "2026-08-21",
+    "subtotal": "1794.00",
+    "taxes": [
+      {
+        "label": "VAT",
+        "rate": "20",
+        "amount": "358.80"
+      }
+    ],
+    "total": "2152.80",
+    "line_items": [
+      {
+        "item_code": "BUF-12",
+        "description": "Summer buffet lunch per guest",
+        "quantity": "48",
+        "unit_price": "24.50",
+        "amount": "1176.00"
+      },
+      {
+        "item_code": "REF-04",
+        "description": "Tea, coffee and elderflower cordial per guest",
+        "quantity": "48",
+        "unit_price": "4.75",
+        "amount": "228.00"
+      },
+      {
+        "item_code": null,
+        "description": "On-site catering staff hours",
+        "quantity": "12",
+        "unit_price": "27.50",
+        "amount": "330.00"
+      },
+      {
+        "item_code": null,
+        "description": "Delivery and collection",
+        "quantity": "1",
+        "unit_price": "60.00",
+        "amount": "60.00"
+      }
+    ]
+  }
+}

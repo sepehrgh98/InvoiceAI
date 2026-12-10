@@ -1,0 +1,58 @@
+{
+  "case_id": "A14",
+  "kind": "A",
+  "title": "no tax line",
+  "planted": null,
+  "expected_status": "approved",
+  "note": "silver A14: no tax line",
+  "currency": "USD",
+  "presentation": {
+    "template": "modern",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "USD",
+    "amount_symbol": "$",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Ternquill Software Licensing LLC",
+    "vendor_address": "418 Copper Finch Way, Suite 210\nPortland, OR 97205",
+    "customer_name": "Alderweft Exhibit Fabrication LLC",
+    "customer_address": "263 Slate Petal Drive\nSalem, OR 97301",
+    "invoice_number": "TQL-2026-0148",
+    "invoice_date": "2026-07-22",
+    "due_date": "2026-08-21",
+    "subtotal": "1150.00",
+    "taxes": [],
+    "total": "1150.00",
+    "line_items": [
+      {
+        "item_code": "TQ-ED12",
+        "description": "Ternquill Project Ledger annual editor license",
+        "quantity": "15",
+        "unit_price": "48.00",
+        "amount": "720.00"
+      },
+      {
+        "item_code": "TQ-RP12",
+        "description": "Ternquill Project Ledger annual reporting add-on license",
+        "quantity": "2",
+        "unit_price": "125.00",
+        "amount": "250.00"
+      },
+      {
+        "item_code": null,
+        "description": "Ternquill Project Ledger annual sandbox workspace license",
+        "quantity": "1",
+        "unit_price": "180.00",
+        "amount": "180.00"
+      }
+    ]
+  }
+}

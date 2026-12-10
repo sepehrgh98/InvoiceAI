@@ -1,0 +1,64 @@
+{
+  "case_id": "A21",
+  "kind": "A",
+  "title": "different font",
+  "planted": null,
+  "expected_status": "approved",
+  "note": "silver A21: different font",
+  "currency": "USD",
+  "presentation": {
+    "template": "modern",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "USD",
+    "amount_symbol": "$",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Georgia",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Brindle Quoin Commercial Printing",
+    "vendor_address": "4826 Inkfinch Drive, Suite 120\nAustin, TX 78744",
+    "customer_name": "Larkmere Exhibit Studio",
+    "customer_address": "7312 Thimblegrove Lane, Suite 210\nAustin, TX 78745",
+    "invoice_number": "BQ-260917",
+    "invoice_date": "2026-09-17",
+    "due_date": "2026-10-17",
+    "subtotal": "1225.00",
+    "taxes": [
+      {
+        "label": "Sales Tax",
+        "rate": "8.25",
+        "amount": "101.06"
+      }
+    ],
+    "total": "1326.06",
+    "line_items": [
+      {
+        "item_code": "PC-57",
+        "description": "5 x 7 in. full-color exhibit postcards, two-sided, on 14 pt matte cardstock",
+        "quantity": "1500",
+        "unit_price": "0.42",
+        "amount": "630.00"
+      },
+      {
+        "item_code": "BR-TRI",
+        "description": "Tri-fold exhibit brochures, 8.5 x 11 in. flat, on 100 lb satin text stock",
+        "quantity": "750",
+        "unit_price": "0.68",
+        "amount": "510.00"
+      },
+      {
+        "item_code": null,
+        "description": "Prepress setup and hard-copy color proofs for both print runs",
+        "quantity": "1",
+        "unit_price": "85.00",
+        "amount": "85.00"
+      }
+    ]
+  }
+}

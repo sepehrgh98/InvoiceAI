@@ -1,0 +1,36 @@
+{
+  "case_id": "A15",
+  "kind": "A",
+  "title": "no line items",
+  "planted": null,
+  "expected_status": "approved",
+  "note": "silver A15: no line items",
+  "currency": "USD",
+  "presentation": {
+    "template": "compact",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "USD",
+    "amount_symbol": "$",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Thimblefern Medical Uniforms",
+    "vendor_address": "1847 Purlgrove Lane\nMadison, WI 53704",
+    "customer_name": "Alderquill Outpatient Clinic",
+    "customer_address": "629 Mosslark Drive, Suite 210\nMadison, WI 53718",
+    "invoice_number": "TMU-260819",
+    "invoice_date": "2026-08-19",
+    "due_date": null,
+    "subtotal": "175.00",
+    "taxes": [],
+    "total": "175.00",
+    "line_items": []
+  }
+}

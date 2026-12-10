@@ -1,0 +1,58 @@
+{
+  "case_id": "A22",
+  "kind": "A",
+  "title": "totals at the top",
+  "planted": null,
+  "expected_status": "approved",
+  "note": "silver A22: totals at the top",
+  "currency": "USD",
+  "presentation": {
+    "template": "compact",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "USD",
+    "amount_symbol": "$",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": true,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Larkfen IT Consulting",
+    "vendor_address": "184 Copper Quill Way, Suite 210\nBrindle Creek, OR 97041",
+    "customer_name": "Sablewick Fixture Works",
+    "customer_address": "62 Alder Spindle Lane\nMallow Ridge, OR 97128",
+    "invoice_number": "LF-2026-042",
+    "invoice_date": "2026-07-22",
+    "due_date": "2026-08-21",
+    "subtotal": "2130.00",
+    "taxes": [],
+    "total": "2130.00",
+    "line_items": [
+      {
+        "item_code": "IT-110",
+        "description": "IT infrastructure assessment (hours)",
+        "quantity": "6",
+        "unit_price": "165.00",
+        "amount": "990.00"
+      },
+      {
+        "item_code": "IT-245",
+        "description": "Workstation migration planning (hours)",
+        "quantity": "4.5",
+        "unit_price": "160.00",
+        "amount": "720.00"
+      },
+      {
+        "item_code": null,
+        "description": "Backup recovery procedure documentation (hours)",
+        "quantity": "3",
+        "unit_price": "140.00",
+        "amount": "420.00"
+      }
+    ]
+  }
+}

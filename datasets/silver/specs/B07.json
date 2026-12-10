@@ -1,0 +1,53 @@
+{
+  "case_id": "B07",
+  "kind": "B",
+  "title": "unclear amount 1,234",
+  "planted": "unclear_amount",
+  "expected_status": "needs_review",
+  "note": "silver B07: unclear amount 1,234 (planted: unclear_amount)",
+  "currency": "USD",
+  "presentation": {
+    "template": "modern",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "USD",
+    "amount_symbol": "$",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": [
+      "subtotal"
+    ]
+  },
+  "content": {
+    "vendor_name": "Ivory Fen Dental Laboratory",
+    "vendor_address": "1846 Glazewick Lane, Suite 210\nMadison, WI 53704",
+    "customer_name": "Fernmere Family Dentistry",
+    "customer_address": "729 Briarfen Drive, Suite 120\nSun Prairie, WI 53590",
+    "invoice_number": "IF-260714",
+    "invoice_date": "2026-07-14",
+    "due_date": "2026-08-13",
+    "subtotal": "1234.00",
+    "taxes": [],
+    "total": "1234.00",
+    "line_items": [
+      {
+        "item_code": "ZC-110",
+        "description": "Custom monolithic zirconia crown",
+        "quantity": "4",
+        "unit_price": "248.50",
+        "amount": "994.00"
+      },
+      {
+        "item_code": null,
+        "description": "Custom titanium implant abutment",
+        "quantity": "1",
+        "unit_price": "240.00",
+        "amount": "240.00"
+      }
+    ]
+  }
+}

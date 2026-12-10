@@ -1,0 +1,58 @@
+{
+  "case_id": "B04",
+  "kind": "B",
+  "title": "bad total",
+  "planted": "bad_total",
+  "expected_status": "needs_review",
+  "note": "silver B04: bad total (planted: bad_total)",
+  "currency": "USD",
+  "presentation": {
+    "template": "modern",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "USD",
+    "amount_symbol": "$",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Crumbfen Wholesale Bakery",
+    "vendor_address": "184 Proofing Mill Lane\nBriarweft, OR 97000",
+    "customer_name": "Juniper Latch Café",
+    "customer_address": "62 Copper Apron Way\nBriarweft, OR 97000",
+    "invoice_number": "CW-2026-0148",
+    "invoice_date": "2026-07-22",
+    "due_date": "2026-08-21",
+    "subtotal": "312.00",
+    "taxes": [],
+    "total": "315.00",
+    "line_items": [
+      {
+        "item_code": "SL-06",
+        "description": "Oat sourdough loaves, case of 6",
+        "quantity": "8",
+        "unit_price": "19.50",
+        "amount": "156.00"
+      },
+      {
+        "item_code": "FR-24",
+        "description": "Rosemary focaccia rolls, case of 24",
+        "quantity": "4",
+        "unit_price": "24.00",
+        "amount": "96.00"
+      },
+      {
+        "item_code": null,
+        "description": "Pear and rye hand pies, case of 12",
+        "quantity": "3",
+        "unit_price": "20.00",
+        "amount": "60.00"
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "case_id": "A08",
+  "kind": "A",
+  "title": "number format 1,234.56 with large amounts",
+  "planted": null,
+  "expected_status": "approved",
+  "note": "silver A08: number format 1,234.56 with large amounts",
+  "currency": "USD",
+  "presentation": {
+    "template": "modern",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "USD",
+    "amount_symbol": "$",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Silverfen Translation Services",
+    "vendor_address": "418 Glossary Quay, Suite 260\nPortland, OR 97205",
+    "customer_name": "Alderwake Industrial Systems",
+    "customer_address": "7624 Rivetcrest Drive, Suite 400\nDenver, CO 80202",
+    "invoice_number": "ST-2026-084",
+    "invoice_date": "2026-07-22",
+    "due_date": "2026-08-21",
+    "subtotal": "1450149.66",
+    "taxes": [],
+    "total": "1450149.66",
+    "line_items": [
+      {
+        "item_code": "TR-DE",
+        "description": "English-to-German translation of technical manuals and service bulletins (per source word)",
+        "quantity": "4800137",
+        "unit_price": "0.18",
+        "amount": "864024.66"
+      },
+      {
+        "item_code": "TR-FR",
+        "description": "English-to-French translation of installation guides and training materials (per source word)",
+        "quantity": "3200000",
+        "unit_price": "0.16",
+        "amount": "512000.00"
+      },
+      {
+        "item_code": null,
+        "description": "Multilingual desktop publishing and layout verification (per page)",
+        "quantity": "1250",
+        "unit_price": "42.50",
+        "amount": "53125.00"
+      },
+      {
+        "item_code": null,
+        "description": "Bilingual terminology audit and glossary delivery (per product family)",
+        "quantity": "24",
+        "unit_price": "875.00",
+        "amount": "21000.00"
+      }
+    ]
+  }
+}

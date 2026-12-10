@@ -1,0 +1,64 @@
+{
+  "case_id": "A25",
+  "kind": "A",
+  "title": "only Net 30 printed",
+  "planted": null,
+  "expected_status": "approved",
+  "note": "silver A25: only Net 30 printed",
+  "currency": "USD",
+  "presentation": {
+    "template": "classic",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "USD",
+    "amount_symbol": "$",
+    "labels": {},
+    "payment_terms": "Net 30",
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Mallowfen Veterinary Supply",
+    "vendor_address": "184 Quillreed Commerce Drive\nBramble Reach, TX 78942",
+    "customer_name": "Copperwren Animal Clinic",
+    "customer_address": "62 Pebblefern Lane, Suite 3\nBramble Reach, TX 78942",
+    "invoice_number": "MVS-260817",
+    "invoice_date": "2026-08-17",
+    "due_date": null,
+    "subtotal": "220.00",
+    "taxes": [
+      {
+        "label": "Sales Tax",
+        "rate": "8.25",
+        "amount": "18.15"
+      }
+    ],
+    "total": "238.15",
+    "line_items": [
+      {
+        "item_code": "GP-410",
+        "description": "Sterile gauze pads, 4 x 4 in, box of 100",
+        "quantity": "4",
+        "unit_price": "24.80",
+        "amount": "99.20"
+      },
+      {
+        "item_code": null,
+        "description": "Cohesive veterinary bandage, 2 in, pack of 4 rolls",
+        "quantity": "6",
+        "unit_price": "8.40",
+        "amount": "50.40"
+      },
+      {
+        "item_code": "EP-250",
+        "description": "Disposable absorbent exam table pads, case of 50",
+        "quantity": "2",
+        "unit_price": "35.20",
+        "amount": "70.40"
+      }
+    ]
+  }
+}

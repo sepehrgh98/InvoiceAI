@@ -1,0 +1,58 @@
+{
+  "case_id": "B01",
+  "kind": "B",
+  "title": "bad line amount",
+  "planted": "bad_line_amount",
+  "expected_status": "needs_review",
+  "note": "silver B01: bad line amount (planted: bad_line_amount)",
+  "currency": "USD",
+  "presentation": {
+    "template": "modern",
+    "number_format": "1,234.56",
+    "date_format": "2026-07-22",
+    "currency_label": "USD",
+    "amount_symbol": "$",
+    "labels": {},
+    "payment_terms": null,
+    "quantity_unit": null,
+    "totals_on_top": false,
+    "pages": 1,
+    "font": "Helvetica",
+    "whole_amounts": []
+  },
+  "content": {
+    "vendor_name": "Brackenfold Architecture Studio",
+    "vendor_address": "418 Sillstone Lane, Suite 210\nAlderfen, OR",
+    "customer_name": "Merewick Commons Development LLC",
+    "customer_address": "65 Lantern Sedge Drive\nAlderfen, OR",
+    "invoice_number": "BFA-2026-047",
+    "invoice_date": "2026-07-22",
+    "due_date": "2026-08-21",
+    "subtotal": "2425.00",
+    "taxes": [],
+    "total": "2425.00",
+    "line_items": [
+      {
+        "item_code": "SD-110",
+        "description": "Schematic floor plan development (hours)",
+        "quantity": "8",
+        "unit_price": "150.00",
+        "amount": "1200.00"
+      },
+      {
+        "item_code": "DD-220",
+        "description": "Exterior elevation revisions (hours)",
+        "quantity": "5",
+        "unit_price": "175.00",
+        "amount": "925.00"
+      },
+      {
+        "item_code": null,
+        "description": "Existing conditions drawing updates (hours)",
+        "quantity": "3",
+        "unit_price": "100.00",
+        "amount": "300.00"
+      }
+    ]
+  }
+}
