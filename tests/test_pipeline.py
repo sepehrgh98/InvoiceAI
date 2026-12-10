@@ -149,6 +149,56 @@ def test_readers_run_at_the_same_time():
     assert result.status is Status.APPROVED
 
 
+# --- single-reader mode ------------------------------------------------------
+
+
+def make_single_pipeline(reply, load=fake_load):
+    writer = FakeWriter()
+    pipeline = Pipeline(
+        reader=FakeReader(HAIKU, reply, cost="0.001"),
+        checker=None,
+        checks=ALL_CHECKS,
+        writer=writer,
+        load=load,
+    )
+    return pipeline, writer
+
+
+def test_single_reader_clean_invoice_is_approved():
+    pipeline, writer = make_single_pipeline(atlas_reply())
+
+    result, _ = pipeline.run(SOURCE)
+
+    assert result.status is Status.APPROVED
+    assert result.issues == []
+    assert confidences(result) == {Confidence.HIGH}
+    assert result.meta.models == [HAIKU]
+    assert result.meta.cost_usd == Decimal("0.001")
+    assert [model for model, _ in writer.saved[0][2]] == [HAIKU]
+
+
+def test_single_reader_failed_check_marks_only_that_field_low():
+    pipeline, _ = make_single_pipeline(atlas_reply(total=found("$1,579.63")))
+
+    result, _ = pipeline.run(SOURCE)
+
+    assert result.status is Status.NEEDS_REVIEW
+    assert [issue.field for issue in result.issues] == ["total"]
+    assert result.total.confidence is Confidence.LOW
+    assert result.invoice_number.confidence is Confidence.HIGH  # not "all low" as when a model fails
+
+
+def test_single_reader_failure_goes_to_review():
+    pipeline, _ = make_single_pipeline(ReaderError("timeout after 3 retries"))
+
+    result, _ = pipeline.run(SOURCE)
+
+    assert result.status is Status.NEEDS_REVIEW
+    assert result.issues[0].reason == "claude-haiku-5-5 failed: timeout after 3 retries"
+    assert result.total.state is State.UNREADABLE
+    assert confidences(result) == {Confidence.LOW}
+
+
 # --- build_pipeline ----------------------------------------------------------
 
 
@@ -170,6 +220,16 @@ def test_build_pipeline_from_config():
     assert isinstance(pipeline.checker, OllamaReader) and pipeline.checker.model == "qwen2.5vl:7b"
     assert [check.name for check in pipeline.checks] == ["total", "dates"]
     assert isinstance(pipeline.writer, JsonFileWriter)
+
+
+def test_build_pipeline_without_checker_is_single_reader():
+    settings = config()
+    del settings["checker"]
+
+    pipeline = build_pipeline(settings)
+
+    assert pipeline.checker is None
+    assert pipeline.readers == [pipeline.reader]
 
 
 def test_build_pipeline_rejects_unknown_reader_type():

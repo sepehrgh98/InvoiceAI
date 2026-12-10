@@ -4,6 +4,10 @@
     -> checks -> decide -> write
 
 Any failure goes to review, never silently to approved.
+
+Single-reader mode (no checker in the config): one model reads, there is nothing
+to compare, and only the checks can send the invoice to review. Used by the
+one-model setups in the evaluation.
 """
 
 import time
@@ -37,13 +41,14 @@ class Pipeline:
     def __init__(
         self,
         reader: Reader,
-        checker: Reader,
+        checker: Reader | None,
         checks: list[Check],
         writer: Writer,
         load: Callable[[Path], list[bytes]] = load_pages,
     ):
         self.reader = reader
-        self.checker = checker
+        self.checker = checker  # None means single-reader mode
+        self.readers = [reader] if checker is None else [reader, checker]
         self.checks = checks
         self.writer = writer
         self.load = load
@@ -57,25 +62,29 @@ class Pipeline:
             readings: list[ModelReading] = []
             result = _failed_invoice([Issue(field="file", reason=f"File could not be opened: {error}")])
         else:
-            readings = self._read_both(pages)
+            readings = self._read_all(pages)
             result = self._verify(readings)
 
         result.meta = Meta(
-            models=[self.reader.model, self.checker.model],
+            models=[reader.model for reader in self.readers],
             latency_ms=round((time.perf_counter() - start) * 1000),
             cost_usd=sum((r.meta.cost_usd for _, r in readings if isinstance(r, Invoice)), Decimal("0.00")),
         )
         saved = self.writer.write(result, path, readings)
         return result, saved
 
-    def _read_both(self, pages: list[bytes]) -> list[ModelReading]:
-        """Reader and checker read at the same time; a file takes as long as the slower one."""
-        with ThreadPoolExecutor(max_workers=2) as pool:
-            futures = [pool.submit(_read, reader, pages) for reader in (self.reader, self.checker)]
-            return [(reader.model, future.result()) for reader, future in zip((self.reader, self.checker), futures)]
+    def _read_all(self, pages: list[bytes]) -> list[ModelReading]:
+        """All readers read at the same time; a file takes as long as the slowest one."""
+        with ThreadPoolExecutor(max_workers=len(self.readers)) as pool:
+            futures = [pool.submit(_read, reader, pages) for reader in self.readers]
+            return [(reader.model, future.result()) for reader, future in zip(self.readers, futures)]
 
     def _verify(self, readings: list[ModelReading]) -> Invoice:
-        """Compare, check and decide. With fewer than two readings, nothing can be confirmed."""
+        """Compare, check and decide.
+
+        Two readers: both answers are compared; if one failed, nothing can be confirmed.
+        One reader (single-reader mode): no comparison, only the checks decide.
+        """
         answered = [(model, normalize_invoice(r)) for model, r in readings if isinstance(r, Invoice)]
         failures = [Issue(field="reader", reason=f"{model} failed: {r}") for model, r in readings if isinstance(r, ReaderError)]
 
@@ -84,7 +93,11 @@ class Pipeline:
             merged, issues = compare(first, second, first_name, second_name)
             return decide(merged, issues + self._run_checks(merged))
 
-        if len(answered) == 1:  # only one model answered: show its reading, but trust nothing
+        if len(answered) == 1 and len(self.readers) == 1:  # single-reader mode: only checks decide
+            [(_, only)] = answered
+            return decide(only, self._run_checks(only))
+
+        if len(answered) == 1:  # one of two models failed: show its reading, but trust nothing
             [(_, only)] = answered
             result = decide(only, failures + self._run_checks(only))
             return _all_low(result)
@@ -96,7 +109,10 @@ class Pipeline:
 
 
 def build_pipeline(config: dict) -> Pipeline:
-    """Assemble the pipeline from config.yaml: models, checks and output folder."""
+    """Assemble the pipeline from config.yaml: models, checks and output folder.
+
+    No `checker` section means single-reader mode.
+    """
     checks = []
     for name in config["checks"]:
         if name not in CHECKS:
@@ -104,7 +120,7 @@ def build_pipeline(config: dict) -> Pipeline:
         checks.append(CHECKS[name]())
     return Pipeline(
         reader=_build_reader(config["reader"]),
-        checker=_build_reader(config["checker"]),
+        checker=_build_reader(config["checker"]) if "checker" in config else None,
         checks=checks,
         writer=JsonFileWriter(Path(config["output_dir"])),
     )
