@@ -1,0 +1,84 @@
+{
+  "vendor_name": {
+    "raw": "NORDLICHT LABS GmbH",
+    "state": "found",
+    "value": "NORDLICHT LABS GmbH",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "NL-40851",
+    "state": "found",
+    "value": "NL-40851",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-07-30",
+    "state": "found",
+    "value": "2026-07-30",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": null,
+    "state": "missing",
+    "value": null,
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "EUR",
+    "state": "found",
+    "value": "EUR",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "€980.00",
+    "state": "found",
+    "value": "980.00",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "found",
+    "items": [
+      {
+        "label": {
+          "raw": "VAT",
+          "state": "found",
+          "value": "VAT",
+          "confidence": "high"
+        },
+        "rate": {
+          "raw": "20%",
+          "state": "found",
+          "value": "20",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "€196.00",
+          "state": "found",
+          "value": "196.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "total": {
+    "raw": "€1,176.00",
+    "state": "found",
+    "value": "1176.00",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "missing",
+    "items": []
+  },
+  "status": "approved",
+  "reviewed": false,
+  "issues": [],
+  "meta": {
+    "models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "latency_ms": 4385,
+    "cost_usd": "0.02563"
+  }
+}

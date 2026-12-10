@@ -1,0 +1,48 @@
+{
+  "setup": "reference",
+  "dataset": "golden",
+  "run": 1,
+  "started": "2026-12-10T16:57:56+00:00",
+  "git_commit": "5edfb76",
+  "files": [
+    "01_maple_tech_invoice_sample.pdf",
+    "01_maple_tech_invoice_sample__blur.png",
+    "01_maple_tech_invoice_sample__lowres.jpg",
+    "01_maple_tech_invoice_sample__noise.png",
+    "01_maple_tech_invoice_sample__tampered.png",
+    "01_maple_tech_invoice_sample__tilt.png",
+    "02_atlas_office_invoice_sample.png",
+    "02_atlas_office_invoice_sample__blur.png",
+    "02_atlas_office_invoice_sample__lowres.jpg",
+    "02_atlas_office_invoice_sample__noise.png",
+    "02_atlas_office_invoice_sample__tampered.png",
+    "02_atlas_office_invoice_sample__tilt.png",
+    "04_nordlicht_labs_invoice_sample.pdf",
+    "04_nordlicht_labs_invoice_sample__blur.png",
+    "04_nordlicht_labs_invoice_sample__lowres.jpg",
+    "04_nordlicht_labs_invoice_sample__noise.png",
+    "04_nordlicht_labs_invoice_sample__tampered.png",
+    "04_nordlicht_labs_invoice_sample__tilt.png"
+  ],
+  "config": {
+    "reader": {
+      "type": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    "checker": {
+      "type": "claude",
+      "model": "claude-haiku-5-5"
+    },
+    "checks": [
+      "unreadable",
+      "required_fields",
+      "ambiguous_format",
+      "line_math",
+      "line_sum",
+      "tax_math",
+      "total",
+      "dates",
+      "currency_match"
+    ]
+  }
+}

@@ -131,10 +131,14 @@ def _write_manifest(out: Path, name: str, config: dict, job: Job, run: int) -> N
 
 
 def _git_commit() -> str:
-    """The current commit, with "+changes" when the working tree has uncommitted changes."""
+    """The current commit, with "+changes" when the working tree has uncommitted changes.
+
+    results/ is left out: a run's own outputs are not a change to the code.
+    """
     try:
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
-        dirty = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True, check=True).stdout.strip()
+        status = ["git", "status", "--porcelain", "--", ".", ":(exclude)results"]
+        dirty = subprocess.run(status, capture_output=True, text=True, check=True).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
         return "unknown"
     return commit + ("+changes" if dirty else "")

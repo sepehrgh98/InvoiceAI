@@ -1,0 +1,186 @@
+{
+  "vendor_name": {
+    "raw": null,
+    "state": "missing",
+    "value": null,
+    "confidence": "low"
+  },
+  "invoice_number": {
+    "raw": "MU-260814",
+    "state": "found",
+    "value": "MU-260814",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-08-14",
+    "state": "found",
+    "value": "2026-08-14",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-09-13",
+    "state": "found",
+    "value": "2026-09-13",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$756.00",
+    "state": "found",
+    "value": "756.00",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "found",
+    "items": [
+      {
+        "label": {
+          "raw": "Sales Tax",
+          "state": "found",
+          "value": "Sales Tax",
+          "confidence": "high"
+        },
+        "rate": {
+          "raw": "8.25%",
+          "state": "found",
+          "value": "8.25",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$62.37",
+          "state": "found",
+          "value": "62.37",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "total": {
+    "raw": "$818.37",
+    "state": "found",
+    "value": "818.37",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "ST-214",
+          "state": "found",
+          "value": "ST-214",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Unisex V-neck scrub top, navy, medium",
+          "state": "found",
+          "value": "Unisex V-neck scrub top, navy, medium",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "12",
+          "state": "found",
+          "value": "12",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$30.00",
+          "state": "found",
+          "value": "30.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$360.00",
+          "state": "found",
+          "value": "360.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "SP-316",
+          "state": "found",
+          "value": "SP-316",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Unisex drawstring scrub pants, navy, medium",
+          "state": "found",
+          "value": "Unisex drawstring scrub pants, navy, medium",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "8",
+          "state": "found",
+          "value": "8",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$36.00",
+          "state": "found",
+          "value": "36.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$288.00",
+          "state": "found",
+          "value": "288.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": null,
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Snap-front scrub jacket, charcoal, large",
+          "state": "found",
+          "value": "Snap-front scrub jacket, charcoal, large",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "3",
+          "state": "found",
+          "value": "3",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$36.00",
+          "state": "found",
+          "value": "36.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$108.00",
+          "state": "found",
+          "value": "108.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "needs_review",
+  "reviewed": false,
+  "issues": [
+    {
+      "field": "vendor_name",
+      "reason": "Required field is missing from the invoice."
+    }
+  ],
+  "meta": {
+    "models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "latency_ms": 4558,
+    "cost_usd": "0.0292346"
+  }
+}

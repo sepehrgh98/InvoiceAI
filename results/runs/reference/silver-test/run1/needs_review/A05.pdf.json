@@ -1,0 +1,218 @@
+{
+  "vendor_name": {
+    "raw": "Aobane Veterinary Supply Co., Ltd.",
+    "state": "found",
+    "value": "Aobane Veterinary Supply Co., Ltd.",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "AVS-2026-0518",
+    "state": "found",
+    "value": "AVS-2026-0518",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-05-18",
+    "state": "found",
+    "value": "2026-05-18",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-06-18",
+    "state": "found",
+    "value": "2026-06-18",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "JPY",
+    "state": "found",
+    "value": "JPY",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "¥30,600",
+    "state": "found",
+    "value": null,
+    "confidence": "low"
+  },
+  "taxes": {
+    "state": "found",
+    "items": [
+      {
+        "label": {
+          "raw": "Consumption tax",
+          "state": "found",
+          "value": "Consumption tax",
+          "confidence": "high"
+        },
+        "rate": {
+          "raw": "10%",
+          "state": "found",
+          "value": "10",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "¥3,060",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        }
+      }
+    ]
+  },
+  "total": {
+    "raw": "¥33,660",
+    "state": "found",
+    "value": null,
+    "confidence": "low"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "EP-050",
+          "state": "found",
+          "value": "EP-050",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Disposable veterinary exam pads, 50 per pack",
+          "state": "found",
+          "value": "Disposable veterinary exam pads, 50 per pack",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "6",
+          "state": "found",
+          "value": "6",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "¥2,150",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "¥12,900",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "CB-075",
+          "state": "found",
+          "value": "CB-075",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Cohesive bandage rolls, 75 mm, 12 per box",
+          "state": "found",
+          "value": "Cohesive bandage rolls, 75 mm, 12 per box",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "4",
+          "state": "found",
+          "value": "4",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "¥2,880",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "¥11,520",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": null,
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Stainless steel instrument trays, 240 × 180 mm",
+          "state": "found",
+          "value": "Stainless steel instrument trays, 240 × 180 mm",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "3",
+          "state": "found",
+          "value": "3",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "¥2,060",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "¥6,180",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        }
+      }
+    ]
+  },
+  "status": "needs_review",
+  "reviewed": false,
+  "issues": [
+    {
+      "field": "subtotal",
+      "reason": "Could not convert '¥30,600' with certainty."
+    },
+    {
+      "field": "total",
+      "reason": "Could not convert '¥33,660' with certainty."
+    },
+    {
+      "field": "taxes[0].amount",
+      "reason": "Could not convert '¥3,060' with certainty."
+    },
+    {
+      "field": "line_items[0].unit_price",
+      "reason": "Could not convert '¥2,150' with certainty."
+    },
+    {
+      "field": "line_items[0].amount",
+      "reason": "Could not convert '¥12,900' with certainty."
+    },
+    {
+      "field": "line_items[1].unit_price",
+      "reason": "Could not convert '¥2,880' with certainty."
+    },
+    {
+      "field": "line_items[1].amount",
+      "reason": "Could not convert '¥11,520' with certainty."
+    },
+    {
+      "field": "line_items[2].unit_price",
+      "reason": "Could not convert '¥2,060' with certainty."
+    },
+    {
+      "field": "line_items[2].amount",
+      "reason": "Could not convert '¥6,180' with certainty."
+    }
+  ],
+  "meta": {
+    "models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "latency_ms": 4712,
+    "cost_usd": "0.029757"
+  }
+}

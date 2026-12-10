@@ -1,0 +1,192 @@
+{
+  "vendor_name": {
+    "raw": "Silverfen Translation Services",
+    "state": "found",
+    "value": "Silverfen Translation Services",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "ST-2026-084",
+    "state": "found",
+    "value": "ST-2026-084",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-07-22",
+    "state": "found",
+    "value": "2026-07-22",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-08-21",
+    "state": "found",
+    "value": "2026-08-21",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$1,450,149.66",
+    "state": "found",
+    "value": "1450149.66",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "missing",
+    "items": []
+  },
+  "total": {
+    "raw": "$1,450,149.66",
+    "state": "found",
+    "value": "1450149.66",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "TR-DE",
+          "state": "found",
+          "value": "TR-DE",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "English-to-German translation of technical manuals and service bulletins (per source word)",
+          "state": "found",
+          "value": "English-to-German translation of technical manuals and service bulletins (per source word)",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "4800137",
+          "state": "found",
+          "value": "4800137",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$0.18",
+          "state": "found",
+          "value": "0.18",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$864,024.66",
+          "state": "found",
+          "value": "864024.66",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "TR-FR",
+          "state": "found",
+          "value": "TR-FR",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "English-to-French translation of installation guides and training materials (per source word)",
+          "state": "found",
+          "value": "English-to-French translation of installation guides and training materials (per source word)",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "3200000",
+          "state": "found",
+          "value": "3200000",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$0.16",
+          "state": "found",
+          "value": "0.16",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$512,000.00",
+          "state": "found",
+          "value": "512000.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": null,
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Multilingual desktop publishing and layout verification (per page)",
+          "state": "found",
+          "value": "Multilingual desktop publishing and layout verification (per page)",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "1250",
+          "state": "found",
+          "value": "1250",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$42.50",
+          "state": "found",
+          "value": "42.50",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$53,125.00",
+          "state": "found",
+          "value": "53125.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": null,
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Bilingual terminology audit and glossary delivery (per product family)",
+          "state": "found",
+          "value": "Bilingual terminology audit and glossary delivery (per product family)",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "24",
+          "state": "found",
+          "value": "24",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$875.00",
+          "state": "found",
+          "value": "875.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$21,000.00",
+          "state": "found",
+          "value": "21000.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "approved",
+  "reviewed": false,
+  "issues": [],
+  "meta": {
+    "models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "latency_ms": 4982,
+    "cost_usd": "0.0301266"
+  }
+}

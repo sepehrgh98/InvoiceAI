@@ -1,0 +1,192 @@
+{
+  "vendor_name": {
+    "raw": "Kestrelspan Freight Forwarding LLC",
+    "state": "found",
+    "value": "Kestrelspan Freight Forwarding LLC",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "KFF-260722-014",
+    "state": "found",
+    "value": "KFF-260722-014",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "22 Jul 2026",
+    "state": "found",
+    "value": "2026-07-22",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "21 Aug 2026",
+    "state": "found",
+    "value": "2026-08-21",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$973.25",
+    "state": "found",
+    "value": "973.25",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "missing",
+    "items": []
+  },
+  "total": {
+    "raw": "$973.25",
+    "state": "found",
+    "value": "973.25",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "FWD-110",
+          "state": "found",
+          "value": "FWD-110",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Less-than-truckload freight, Savannah to Charlotte (per pallet)",
+          "state": "found",
+          "value": "Less-than-truckload freight, Savannah to Charlotte (per pallet)",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "3",
+          "state": "found",
+          "value": "3",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$212.50",
+          "state": "found",
+          "value": "212.50",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$637.50",
+          "state": "found",
+          "value": "637.50",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": null,
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Origin terminal handling (per pallet)",
+          "state": "found",
+          "value": "Origin terminal handling (per pallet)",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "3",
+          "state": "found",
+          "value": "3",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$36.75",
+          "state": "found",
+          "value": "36.75",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$110.25",
+          "state": "found",
+          "value": "110.25",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "FSC-01",
+          "state": "found",
+          "value": "FSC-01",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Fuel surcharge",
+          "state": "found",
+          "value": "Fuel surcharge",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "1",
+          "state": "found",
+          "value": "1",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$83.00",
+          "state": "found",
+          "value": "83.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$83.00",
+          "state": "found",
+          "value": "83.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": null,
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Destination liftgate delivery",
+          "state": "found",
+          "value": "Destination liftgate delivery",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "1",
+          "state": "found",
+          "value": "1",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$142.50",
+          "state": "found",
+          "value": "142.50",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$142.50",
+          "state": "found",
+          "value": "142.50",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "approved",
+  "reviewed": false,
+  "issues": [],
+  "meta": {
+    "models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "latency_ms": 4714,
+    "cost_usd": "0.0300405"
+  }
+}

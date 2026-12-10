@@ -1,0 +1,149 @@
+{
+  "vendor_name": {
+    "raw": "Héliovalon Installations Solaires SAS",
+    "state": "found",
+    "value": "Héliovalon Installations Solaires SAS",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "HVS-2026-047",
+    "state": "found",
+    "value": "HVS-2026-047",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-07-22",
+    "state": "found",
+    "value": "2026-07-22",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-08-21",
+    "state": "found",
+    "value": "2026-08-21",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "EUR",
+    "state": "found",
+    "value": "EUR",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "€11 249,75",
+    "state": "found",
+    "value": "11249.75",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "found",
+    "items": [
+      {
+        "label": {
+          "raw": "TVA",
+          "state": "found",
+          "value": "TVA",
+          "confidence": "high"
+        },
+        "rate": {
+          "raw": "20%",
+          "state": "found",
+          "value": "20",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "€2 249,95",
+          "state": "found",
+          "value": "2249.95",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "total": {
+    "raw": "€13 499,70",
+    "state": "found",
+    "value": "13499.70",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "PV-27",
+          "state": "found",
+          "value": "PV-27",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Fourniture et pose d’un lot de 6 panneaux photovoltaïques de 450 Wc avec rails de fixation",
+          "state": "found",
+          "value": "Fourniture et pose d’un lot de 6 panneaux photovoltaïques de 450 Wc avec rails de fixation",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "4",
+          "state": "found",
+          "value": "4",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "€2 345,60",
+          "state": "found",
+          "value": "2345.60",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "€9 382,40",
+          "state": "found",
+          "value": "9382.40",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": null,
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Fourniture et pose de l’onduleur triphasé et mise en service de l’installation",
+          "state": "found",
+          "value": "Fourniture et pose de l’onduleur triphasé et mise en service de l’installation",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "1",
+          "state": "found",
+          "value": "1",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "€1 867,35",
+          "state": "found",
+          "value": "1867.35",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "€1 867,35",
+          "state": "found",
+          "value": "1867.35",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "approved",
+  "reviewed": false,
+  "issues": [],
+  "meta": {
+    "models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "latency_ms": 4295,
+    "cost_usd": "0.0287385"
+  }
+}

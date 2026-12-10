@@ -1,0 +1,60 @@
+{
+  "setup": "reference",
+  "dataset": "silver-test",
+  "run": 1,
+  "started": "2026-12-10T17:01:49+00:00",
+  "git_commit": "5edfb76+changes",
+  "files": [
+    "A02.png",
+    "A03.pdf",
+    "A05.pdf",
+    "A06.png",
+    "A07.pdf",
+    "A08.png",
+    "A09.pdf",
+    "A10.png",
+    "A11.pdf",
+    "A13.pdf",
+    "A14.png",
+    "A16.png",
+    "A17.pdf",
+    "A18.png",
+    "A20.png",
+    "A21.pdf",
+    "A22.png",
+    "A23.pdf",
+    "A25.pdf",
+    "B02.png",
+    "B03.pdf",
+    "B04.png",
+    "B05.pdf",
+    "B07.pdf",
+    "B08.png",
+    "B10.png",
+    "B11.pdf",
+    "B12.png",
+    "B13.pdf",
+    "B15.pdf"
+  ],
+  "config": {
+    "reader": {
+      "type": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    "checker": {
+      "type": "claude",
+      "model": "claude-haiku-5-5"
+    },
+    "checks": [
+      "unreadable",
+      "required_fields",
+      "ambiguous_format",
+      "line_math",
+      "line_sum",
+      "tax_math",
+      "total",
+      "dates",
+      "currency_match"
+    ]
+  }
+}

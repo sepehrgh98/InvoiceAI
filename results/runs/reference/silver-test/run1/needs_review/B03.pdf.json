@@ -1,0 +1,154 @@
+{
+  "vendor_name": {
+    "raw": "Fernquill Translation Services",
+    "state": "found",
+    "value": "Fernquill Translation Services",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "FQT-2026-0142",
+    "state": "found",
+    "value": "FQT-2026-0142",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-07-22",
+    "state": "found",
+    "value": "2026-07-22",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-08-21",
+    "state": "found",
+    "value": "2026-08-21",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$500.00",
+    "state": "found",
+    "value": "500.00",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "found",
+    "items": [
+      {
+        "label": {
+          "raw": "Sales tax",
+          "state": "found",
+          "value": "Sales tax",
+          "confidence": "high"
+        },
+        "rate": {
+          "raw": "7.5%",
+          "state": "found",
+          "value": "7.5",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$39.00",
+          "state": "found",
+          "value": "39.00",
+          "confidence": "low"
+        }
+      }
+    ]
+  },
+  "total": {
+    "raw": "$539.00",
+    "state": "found",
+    "value": "539.00",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "TR-ENES",
+          "state": "found",
+          "value": "TR-ENES",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "English-to-Spanish translation of lighting installation guides, per word",
+          "state": "found",
+          "value": "English-to-Spanish translation of lighting installation guides, per word",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "2000",
+          "state": "found",
+          "value": "2000",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$0.20",
+          "state": "found",
+          "value": "0.20",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$400.00",
+          "state": "found",
+          "value": "400.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": null,
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Bilingual proofreading of translated guides, per hour",
+          "state": "found",
+          "value": "Bilingual proofreading of translated guides, per hour",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "2",
+          "state": "found",
+          "value": "2",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$50.00",
+          "state": "found",
+          "value": "50.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$100.00",
+          "state": "found",
+          "value": "100.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "needs_review",
+  "reviewed": false,
+  "issues": [
+    {
+      "field": "taxes[0].amount",
+      "reason": "Subtotal 500.00 x 7.5% = 37.50, but the tax amount is 39.00."
+    }
+  ],
+  "meta": {
+    "models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "latency_ms": 3957,
+    "cost_usd": "0.0282555"
+  }
+}

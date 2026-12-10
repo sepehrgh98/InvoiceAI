@@ -1,0 +1,181 @@
+{
+  "vendor_name": {
+    "raw": "Tackmere Furniture Upholstery",
+    "state": "found",
+    "value": "Tackmere Furniture Upholstery",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "TM-260817",
+    "state": "found",
+    "value": "TM-260817",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-08-17",
+    "state": "found",
+    "value": "2026-08-17",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-09-16",
+    "state": "found",
+    "value": "2026-09-16",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$1,200.00",
+    "state": "found",
+    "value": "1200.00",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "found",
+    "items": [
+      {
+        "label": {
+          "raw": "Sales tax",
+          "state": "found",
+          "value": "Sales tax",
+          "confidence": "high"
+        },
+        "rate": {
+          "raw": "8.25%",
+          "state": "found",
+          "value": "8.25",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$99.00",
+          "state": "found",
+          "value": "99.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "total": {
+    "raw": "$1,299.00",
+    "state": "found",
+    "value": "1299.00",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "UP-210",
+          "state": "found",
+          "value": "UP-210",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Lounge chair reupholstery labor",
+          "state": "found",
+          "value": "Lounge chair reupholstery labor",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "2",
+          "state": "found",
+          "value": "2",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$285.00",
+          "state": "found",
+          "value": "285.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$570.00",
+          "state": "found",
+          "value": "570.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "FB-074",
+          "state": "found",
+          "value": "FB-074",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Slate-blue woven upholstery fabric, per yard",
+          "state": "found",
+          "value": "Slate-blue woven upholstery fabric, per yard",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "12",
+          "state": "found",
+          "value": "12",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$38.50",
+          "state": "found",
+          "value": "38.50",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$462.00",
+          "state": "found",
+          "value": "462.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": null,
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Custom high-density foam cushion insert",
+          "state": "found",
+          "value": "Custom high-density foam cushion insert",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "4",
+          "state": "found",
+          "value": "4",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$42.00",
+          "state": "found",
+          "value": "42.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$168.00",
+          "state": "found",
+          "value": "168.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "approved",
+  "reviewed": false,
+  "issues": [],
+  "meta": {
+    "models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "latency_ms": 4561,
+    "cost_usd": "0.0291186"
+  }
+}

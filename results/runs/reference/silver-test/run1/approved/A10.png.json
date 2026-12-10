@@ -1,0 +1,181 @@
+{
+  "vendor_name": {
+    "raw": "Lumenreed Event Lighting Rentals",
+    "state": "found",
+    "value": "Lumenreed Event Lighting Rentals",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "LR-2026-0718",
+    "state": "found",
+    "value": "LR-2026-0718",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "July 22, 2026",
+    "state": "found",
+    "value": "2026-07-22",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "August 21, 2026",
+    "state": "found",
+    "value": "2026-08-21",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$800.00",
+    "state": "found",
+    "value": "800.00",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "found",
+    "items": [
+      {
+        "label": {
+          "raw": "Sales Tax",
+          "state": "found",
+          "value": "Sales Tax",
+          "confidence": "high"
+        },
+        "rate": {
+          "raw": "8.25%",
+          "state": "found",
+          "value": "8.25",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$66.00",
+          "state": "found",
+          "value": "66.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "total": {
+    "raw": "$866.00",
+    "state": "found",
+    "value": "866.00",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "UL-60",
+          "state": "found",
+          "value": "UL-60",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Wireless LED uplight rental (1 day)",
+          "state": "found",
+          "value": "Wireless LED uplight rental (1 day)",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "12",
+          "state": "found",
+          "value": "12",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$40.00",
+          "state": "found",
+          "value": "40.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$480.00",
+          "state": "found",
+          "value": "480.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "PS-75",
+          "state": "found",
+          "value": "PS-75",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "LED pin spot rental with clamp (1 day)",
+          "state": "found",
+          "value": "LED pin spot rental with clamp (1 day)",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "6",
+          "state": "found",
+          "value": "6",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$37.50",
+          "state": "found",
+          "value": "37.50",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$225.00",
+          "state": "found",
+          "value": "225.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": null,
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Lighting equipment delivery and pickup",
+          "state": "found",
+          "value": "Lighting equipment delivery and pickup",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "1",
+          "state": "found",
+          "value": "1",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$95.00",
+          "state": "found",
+          "value": "95.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$95.00",
+          "state": "found",
+          "value": "95.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "approved",
+  "reviewed": false,
+  "issues": [],
+  "meta": {
+    "models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "latency_ms": 4705,
+    "cost_usd": "0.0291816"
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "vendor_name": {
+    "raw": "Crumbfen Wholesale Bakery",
+    "state": "found",
+    "value": "Crumbfen Wholesale Bakery",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "CW-2026-0148",
+    "state": "found",
+    "value": "CW-2026-0148",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-07-22",
+    "state": "found",
+    "value": "2026-07-22",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-08-21",
+    "state": "found",
+    "value": "2026-08-21",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$312.00",
+    "state": "found",
+    "value": "312.00",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "missing",
+    "items": []
+  },
+  "total": {
+    "raw": "$315.00",
+    "state": "found",
+    "value": "315.00",
+    "confidence": "low"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "SL-06",
+          "state": "found",
+          "value": "SL-06",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Oat sourdough loaves, case of 6",
+          "state": "found",
+          "value": "Oat sourdough loaves, case of 6",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "8",
+          "state": "found",
+          "value": "8",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$19.50",
+          "state": "found",
+          "value": "19.50",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$156.00",
+          "state": "found",
+          "value": "156.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "FR-24",
+          "state": "found",
+          "value": "FR-24",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Rosemary focaccia rolls, case of 24",
+          "state": "found",
+          "value": "Rosemary focaccia rolls, case of 24",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "4",
+          "state": "found",
+          "value": "4",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$24.00",
+          "state": "found",
+          "value": "24.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$96.00",
+          "state": "found",
+          "value": "96.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": null,
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Pear and rye hand pies, case of 12",
+          "state": "found",
+          "value": "Pear and rye hand pies, case of 12",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "3",
+          "state": "found",
+          "value": "3",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$20.00",
+          "state": "found",
+          "value": "20.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$60.00",
+          "state": "found",
+          "value": "60.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "needs_review",
+  "reviewed": false,
+  "issues": [
+    {
+      "field": "total",
+      "reason": "Subtotal 312.00 + taxes 0.00 = 312.00, but the total is 315.00."
+    }
+  ],
+  "meta": {
+    "models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "latency_ms": 4113,
+    "cost_usd": "0.0284676"
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "vendor_name": {
+    "raw": "Brindle Quoin Commercial Printing",
+    "state": "found",
+    "value": "Brindle Quoin Commercial Printing",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "BQ-260917",
+    "state": "found",
+    "value": "BQ-260917",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-09-17",
+    "state": "found",
+    "value": "2026-09-17",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-10-17",
+    "state": "found",
+    "value": "2026-10-17",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$1,225.00",
+    "state": "found",
+    "value": "1225.00",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "found",
+    "items": [
+      {
+        "label": {
+          "raw": "Sales Tax",
+          "state": "found",
+          "value": "Sales Tax",
+          "confidence": "high"
+        },
+        "rate": {
+          "raw": "8.25%",
+          "state": "found",
+          "value": "8.25",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$101.06",
+          "state": "found",
+          "value": "101.06",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "total": {
+    "raw": "$1,326.06",
+    "state": "found",
+    "value": "1326.06",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "PC-57",
+          "state": "found",
+          "value": "PC-57",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "5 x 7 in. full-color exhibit postcards, two-sided, on 14 pt matte cardstock",
+          "state": "found",
+          "value": "5 x 7 in. full-color exhibit postcards, two-sided, on 14 pt matte cardstock",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "1500",
+          "state": "found",
+          "value": "1500",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$0.42",
+          "state": "found",
+          "value": "0.42",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$630.00",
+          "state": "found",
+          "value": "630.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "BR-TRI",
+          "state": "found",
+          "value": "BR-TRI",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Tri-fold exhibit brochures, 8.5 x 11 in. flat, on 100 lb satin text stock",
+          "state": "found",
+          "value": "Tri-fold exhibit brochures, 8.5 x 11 in. flat, on 100 lb satin text stock",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "750",
+          "state": "found",
+          "value": "750",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$0.68",
+          "state": "found",
+          "value": "0.68",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$510.00",
+          "state": "found",
+          "value": "510.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": null,
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Prepress setup and hard-copy color proofs for both print runs",
+          "state": "found",
+          "value": "Prepress setup and hard-copy color proofs for both print runs",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "1",
+          "state": "found",
+          "value": "1",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$85.00",
+          "state": "found",
+          "value": "85.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$85.00",
+          "state": "found",
+          "value": "85.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "approved",
+  "reviewed": false,
+  "issues": [],
+  "meta": {
+    "models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "latency_ms": 5087,
+    "cost_usd": "0.030009"
+  }
+}

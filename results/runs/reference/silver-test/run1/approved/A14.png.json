@@ -1,0 +1,160 @@
+{
+  "vendor_name": {
+    "raw": "Ternquill Software Licensing LLC",
+    "state": "found",
+    "value": "Ternquill Software Licensing LLC",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "TQL-2026-0148",
+    "state": "found",
+    "value": "TQL-2026-0148",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-07-22",
+    "state": "found",
+    "value": "2026-07-22",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-08-21",
+    "state": "found",
+    "value": "2026-08-21",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$1,150.00",
+    "state": "found",
+    "value": "1150.00",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "missing",
+    "items": []
+  },
+  "total": {
+    "raw": "$1,150.00",
+    "state": "found",
+    "value": "1150.00",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "TQ-ED12",
+          "state": "found",
+          "value": "TQ-ED12",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Ternquill Project Ledger annual editor license",
+          "state": "found",
+          "value": "Ternquill Project Ledger annual editor license",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "15",
+          "state": "found",
+          "value": "15",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$48.00",
+          "state": "found",
+          "value": "48.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$720.00",
+          "state": "found",
+          "value": "720.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "TQ-RP12",
+          "state": "found",
+          "value": "TQ-RP12",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Ternquill Project Ledger annual reporting add-on license",
+          "state": "found",
+          "value": "Ternquill Project Ledger annual reporting add-on license",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "2",
+          "state": "found",
+          "value": "2",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$125.00",
+          "state": "found",
+          "value": "125.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$250.00",
+          "state": "found",
+          "value": "250.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": null,
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Ternquill Project Ledger annual sandbox workspace license",
+          "state": "found",
+          "value": "Ternquill Project Ledger annual sandbox workspace license",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "1",
+          "state": "found",
+          "value": "1",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$180.00",
+          "state": "found",
+          "value": "180.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$180.00",
+          "state": "found",
+          "value": "180.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "approved",
+  "reviewed": false,
+  "issues": [],
+  "meta": {
+    "models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "latency_ms": 4501,
+    "cost_usd": "0.0286776"
+  }
+}

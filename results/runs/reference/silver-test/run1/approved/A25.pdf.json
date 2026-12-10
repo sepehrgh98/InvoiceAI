@@ -1,0 +1,181 @@
+{
+  "vendor_name": {
+    "raw": "Mallowfen Veterinary Supply",
+    "state": "found",
+    "value": "Mallowfen Veterinary Supply",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "MVS-260817",
+    "state": "found",
+    "value": "MVS-260817",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-08-17",
+    "state": "found",
+    "value": "2026-08-17",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": null,
+    "state": "missing",
+    "value": null,
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$220.00",
+    "state": "found",
+    "value": "220.00",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "found",
+    "items": [
+      {
+        "label": {
+          "raw": "Sales Tax",
+          "state": "found",
+          "value": "Sales Tax",
+          "confidence": "high"
+        },
+        "rate": {
+          "raw": "8.25%",
+          "state": "found",
+          "value": "8.25",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$18.15",
+          "state": "found",
+          "value": "18.15",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "total": {
+    "raw": "$238.15",
+    "state": "found",
+    "value": "238.15",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "GP-410",
+          "state": "found",
+          "value": "GP-410",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Sterile gauze pads, 4 x 4 in, box of 100",
+          "state": "found",
+          "value": "Sterile gauze pads, 4 x 4 in, box of 100",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "4",
+          "state": "found",
+          "value": "4",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$24.80",
+          "state": "found",
+          "value": "24.80",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$99.20",
+          "state": "found",
+          "value": "99.20",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": null,
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Cohesive veterinary bandage, 2 in, pack of 4 rolls",
+          "state": "found",
+          "value": "Cohesive veterinary bandage, 2 in, pack of 4 rolls",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "6",
+          "state": "found",
+          "value": "6",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$8.40",
+          "state": "found",
+          "value": "8.40",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$50.40",
+          "state": "found",
+          "value": "50.40",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "EP-250",
+          "state": "found",
+          "value": "EP-250",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Disposable absorbent exam table pads, case of 50",
+          "state": "found",
+          "value": "Disposable absorbent exam table pads, case of 50",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "2",
+          "state": "found",
+          "value": "2",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$35.20",
+          "state": "found",
+          "value": "35.20",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$70.40",
+          "state": "found",
+          "value": "70.40",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "approved",
+  "reviewed": false,
+  "issues": [],
+  "meta": {
+    "models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "latency_ms": 4947,
+    "cost_usd": "0.029589"
+  }
+}

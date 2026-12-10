@@ -1,0 +1,160 @@
+{
+  "vendor_name": {
+    "raw": "Larkfen IT Consulting",
+    "state": "found",
+    "value": "Larkfen IT Consulting",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "LF-2026-042",
+    "state": "found",
+    "value": "LF-2026-042",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-07-22",
+    "state": "found",
+    "value": "2026-07-22",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-08-21",
+    "state": "found",
+    "value": "2026-08-21",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$2,130.00",
+    "state": "found",
+    "value": "2130.00",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "missing",
+    "items": []
+  },
+  "total": {
+    "raw": "$2,130.00",
+    "state": "found",
+    "value": "2130.00",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "IT-110",
+          "state": "found",
+          "value": "IT-110",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "IT infrastructure assessment (hours)",
+          "state": "found",
+          "value": "IT infrastructure assessment (hours)",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "6",
+          "state": "found",
+          "value": "6",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$165.00",
+          "state": "found",
+          "value": "165.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$990.00",
+          "state": "found",
+          "value": "990.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "IT-245",
+          "state": "found",
+          "value": "IT-245",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Workstation migration planning (hours)",
+          "state": "found",
+          "value": "Workstation migration planning (hours)",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "4.5",
+          "state": "found",
+          "value": "4.5",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$160.00",
+          "state": "found",
+          "value": "160.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$720.00",
+          "state": "found",
+          "value": "720.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": null,
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Backup recovery procedure documentation (hours)",
+          "state": "found",
+          "value": "Backup recovery procedure documentation (hours)",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "3",
+          "state": "found",
+          "value": "3",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$140.00",
+          "state": "found",
+          "value": "140.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$420.00",
+          "state": "found",
+          "value": "420.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "approved",
+  "reviewed": false,
+  "issues": [],
+  "meta": {
+    "models": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "latency_ms": 4479,
+    "cost_usd": "0.0284256"
+  }
+}
