@@ -1,7 +1,5 @@
 """Checks that every field is usable: unreadable, required fields, ambiguous format."""
 
-import re
-
 from invoiceai.core.normalize import normalize_invoice
 from invoiceai.models import Invoice, Issue, State
 
@@ -57,7 +55,6 @@ class AmbiguousFormat:
 
 
 DATE_FIELDS = ("invoice_date", "due_date")
-ONE_MARK_THOUSANDS = re.compile(r"^\D*(\d{1,3})([.,])(\d{3})\D*$")  # e.g. ¥30,600 or 1.234
 
 
 def explain_unclear(path: str, raw: str | None) -> str:
@@ -69,11 +66,4 @@ def explain_unclear(path: str, raw: str | None) -> str:
         return f"'{raw}' is unclear: it could be day/month or month/day. Check the date on the invoice and type it."
     if name == "currency":
         return f"'{raw}' is unclear: this symbol is used by more than one currency. Check the invoice and type the 3-letter code."
-    one_mark = ONE_MARK_THOUSANDS.match(raw)
-    if one_mark:
-        whole, mark, rest = one_mark.groups()
-        return (
-            f"'{raw}' is unclear: the '{mark}' could separate thousands ({whole}{rest}) or be a decimal point "
-            f"({whole}.{rest}). Check the invoice and type the number without separators."
-        )
     return f"'{raw}' could not be read as a number. Check the invoice and type it."

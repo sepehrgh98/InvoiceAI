@@ -47,6 +47,11 @@ def test_parse_amount(raw, expected):
     assert parse_amount(raw) == Decimal(expected)
 
 
+@pytest.mark.parametrize("raw, expected", [("1,234", "1234"), ("1.234", "1234"), ("¥30,600", "30600"), ("$1,250", "1250")])
+def test_one_mark_before_three_digits_is_thousands(raw, expected):
+    assert str(parse_amount(raw)) == expected
+
+
 def test_parse_amount_keeps_printed_decimals():
     assert str(parse_amount("$1,450.00")) == "1450.00"
 
@@ -54,8 +59,6 @@ def test_parse_amount_keeps_printed_decimals():
 @pytest.mark.parametrize(
     "raw",
     [
-        "1,234",  # a thousand, or one point two three four?
-        "1.234",
         "",
         "n/a",
         "2 x 10.00",  # two numbers

@@ -1,7 +1,7 @@
 {
   "file": "B07.pdf",
-  "expected_status": "needs_review",
-  "note": "silver B07: unclear amount 1,234 (planted: unclear_amount)",
+  "expected_status": "approved",
+  "note": "silver B07: subtotal printed '$1,234' (planted as unclear_amount under the old rule). Since decision 43 one mark before three digits means thousands, so 1234 is correct: re-labelled approved after the freeze.",
   "vendor_name": "Ivory Fen Dental Laboratory",
   "invoice_number": "IF-260714",
   "invoice_date": "2026-07-14",

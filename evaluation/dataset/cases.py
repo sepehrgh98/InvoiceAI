@@ -27,6 +27,10 @@ BUSINESSES = (
 )
 
 
+# Decision 43: one mark before three digits ("$1,234") now means thousands, so this planted
+# "mistake" reads as the correct value. B07 keeps its printed text and is expected approved.
+NO_LONGER_A_PROBLEM = {"unclear_amount"}
+
 @dataclass(frozen=True)
 class Planted:
     """One kind of planted mistake (kind B)."""
@@ -107,6 +111,8 @@ class Case:
 
     @property
     def expected_status(self) -> Status:
+        if self.planted in NO_LONGER_A_PROBLEM:
+            return Status.APPROVED
         return Status.NEEDS_REVIEW if self.planted else Status.APPROVED
 
     def build_presentation(self, index: int) -> Presentation:

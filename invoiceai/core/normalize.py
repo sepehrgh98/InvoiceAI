@@ -39,7 +39,7 @@ CURRENCY_SYMBOLS = {
 
 
 def parse_amount(raw: str) -> Decimal | None:
-    """Money or a quantity. "$1,450.00" -> 1450.00, "4 hrs" -> 4, "1,234" -> None."""
+    """Money or a quantity. "$1,450.00" -> 1450.00, "4 hrs" -> 4, "¥30,600" -> 30600."""
     return _parse_number(raw, single_mark_is_decimal=False)
 
 
@@ -77,7 +77,12 @@ def _parse_number(raw: str, single_mark_is_decimal: bool) -> Decimal | None:
 
 
 def _find_decimal_mark(groups: list[str], seps: list[str], single_mark_is_decimal: bool) -> str | None:
-    """Return "." or "," for the decimal mark, None if there is none, or "ambiguous"."""
+    """Return "." or "," for the decimal mark, None if there is none, or "ambiguous".
+
+    One mark followed by exactly three digits ("1,234", "¥30,600") is read as thousands.
+    Printed money almost never has three decimals, and if a quantity such as a German
+    "1,250" (1.25) is read as 1250, the line, subtotal and total checks no longer add up.
+    """
     if not seps or seps[-1] not in ".,":
         return None  # no separator, or the last one is a space or ': whole number
     last = seps[-1]
@@ -89,7 +94,7 @@ def _find_decimal_mark(groups: list[str], seps: list[str], single_mark_is_decima
     # Exactly one mark from here on.
     if single_mark_is_decimal or len(groups[-1]) != 3 or groups[0] == "0":
         return last  # "12,5", "1450.00", "0.125"
-    return "ambiguous"  # "1,234": a thousand, or one point two three four?
+    return None  # "1,234", "¥30,600": thousands
 
 
 def _thousands_groups_ok(groups: list[str]) -> bool:

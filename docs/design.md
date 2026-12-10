@@ -127,7 +127,7 @@ Code converts each `raw` value to its type. Anything that cannot be converted wi
 
 | Type | Raw examples | Value | Flagged as ambiguous |
 | --- | --- | --- | --- |
-| Amount | `$1,450.00`, `1.234,56 €` | `1450.00` | `1,234` (a thousand, or a decimal?) |
+| Amount | `$1,450.00`, `1.234,56 €`, `¥30,600` | `1450.00` | `1,23,4` (bad grouping), two numbers in one field. `1,234` is read as thousands (decision 43) |
 | Date | `Jul 22, 2026`, `22.07.2026` | `2026-07-22` | `03/04/2026` (March 4 or April 3?) |
 | Currency | `USD`, `€` | `USD`, `EUR` | `$` alone (USD, CAD, AUD…) |
 
