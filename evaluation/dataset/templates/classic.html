@@ -4,20 +4,22 @@
 <meta charset="utf-8">
 <style>
 {% include "_page.css" %}
-body { font-family: {{ font }}, Arial, sans-serif; font-size: 13px; }
-.top { display: flex; justify-content: space-between; align-items: flex-start; }
-.vendor-name { font-size: 22px; font-weight: bold; }
-.title { font-size: 28px; letter-spacing: 2px; }
-.parties { display: flex; justify-content: space-between; margin: 28px 0 22px; }
-.label { font-weight: bold; text-transform: uppercase; font-size: 11px; color: #444; }
-.details td { padding: 2px 0 2px 18px; }
-.details td:first-child { color: #444; }
-.items th { text-align: left; border-bottom: 2px solid #111; padding: 6px 6px; font-size: 12px; }
-.items td { border-bottom: 1px solid #ccc; padding: 6px 6px; }
-.totals { width: 45%; margin: 16px 0 0 auto; }
-.totals td { padding: 4px 6px; }
-.grand td { border-top: 2px solid #111; font-weight: bold; font-size: 15px; }
-.terms { margin-top: 18px; }
+body { font-family: {% if font %}{{ font }}, {% endif %}Georgia, 'Times New Roman', serif; font-size: 13px; }
+.head { text-align: center; border-bottom: 3px double #111; padding-bottom: 12px; }
+.vendor-name { font-size: 24px; font-variant: small-caps; letter-spacing: 1px; }
+.address { color: #333; }
+.title { text-align: center; font-size: 17px; letter-spacing: 6px; margin: 18px 0 16px; }
+.parties { display: flex; justify-content: space-between; align-items: flex-start; gap: 30px; margin-bottom: 22px; }
+.label { font-style: italic; color: #444; margin-bottom: 2px; }
+.details { border: 1px solid #111; width: auto; }
+.details td { border: 1px solid #111; padding: 5px 10px; }
+.details td:first-child { font-style: italic; background: #f4f1ea; }
+.items th { border: 1px solid #111; background: #f4f1ea; font-weight: normal; font-style: italic; padding: 6px 8px; text-align: left; }
+.items td { border: 1px solid #111; padding: 6px 8px; }
+.totals { width: 46%; margin: 18px 0 0 auto; border: 1px solid #111; }
+.totals td { padding: 5px 10px; }
+.grand td { border-top: 3px double #111; font-weight: bold; font-size: 15px; }
+.terms { margin-top: 18px; font-style: italic; }
 </style>
 </head>
 <body>
@@ -28,21 +30,20 @@ body { font-family: {{ font }}, Arial, sans-serif; font-size: 13px; }
 </table>
 {% endmacro %}
 
-<div class="top">
-  <div>
-    <div class="vendor-name">{{ vendor_name }}</div>
-    {% for line in vendor_address %}<div>{{ line }}</div>{% endfor %}
-  </div>
-  <div class="title">INVOICE</div>
+<div class="head">
+  <div class="vendor-name">{{ vendor_name }}</div>
+  <div class="address">{{ vendor_address | join(" · ") }}</div>
 </div>
+
+<div class="title">INVOICE</div>
 
 <div class="parties">
   <div>
-    <div class="label">Bill to</div>
+    <div class="label">Invoice to</div>
     <div>{{ customer_name }}</div>
     {% for line in customer_address %}<div>{{ line }}</div>{% endfor %}
   </div>
-  <table class="details" style="width:auto">
+  <table class="details">
     {% for label, value in details %}<tr><td>{{ label }}</td><td class="num">{{ value }}</td></tr>{% endfor %}
   </table>
 </div>
@@ -54,7 +55,7 @@ body { font-family: {{ font }}, Arial, sans-serif; font-size: 13px; }
   <thead><tr>{% if show_codes %}<th>Item</th>{% endif %}<th>Description</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Amount</th></tr></thead>
   <tbody>
   {% for row in rows %}
-    <tr>{% if show_codes %}<td>{{ row.code }}</td>{% endif %}<td>{{ row.description }}</td><td class="num">{{ row.quantity }}</td><td class="num">{{ row.unit_price }}</td><td class="num">{{ row.amount }}</td></tr>
+    <tr>{% if show_codes %}<td class="code">{{ row.code }}</td>{% endif %}<td>{{ row.description }}</td><td class="num">{{ row.quantity }}</td><td class="num">{{ row.unit_price }}</td><td class="num">{{ row.amount }}</td></tr>
   {% endfor %}
   </tbody>
 </table>
@@ -64,7 +65,7 @@ body { font-family: {{ font }}, Arial, sans-serif; font-size: 13px; }
 
 {% if not totals_on_top %}{{ totals_block() }}{% endif %}
 
-{% if payment_terms %}<div class="terms"><span class="label">Payment terms</span> {{ payment_terms }}</div>{% endif %}
+{% if payment_terms %}<div class="terms">Payment terms: {{ payment_terms }}</div>{% endif %}
 <div class="footer">FICTIONAL SAMPLE - FOR TESTING ONLY</div>
 </body>
 </html>

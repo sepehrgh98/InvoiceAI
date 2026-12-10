@@ -27,6 +27,7 @@ dev = ["pytest"]
 
 [project.scripts]
 invoiceai = "invoiceai.cli:main"
+invoiceai-eval = "evaluation.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["invoiceai*", "evaluation*"]

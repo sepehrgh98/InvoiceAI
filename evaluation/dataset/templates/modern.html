@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <style>
 {% include "_page.css" %}
-body { font-family: {{ font }}, Arial, sans-serif; font-size: 13px; }
+body { font-family: {% if font %}{{ font }}, {% endif %}Helvetica, Arial, sans-serif; font-size: 13px; }
 .band { background: {{ colour }}; color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 22px 24px; }
 .vendor-name { font-size: 24px; font-weight: bold; max-width: 65%; }
 .title { font-size: 30px; font-weight: bold; }
@@ -60,7 +60,7 @@ body { font-family: {{ font }}, Arial, sans-serif; font-size: 13px; }
   <thead><tr>{% if show_codes %}<th>Item</th>{% endif %}<th>Description</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead>
   <tbody>
   {% for row in rows %}
-    <tr>{% if show_codes %}<td>{{ row.code }}</td>{% endif %}<td>{{ row.description }}</td><td class="num">{{ row.quantity }}</td><td class="num">{{ row.unit_price }}</td><td class="num">{{ row.amount }}</td></tr>
+    <tr>{% if show_codes %}<td class="code">{{ row.code }}</td>{% endif %}<td>{{ row.description }}</td><td class="num">{{ row.quantity }}</td><td class="num">{{ row.unit_price }}</td><td class="num">{{ row.amount }}</td></tr>
   {% endfor %}
   </tbody>
 </table>

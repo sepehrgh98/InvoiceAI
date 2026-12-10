@@ -6,4 +6,5 @@ table { border-collapse: collapse; width: 100%; }
 thead { display: table-header-group; }  /* repeat the header row on page 2 */
 tr { break-inside: avoid; }
 .num { text-align: right; white-space: nowrap; }
+.code { white-space: nowrap; }
 .footer { margin-top: 28px; text-align: center; font-size: 10px; color: #777; letter-spacing: 0.5px; }

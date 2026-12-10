@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <style>
 {% include "_page.css" %}
-body { font-family: {{ font }}, Arial, sans-serif; font-size: 11.5px; }
+body { font-family: {% if font %}{{ font }}, {% endif %}Verdana, Geneva, sans-serif; font-size: 11.5px; }
 .head { border-bottom: 1px solid #111; padding-bottom: 8px; }
 .vendor-name { font-size: 16px; font-weight: bold; }
 .muted { color: #555; }

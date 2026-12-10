@@ -17,7 +17,7 @@
     "quantity_unit": null,
     "totals_on_top": false,
     "pages": 1,
-    "font": "Helvetica",
+    "font": null,
     "whole_amounts": []
   },
   "content": {

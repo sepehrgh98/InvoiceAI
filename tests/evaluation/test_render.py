@@ -190,3 +190,11 @@ def test_print_pdf_and_png(browser, tmp_path):
 def test_wrong_page_count_is_an_error(browser, tmp_path):
     with pytest.raises(ValueError, match="expected 2 page"):
         print_file(browser, render_html(spec()), tmp_path / "a.pdf", pages=2)
+
+
+def test_template_font_unless_the_case_sets_one():
+    default = render_html(spec(Case("A01", "classic", presentation={"template": "classic"})))
+    chosen = render_html(spec(Case("A21", "font", presentation={"template": "classic", "font": "Courier"})))
+
+    assert "font-family: Georgia" in default
+    assert "font-family: Courier, Georgia" in chosen

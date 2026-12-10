@@ -31,7 +31,7 @@ class Presentation(Strict):
     quantity_unit: str | None = None  # printed after each quantity, e.g. "hrs"
     totals_on_top: bool = False
     pages: Literal[1, 2] = 1
-    font: str = "Helvetica"
+    font: str | None = None  # None: the template's own font; a case may set one, e.g. "Georgia"
     whole_amounts: list[str] = []  # fields printed without decimals, e.g. ["subtotal"] -> "1,234"
 
 
