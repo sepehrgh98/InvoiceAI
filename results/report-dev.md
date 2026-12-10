@@ -102,7 +102,7 @@ Every wrong field, every invoice approved although it needed a human, and every 
 ## 4. Dataset notes
 
 - **Golden:** 18 invoices: 3 real samples, 12 damaged copies (blur, tilt, noise, low resolution), 3 broken copies (one printed number changed). Keys written by hand.
-- **Silver:** 40 generated invoices (25 tricky but correct, 15 with one planted mistake), split 10 dev / 30 test. Keys exact by construction.
+- **Silver:** 40 generated invoices (25 tricky but correct, 15 with one planted mistake; B07 re-labelled correct by decision 43), split 10 dev / 30 test. Keys exact by construction.
 - **Generation:** 41 calls to gpt-6.2-sol for 40 specs, 1 regenerated after failing validation (A15), $0.26.
 - **Audit:** 10 decisions by hand over 1 round(s), 0 rejected; the set was frozen after round 1.
 - **Runs made from code at:** 169fe6f, 45cabfc.
@@ -112,6 +112,6 @@ Every wrong field, every invoice approved although it needed a human, and every 
 - The numbers are small: one miss out of 18 golden invoices is already 6%. Results show direction, not precise rates.
 - Silver invoices are clean renders whose content was written by a model (OpenAI gpt-6.2-sol); they may be easier than real invoices, so golden is reported separately. 19 of the 40 silver invoices share the invoice date 2026-07-22.
 - The golden labels and the silver dev set were seen while building, so they are not fully blind.
-- Yen amounts such as '¥30,600' are read as unclear by the pipeline (decision 20 flags any 1,234 pattern), so the JPY silver invoice is expected to go to review although it is correct.
+- Decision 43 (one mark before three digits means thousands) was made after the first test run: silver A05 and B07 were rerun with it, and B07, planted to test the old rule, is expected approved since then.
 - The 'alone' rows replay a two-model run's own readings in single-reader mode: same readings, no second model.
 - Local models share one GPU: in a two-model local run each reading is slowed by the other, so the 'alone' latency of local models is too high. The solo runs on silver dev measure their real speed.

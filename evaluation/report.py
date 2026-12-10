@@ -41,8 +41,8 @@ CAVEATS = (
     "Silver invoices are clean renders whose content was written by a model (OpenAI gpt-6.2-sol); they may be easier than "
     "real invoices, so golden is reported separately. 19 of the 40 silver invoices share the invoice date 2026-07-22.",
     "The golden labels and the silver dev set were seen while building, so they are not fully blind.",
-    "Yen amounts such as '¥30,600' are read as unclear by the pipeline (decision 20 flags any 1,234 pattern), "
-    "so the JPY silver invoice is expected to go to review although it is correct.",
+    "Decision 43 (one mark before three digits means thousands) was made after the first test run: silver A05 and "
+    "B07 were rerun with it, and B07, planted to test the old rule, is expected approved since then.",
     "The 'alone' rows replay a two-model run's own readings in single-reader mode: same readings, no second model.",
     "Local models share one GPU: in a two-model local run each reading is slowed by the other, so the 'alone' latency "
     "of local models is too high. The solo runs on silver dev measure their real speed.",
@@ -253,7 +253,7 @@ def notes_section(results: list[DatasetResult], golden: Path = GOLDEN, silver: P
                  f"{damaged} damaged copies (blur, tilt, noise, low resolution), {tampered} broken copies (one printed number changed). "
                  "Keys written by hand.")
     frozen = json.loads((silver / "split.json").read_text(encoding="utf-8"))
-    lines.append(f"- **Silver:** {len(frozen['dev']) + len(frozen['test'])} generated invoices (25 tricky but correct, 15 with one planted mistake), "
+    lines.append(f"- **Silver:** {len(frozen['dev']) + len(frozen['test'])} generated invoices (25 tricky but correct, 15 with one planted mistake; B07 re-labelled correct by decision 43), "
                  f"split {len(frozen['dev'])} dev / {len(frozen['test'])} test. Keys exact by construction.")
     generation = read_log_lines(silver / "generation.jsonl")
     if generation:

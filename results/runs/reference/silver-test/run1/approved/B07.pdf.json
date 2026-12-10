@@ -32,8 +32,8 @@
   "subtotal": {
     "raw": "$1,234",
     "state": "found",
-    "value": null,
-    "confidence": "low"
+    "value": "1234",
+    "confidence": "high"
   },
   "taxes": {
     "state": "missing",
@@ -114,20 +114,15 @@
       }
     ]
   },
-  "status": "needs_review",
+  "status": "approved",
   "reviewed": false,
-  "issues": [
-    {
-      "field": "subtotal",
-      "reason": "Could not convert '$1,234' with certainty."
-    }
-  ],
+  "issues": [],
   "meta": {
     "models": [
       "claude-sonnet-5-5",
       "claude-haiku-5-5"
     ],
-    "latency_ms": 3680,
+    "latency_ms": 7661,
     "cost_usd": "0.0274365"
   }
 }

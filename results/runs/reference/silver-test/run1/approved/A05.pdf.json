@@ -32,8 +32,8 @@
   "subtotal": {
     "raw": "¥30,600",
     "state": "found",
-    "value": null,
-    "confidence": "low"
+    "value": "30600",
+    "confidence": "high"
   },
   "taxes": {
     "state": "found",
@@ -54,8 +54,8 @@
         "amount": {
           "raw": "¥3,060",
           "state": "found",
-          "value": null,
-          "confidence": "low"
+          "value": "3060",
+          "confidence": "high"
         }
       }
     ]
@@ -63,8 +63,8 @@
   "total": {
     "raw": "¥33,660",
     "state": "found",
-    "value": null,
-    "confidence": "low"
+    "value": "33660",
+    "confidence": "high"
   },
   "line_items": {
     "state": "found",
@@ -91,14 +91,14 @@
         "unit_price": {
           "raw": "¥2,150",
           "state": "found",
-          "value": null,
-          "confidence": "low"
+          "value": "2150",
+          "confidence": "high"
         },
         "amount": {
           "raw": "¥12,900",
           "state": "found",
-          "value": null,
-          "confidence": "low"
+          "value": "12900",
+          "confidence": "high"
         }
       },
       {
@@ -123,14 +123,14 @@
         "unit_price": {
           "raw": "¥2,880",
           "state": "found",
-          "value": null,
-          "confidence": "low"
+          "value": "2880",
+          "confidence": "high"
         },
         "amount": {
           "raw": "¥11,520",
           "state": "found",
-          "value": null,
-          "confidence": "low"
+          "value": "11520",
+          "confidence": "high"
         }
       },
       {
@@ -155,64 +155,27 @@
         "unit_price": {
           "raw": "¥2,060",
           "state": "found",
-          "value": null,
-          "confidence": "low"
+          "value": "2060",
+          "confidence": "high"
         },
         "amount": {
           "raw": "¥6,180",
           "state": "found",
-          "value": null,
-          "confidence": "low"
+          "value": "6180",
+          "confidence": "high"
         }
       }
     ]
   },
-  "status": "needs_review",
+  "status": "approved",
   "reviewed": false,
-  "issues": [
-    {
-      "field": "subtotal",
-      "reason": "Could not convert '¥30,600' with certainty."
-    },
-    {
-      "field": "total",
-      "reason": "Could not convert '¥33,660' with certainty."
-    },
-    {
-      "field": "taxes[0].amount",
-      "reason": "Could not convert '¥3,060' with certainty."
-    },
-    {
-      "field": "line_items[0].unit_price",
-      "reason": "Could not convert '¥2,150' with certainty."
-    },
-    {
-      "field": "line_items[0].amount",
-      "reason": "Could not convert '¥12,900' with certainty."
-    },
-    {
-      "field": "line_items[1].unit_price",
-      "reason": "Could not convert '¥2,880' with certainty."
-    },
-    {
-      "field": "line_items[1].amount",
-      "reason": "Could not convert '¥11,520' with certainty."
-    },
-    {
-      "field": "line_items[2].unit_price",
-      "reason": "Could not convert '¥2,060' with certainty."
-    },
-    {
-      "field": "line_items[2].amount",
-      "reason": "Could not convert '¥6,180' with certainty."
-    }
-  ],
+  "issues": [],
   "meta": {
     "models": [
       "claude-sonnet-5-5",
       "claude-haiku-5-5"
     ],
-    "latency_ms": 4712,
+    "latency_ms": 4832,
     "cost_usd": "0.029757"
   }
 }

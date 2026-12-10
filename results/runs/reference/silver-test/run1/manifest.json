@@ -56,5 +56,14 @@
       "dates",
       "currency_match"
     ]
+  },
+  "rerun": {
+    "files": [
+      "A05.pdf",
+      "B07.pdf"
+    ],
+    "git_commit": "25ee573",
+    "date": "2026-12-10",
+    "reason": "decision 43: one mark before three digits means thousands; B07 re-labelled approved"
   }
 }

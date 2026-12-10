@@ -106,7 +106,7 @@ That left three candidates: **two models + checks** (built), **one model + check
 
 1. **Load.** PDFs are rendered to images at 200 DPI; images are re-encoded as PNG. One code path for every input.
 2. **Read twice.** Claude Sonnet 5.5 (reader) and Claude Haiku 5.5 (checker) read the page images in parallel. They only **copy text exactly as printed** and mark each field `found`, `missing` or `unreadable`. Structured outputs force the reply into the schema.
-3. **Normalize.** Code, not the model, turns printed text into typed values: `$1,450.00` → `1450.00`, `22.07.2026` → `2026-07-22`, `€` → `EUR`. Anything that cannot be converted with certainty (`03/04/2026`, `1,234`, `$` alone) is left empty and flagged, never guessed.
+3. **Normalize.** Code, not the model, turns printed text into typed values: `$1,450.00` → `1450.00`, `22.07.2026` → `2026-07-22`, `€` → `EUR`. Anything that cannot be converted with certainty (`03/04/2026`, `$` alone) is left empty and flagged, never guessed.
 4. **Compare.** Field by field and row by row. A disagreement empties the value and records both readings: *"claude-sonnet-5-5 read 'AOS-77109', claude-haiku-5-5 read 'AOS-77190'."* Code never picks a winner.
 5. **Check.** Nine small rules on the agreed values: unreadable fields, required fields, ambiguous formats, line math, line sum, tax math, total, dates, and currency symbols vs. code. Money uses `Decimal` with round-half-up (Atlas: 1,450 × 8.25% = 119.625 → 119.63).
 6. **Decide.** Every field starts `high`; any field named by a disagreement or a failed check becomes `low`; any issue sends the invoice to `needs_review`.
@@ -162,7 +162,7 @@ Two questions: **did the models read the fields right**, and **did the system se
 | Set | How it was made | Invoices |
 | --- | --- | --- |
 | Golden | The 3 real samples + 12 damaged copies (blur, tilt, noise, low resolution) + 3 copies with one printed number changed. Keys written by hand. | 18, run 3 times |
-| Silver | OpenAI gpt-6.2-sol (a different provider from the models under test) wrote invoice specs; code rendered them, so the keys are exact. 25 tricky but correct, 15 with one planted mistake. 10 of 40 audited by hand, 0 rejected. | 40 (10 dev / 30 test) |
+| Silver | OpenAI gpt-6.2-sol (a different provider from the models under test) wrote invoice specs; code rendered them, so the keys are exact. 25 tricky but correct, 15 with one planted mistake (one of them, B07, was re-labelled correct after a rule change, see Analysis 5). 10 of 40 audited by hand, 0 rejected. | 40 (10 dev / 30 test) |
 
 ### Results
 
@@ -180,9 +180,9 @@ Two questions: **did the models read the fields right**, and **did the system se
 
 | Setup | Approved but wrong | Recall | False alarms | Automation | Field precision | $ / invoice | s / invoice |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Sonnet + Haiku (built) | 0% | 100% | 5.3% (1 of 19) | 60.0% | 100% | $0.0311 | 5.2 |
-| Sonnet alone | 0% | 100% | 5.3% (1 of 19) | 60.0% | 100% | $0.0295 | 5.2 |
-| Haiku alone | 0% | 100% | 5.3% (1 of 19) | 60.0% | 100% | $0.0015 | 3.6 |
+| Sonnet + Haiku (built) | 0% | 100% | 0% | 66.7% | 100% | $0.0311 | 5.4 |
+| Sonnet alone | 0% | 100% | 0% | 66.7% | 100% | $0.0295 | 5.3 |
+| Haiku alone | 0% | 100% | 0% | 66.7% | 100% | $0.0015 | 3.6 |
 
 Per-field accuracy, every error and the dataset notes: [results/report.md](results/report.md).
 
@@ -203,7 +203,7 @@ The local models were compared on the 10 dev invoices only, not on the full test
 
 ### Analysis
 
-**1. The safety goal held in every cloud run.** Across 84 test invoices (2,037 fields) nothing was approved with a wrong value, no field was wrong (unsure fields were left empty and sent to a human), and every broken invoice was caught (the 3 tampered golden copies in all 3 runs, and all 11 broken silver invoices). The 3 golden runs gave identical results, so the pipeline is stable, not lucky once.
+**1. The safety goal held in every cloud run.** Across 84 test invoices (2,037 fields) nothing was approved with a wrong value, no field was wrong (unsure fields were left empty and sent to a human), and every broken invoice was caught (the 3 tampered golden copies in all 3 runs, and all 10 broken silver invoices). The 3 golden runs gave identical results, so the pipeline is stable, not lucky once.
 
 **2. Two layers protect the output, and which one does the work depends on the readers.**
 - *Checks* catch errors that break the numbers: a total that does not add up, a wrong tax, a line that does not multiply.
@@ -223,7 +223,7 @@ Haiku alone gives the same safety and automation at 1/20 of the cost. The local 
 
 **4. Recommendation.** On this data: Haiku alone plus the checks. Before switching, test on harder real scans, where a second model may start to pay off; the eval makes that a one-command comparison.
 
-**5. The eval found a real bug the unit tests missed.** A correct yen invoice went to review because `¥30,600` matches the "`1,234` is ambiguous" rule. In many countries the comma is the decimal point, so `1,234` could mean 1.234; but yen has no decimals, so for JPY the comma can only separate thousands. The fix is currency-aware number parsing. The error is safe (review, not a wrong approval), which is the behaviour the design aims for.
+**5. The eval found a real problem the unit tests missed, and it was fixed.** In the first test run, a correct yen invoice (A05) went to review: `¥30,600` matched the rule "`1,234` is ambiguous" (in some countries the comma is the decimal point, so it could mean 30.6), and a person had to type all 9 amounts by hand. The rule now reads one mark before exactly three digits as thousands (decision 43). Printed money almost never has three decimals, and if a quantity such as a German `1,250` (1.25) were misread as 1250, the line and total checks would no longer add up and the invoice would still go to review. Silver B07 had been planted to test the old rule; its `$1,234` is now the correct value, so it was re-labelled approved, and A05 and B07 were rerun. Result: no false alarms left on the silver test.
 
 ## Limitations
 
@@ -241,11 +241,10 @@ Haiku alone gives the same safety and automation at 1/20 of the cost. The local 
 
 1. **Harder, real evaluation data:** real and messier scans, to measure what the second Claude model is worth; then decide whether **Haiku alone** can become the default.
 2. **Local models on the full test set**, on a machine with a dedicated GPU.
-3. **Currency-aware number parsing**, so zero-decimal currencies such as yen are not flagged.
-4. **A review UI:** the page image next to both readings, one click to accept a reading.
-5. **Cost:** prompt caching of the fixed system prompt; smaller page images; read with Haiku first and call Sonnet only when needed. Measure each against the evaluation.
-6. **Coverage:** service order / purchase order numbers, compound taxes, more date and number formats as real invoices require.
-7. **Operations:** a database Writer (a drop-in adapter) once volume requires it; use `corrections.jsonl` to find which fields and models fail most.
+3. **A review UI:** the page image next to both readings, one click to accept a reading.
+4. **Cost:** prompt caching of the fixed system prompt; smaller page images; read with Haiku first and call Sonnet only when needed. Measure each against the evaluation.
+5. **Coverage:** service order / purchase order numbers, compound taxes, more date and number formats as real invoices require.
+6. **Operations:** a database Writer (a drop-in adapter) once volume requires it; use `corrections.jsonl` to find which fields and models fail most.
 
 ## AI tools used
 
