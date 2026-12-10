@@ -4,6 +4,11 @@ Extracts key fields from invoice PDFs and images into structured JSON, and says 
 
 Two Claude models read each invoice independently. Plain Python then converts their text to typed values, compares the two readings, checks the numbers and dates, and decides: **approved**, or **needs review** with every doubtful field marked and explained. A small review command lets a person resolve those fields.
 
+**TL;DR**
+- **Approach:** two vision models read each invoice; deterministic code converts, compares and checks the readings, and sends anything doubtful to a human instead of guessing.
+- **Result:** on 84 evaluated invoice runs (real samples, damaged and tampered copies, generated edge cases), **0 invoices approved with a wrong value** and **100% of broken invoices sent to review**, at about **3 cents and 4–5 seconds per invoice**.
+- **Key finding:** on this data **Haiku alone + the checks is just as safe at 1/20 of the cost**. The second model pays off when readers make mistakes: the local models alone approved wrong invoices, and together they approved none. See [Evaluation](#evaluation) and [Limitations](#limitations).
+
 - Design: [docs/design.md](docs/design.md)
 - Evaluation design (Phase 2): [docs/eval-design.md](docs/eval-design.md)
 - Every design decision and its reason: [docs/decisions.md](docs/decisions.md)
@@ -40,7 +45,7 @@ Models and checks are set in [config.yaml](config.yaml). Switching a model, usin
 ### 3. Run the tests
 
 ```bash
-pytest                            # 437 tests, no API calls
+pytest                            # 438 tests (2 skipped), no API calls
 ```
 
 ### 4. Reproduce the evaluation
@@ -141,7 +146,7 @@ The model never sees `value`, `confidence`, `status`, `issues` or `meta`: they a
 
 ## Outputs on the sample invoices
 
-The JSON output for each sample invoice from the brief. All three are approved, with every field `high` and no issues; every value was checked by hand against the printed invoice.
+The JSON output for each sample invoice from the brief. The package contained samples 01, 02 and 04; there was no sample 03. All three are approved, with every field `high` and no issues; every value was checked by hand against the printed invoice.
 
 | Invoice | JSON output | Total | What it exercises |
 | --- | --- | --- | --- |
@@ -205,7 +210,7 @@ The local models were compared on the 10 dev invoices only, not on the full test
 
 ### Analysis
 
-**1. The safety goal held in every cloud run.** Across 84 test invoices (2,037 fields) nothing was approved with a wrong value, no field was wrong (unsure fields were left empty and sent to a human), and every broken invoice was caught (the 3 tampered golden copies in all 3 runs, and all 10 broken silver invoices). The 3 golden runs gave identical results, so the pipeline is stable, not lucky once.
+**1. The safety goal held in every cloud run.** Across 84 test invoice runs (18 golden × 3 runs + 30 silver; 2,037 fields) nothing was approved with a wrong value, no field was wrong (unsure fields were left empty and sent to a human), and every broken invoice was caught (the 3 tampered golden copies in all 3 runs, and all 10 broken silver invoices). The 3 golden runs gave identical results, so the pipeline is stable, not lucky once.
 
 **2. Two layers protect the output, and which one does the work depends on the readers.**
 - *Checks* catch errors that break the numbers: a total that does not add up, a wrong tax, a line that does not multiply.
