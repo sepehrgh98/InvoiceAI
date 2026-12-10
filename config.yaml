@@ -1,0 +1,23 @@
+# Which models read the invoice, and which checks run on the result.
+# Changing a model or turning a check off is a config change, not a code change.
+
+reader:
+  type: claude
+  model: claude-sonnet-5-5
+
+checker:
+  type: claude
+  model: claude-haiku-5-5
+
+checks:
+  - unreadable
+  - required_fields
+  - ambiguous_format
+  - line_math
+  - line_sum
+  - tax_math
+  - total
+  - dates
+  - currency_match
+
+output_dir: outputs/
