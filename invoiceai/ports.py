@@ -42,11 +42,15 @@ class Reader(Protocol):
         ...
 
 
-class Writer(Protocol):
-    """Saves a finished invoice somewhere."""
+# What one model produced for one file: (model name, its reading or its error).
+ModelReading = tuple[str, Invoice | ReaderError]
 
-    def write(self, invoice: Invoice, source: Path) -> Path:
-        """Save the result for `source` and return where it was saved."""
+
+class Writer(Protocol):
+    """Saves a finished invoice, and each model's own reading, somewhere."""
+
+    def write(self, invoice: Invoice, source: Path, readings: list[ModelReading]) -> Path:
+        """Save the result for `source`, log `readings`, and return where the result was saved."""
         ...
 
 
