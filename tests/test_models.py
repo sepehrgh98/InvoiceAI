@@ -14,7 +14,6 @@ from invoiceai.models import (
     Issue,
     LineItem,
     LineItems,
-    Reading,
     State,
     Status,
     Tax,
@@ -186,23 +185,3 @@ def test_rows_build_from_python():
     assert taxes.items[0].rate.value == Decimal("19")
     assert empty.items == []
     assert LineItem.model_fields.keys() == {"description", "quantity", "unit_price", "amount"}
-
-
-def test_reading_for_a_failed_call():
-    reading = Reading(model="claude-haiku-5-5", error="timeout after 3 retries")
-
-    assert reading.invoice is None
-    assert reading.cost_usd == Decimal("0.00")
-
-
-def test_reading_with_an_invoice():
-    reading = Reading(
-        model="claude-sonnet-5-5",
-        invoice=Invoice.model_validate(model_reply()),
-        latency_ms=4200,
-        input_tokens=3000,
-        output_tokens=500,
-        cost_usd=Decimal("0.0165"),
-    )
-
-    assert reading.invoice.vendor_name.raw == "Atlas Office Supply"

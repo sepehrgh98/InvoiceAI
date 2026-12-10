@@ -137,20 +137,3 @@ class Invoice(Strict):
     reviewed: SkipJsonSchema[bool] = False
     issues: SkipJsonSchema[list[Issue]] = []
     meta: SkipJsonSchema[Meta] = Meta()
-
-
-class Reading(Strict):
-    """What one Reader hands back: its copy of the invoice plus facts about the call.
-
-    `invoice` is None when the call failed or the reply did not match the schema;
-    then `error` says why and `raw_reply` keeps whatever the model sent.
-    """
-
-    model: str
-    invoice: Invoice | None = None
-    latency_ms: int = 0
-    input_tokens: int = 0
-    output_tokens: int = 0
-    cost_usd: Decimal = Decimal("0.00")
-    error: str | None = None
-    raw_reply: str | None = None

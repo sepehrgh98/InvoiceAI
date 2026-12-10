@@ -8,7 +8,17 @@ in `core/checks/` implements Check.
 from pathlib import Path
 from typing import Protocol
 
-from invoiceai.models import Invoice, Issue, Reading
+from invoiceai.models import Invoice, Issue
+
+
+class ReaderError(Exception):
+    """A Reader could not produce an invoice: API failure, timeout or a reply that
+    does not match the schema. `raw_reply` keeps whatever the model sent, if anything.
+    """
+
+    def __init__(self, message: str, raw_reply: str | None = None):
+        super().__init__(message)
+        self.raw_reply = raw_reply
 
 
 class Loader(Protocol):
@@ -24,8 +34,11 @@ class Reader(Protocol):
 
     model: str
 
-    def read(self, pages: list[bytes]) -> Reading:
-        """Return one Reading. Never raises: failures go in `Reading.error`."""
+    def read(self, pages: list[bytes]) -> Invoice:
+        """Return the invoice as read: only `raw`, `state` and `meta` are filled.
+
+        Raises ReaderError if no valid invoice could be read.
+        """
         ...
 
 
