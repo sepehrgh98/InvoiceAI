@@ -42,7 +42,7 @@ def test_request_shape():
     request = client.request
     assert request["model"] == MODEL
     assert request["format"] == invoice_schema()
-    assert request["options"] == {"temperature": 0}
+    assert request["options"] == {"temperature": 0, "num_ctx": 16384}
     system, user = request["messages"]
     assert "exactly as printed" in system["content"]
     assert user["images"] == [PAGE, PAGE]

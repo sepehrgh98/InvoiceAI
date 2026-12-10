@@ -17,6 +17,7 @@ from invoiceai.ports import ReaderError
 
 DEFAULT_HOST = "http://localhost:11434"
 TIMEOUT_SECONDS = 300  # local models on a laptop can be slow
+CONTEXT_TOKENS = 16384  # Ollama's default (4096) is too small for the prompt, schema and page images
 
 
 class OllamaReader:
@@ -38,7 +39,7 @@ class OllamaReader:
                     {"role": "user", "content": USER_MESSAGE, "images": pages},
                 ],
                 format=self.schema,
-                options={"temperature": 0},
+                options={"temperature": 0, "num_ctx": CONTEXT_TOKENS},
             )
         except ollama.ResponseError as error:
             raise ReaderError(f"Ollama error {error.status_code}: {error.error}") from error
