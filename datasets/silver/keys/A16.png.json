@@ -1,0 +1,22 @@
+{
+  "file": "A16.png",
+  "expected_status": "approved",
+  "note": "silver A16: one line item",
+  "vendor_name": "Emberfen Coffee Roasters",
+  "invoice_number": "EF-2026-0148",
+  "invoice_date": "2026-07-22",
+  "due_date": "2026-08-21",
+  "currency": "USD",
+  "subtotal": "444.00",
+  "taxes": [],
+  "total": "444.00",
+  "line_items": [
+    {
+      "item_code": "ES-5LB",
+      "description": "Medium-roast espresso blend, whole bean, 5 lb bag",
+      "quantity": "12",
+      "unit_price": "37.00",
+      "amount": "444.00"
+    }
+  ]
+}

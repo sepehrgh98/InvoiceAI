@@ -1,0 +1,29 @@
+{
+  "file": "B07.pdf",
+  "expected_status": "needs_review",
+  "note": "silver B07: unclear amount 1,234 (planted: unclear_amount)",
+  "vendor_name": "Ivory Fen Dental Laboratory",
+  "invoice_number": "IF-260714",
+  "invoice_date": "2026-07-14",
+  "due_date": "2026-08-13",
+  "currency": "USD",
+  "subtotal": "1234.00",
+  "taxes": [],
+  "total": "1234.00",
+  "line_items": [
+    {
+      "item_code": "ZC-110",
+      "description": "Custom monolithic zirconia crown",
+      "quantity": "4",
+      "unit_price": "248.50",
+      "amount": "994.00"
+    },
+    {
+      "item_code": null,
+      "description": "Custom titanium implant abutment",
+      "quantity": "1",
+      "unit_price": "240.00",
+      "amount": "240.00"
+    }
+  ]
+}

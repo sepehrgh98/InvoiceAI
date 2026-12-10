@@ -1,0 +1,36 @@
+{
+  "file": "A09.pdf",
+  "expected_status": "approved",
+  "note": "silver A09: date format 22.07.2026",
+  "vendor_name": "Crumbmere Wholesale Bakery",
+  "invoice_number": "CM-2026-0722",
+  "invoice_date": "2026-07-22",
+  "due_date": "2026-08-21",
+  "currency": "USD",
+  "subtotal": "890.40",
+  "taxes": [],
+  "total": "890.40",
+  "line_items": [
+    {
+      "item_code": "SD-06",
+      "description": "Country sourdough loaves, case of 6",
+      "quantity": "12",
+      "unit_price": "28.50",
+      "amount": "342.00"
+    },
+    {
+      "item_code": "BR-24",
+      "description": "Brioche sandwich rolls, case of 24",
+      "quantity": "8",
+      "unit_price": "36.75",
+      "amount": "294.00"
+    },
+    {
+      "item_code": null,
+      "description": "Maple oat scones, case of 16",
+      "quantity": "6",
+      "unit_price": "42.40",
+      "amount": "254.40"
+    }
+  ]
+}

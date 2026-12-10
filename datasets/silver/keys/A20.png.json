@@ -1,0 +1,42 @@
+{
+  "file": "A20.png",
+  "expected_status": "approved",
+  "note": "silver A20: labels Invoice ID, Issue date, Net amount, Balance due",
+  "vendor_name": "Tackmere Furniture Upholstery",
+  "invoice_number": "TM-260817",
+  "invoice_date": "2026-08-17",
+  "due_date": "2026-09-16",
+  "currency": "USD",
+  "subtotal": "1200.00",
+  "taxes": [
+    {
+      "label": "Sales tax",
+      "rate": "8.25",
+      "amount": "99.00"
+    }
+  ],
+  "total": "1299.00",
+  "line_items": [
+    {
+      "item_code": "UP-210",
+      "description": "Lounge chair reupholstery labor",
+      "quantity": "2",
+      "unit_price": "285.00",
+      "amount": "570.00"
+    },
+    {
+      "item_code": "FB-074",
+      "description": "Slate-blue woven upholstery fabric, per yard",
+      "quantity": "12",
+      "unit_price": "38.50",
+      "amount": "462.00"
+    },
+    {
+      "item_code": null,
+      "description": "Custom high-density foam cushion insert",
+      "quantity": "4",
+      "unit_price": "42.00",
+      "amount": "168.00"
+    }
+  ]
+}

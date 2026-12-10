@@ -1,0 +1,42 @@
+{
+  "file": "A13.pdf",
+  "expected_status": "approved",
+  "note": "silver A13: zero tax",
+  "vendor_name": "Fernbarrow Landscape Services",
+  "invoice_number": "FLS-2026-041",
+  "invoice_date": "2026-05-14",
+  "due_date": "2026-06-13",
+  "currency": "USD",
+  "subtotal": "826.50",
+  "taxes": [
+    {
+      "label": "Sales Tax (Exempt)",
+      "rate": "0",
+      "amount": "0.00"
+    }
+  ],
+  "total": "826.50",
+  "line_items": [
+    {
+      "item_code": "MB-210",
+      "description": "Shredded bark mulch, cubic yard",
+      "quantity": "4",
+      "unit_price": "48.75",
+      "amount": "195.00"
+    },
+    {
+      "item_code": null,
+      "description": "Planting bed cleanup and edging, labor hour",
+      "quantity": "6",
+      "unit_price": "62.50",
+      "amount": "375.00"
+    },
+    {
+      "item_code": "PL-115",
+      "description": "Native sedge plug, installed",
+      "quantity": "18",
+      "unit_price": "14.25",
+      "amount": "256.50"
+    }
+  ]
+}

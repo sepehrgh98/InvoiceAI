@@ -1,0 +1,36 @@
+{
+  "file": "A18.png",
+  "expected_status": "approved",
+  "note": "silver A18: quantities with units",
+  "vendor_name": "Rivetmere Fleet Maintenance",
+  "invoice_number": "RFM-260818",
+  "invoice_date": "2026-08-18",
+  "due_date": "2026-09-17",
+  "currency": "USD",
+  "subtotal": "1408.00",
+  "taxes": [],
+  "total": "1408.00",
+  "line_items": [
+    {
+      "item_code": "PM-110",
+      "description": "Scheduled preventive maintenance labor for fleet vans 14 and 19 (hrs)",
+      "quantity": "7.5",
+      "unit_price": "112.00",
+      "amount": "840.00"
+    },
+    {
+      "item_code": null,
+      "description": "Charging system diagnostic labor for fleet van 22 (hrs)",
+      "quantity": "2",
+      "unit_price": "95.00",
+      "amount": "190.00"
+    },
+    {
+      "item_code": "BR-205",
+      "description": "Rear brake service labor for fleet van 14 (hrs)",
+      "quantity": "3.5",
+      "unit_price": "108.00",
+      "amount": "378.00"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "file": "A11.pdf",
+  "expected_status": "approved",
+  "note": "silver A11: date format 22 Jul 2026",
+  "vendor_name": "Kestrelspan Freight Forwarding LLC",
+  "invoice_number": "KFF-260722-014",
+  "invoice_date": "2026-07-22",
+  "due_date": "2026-08-21",
+  "currency": "USD",
+  "subtotal": "973.25",
+  "taxes": [],
+  "total": "973.25",
+  "line_items": [
+    {
+      "item_code": "FWD-110",
+      "description": "Less-than-truckload freight, Savannah to Charlotte (per pallet)",
+      "quantity": "3",
+      "unit_price": "212.50",
+      "amount": "637.50"
+    },
+    {
+      "item_code": null,
+      "description": "Origin terminal handling (per pallet)",
+      "quantity": "3",
+      "unit_price": "36.75",
+      "amount": "110.25"
+    },
+    {
+      "item_code": "FSC-01",
+      "description": "Fuel surcharge",
+      "quantity": "1",
+      "unit_price": "83.00",
+      "amount": "83.00"
+    },
+    {
+      "item_code": null,
+      "description": "Destination liftgate delivery",
+      "quantity": "1",
+      "unit_price": "142.50",
+      "amount": "142.50"
+    }
+  ]
+}

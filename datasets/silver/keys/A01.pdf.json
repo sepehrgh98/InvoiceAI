@@ -1,0 +1,42 @@
+{
+  "file": "A01.pdf",
+  "expected_status": "approved",
+  "note": "silver A01: currency CAD",
+  "vendor_name": "Copperfold Commercial Printing",
+  "invoice_number": "CF-260714",
+  "invoice_date": "2026-07-22",
+  "due_date": "2026-08-21",
+  "currency": "CAD",
+  "subtotal": "822.50",
+  "taxes": [
+    {
+      "label": "HST",
+      "rate": "13",
+      "amount": "106.93"
+    }
+  ],
+  "total": "929.43",
+  "line_items": [
+    {
+      "item_code": "PC-46",
+      "description": "4 × 6 in. full-colour postcards, matte cardstock",
+      "quantity": "500",
+      "unit_price": "0.84",
+      "amount": "420.00"
+    },
+    {
+      "item_code": "BR-TRI",
+      "description": "Full-colour tri-fold brochures, satin paper",
+      "quantity": "250",
+      "unit_price": "1.35",
+      "amount": "337.50"
+    },
+    {
+      "item_code": null,
+      "description": "Prepress file check and digital proofs",
+      "quantity": "1",
+      "unit_price": "65.00",
+      "amount": "65.00"
+    }
+  ]
+}

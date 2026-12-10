@@ -1,0 +1,14 @@
+{
+  "file": "A15.pdf",
+  "expected_status": "approved",
+  "note": "silver A15: no line items",
+  "vendor_name": "Thimblefern Medical Uniforms",
+  "invoice_number": "TMU-260819",
+  "invoice_date": "2026-08-19",
+  "due_date": null,
+  "currency": "USD",
+  "subtotal": "175.00",
+  "taxes": [],
+  "total": "175.00",
+  "line_items": []
+}

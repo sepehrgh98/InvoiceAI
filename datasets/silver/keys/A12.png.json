@@ -1,0 +1,40 @@
+{
+  "file": "A12.png",
+  "expected_status": "approved",
+  "note": "silver A12: two taxes",
+  "vendor_name": "Laboratoire dentaire Ormemaille",
+  "invoice_number": "ODM-2026-0148",
+  "invoice_date": "2026-07-22",
+  "due_date": "2026-08-21",
+  "currency": "CAD",
+  "subtotal": "300.00",
+  "taxes": [
+    {
+      "label": "GST",
+      "rate": "5",
+      "amount": "15.00"
+    },
+    {
+      "label": "QST",
+      "rate": "9.975",
+      "amount": "29.93"
+    }
+  ],
+  "total": "344.93",
+  "line_items": [
+    {
+      "item_code": "DM-120",
+      "description": "Resin dental arch model for in-office display, non-patient-specific",
+      "quantity": "3",
+      "unit_price": "80.00",
+      "amount": "240.00"
+    },
+    {
+      "item_code": null,
+      "description": "Lidded storage tray for dental display models",
+      "quantity": "4",
+      "unit_price": "15.00",
+      "amount": "60.00"
+    }
+  ]
+}

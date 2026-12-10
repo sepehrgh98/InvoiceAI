@@ -1,0 +1,36 @@
+{
+  "file": "A14.png",
+  "expected_status": "approved",
+  "note": "silver A14: no tax line",
+  "vendor_name": "Ternquill Software Licensing LLC",
+  "invoice_number": "TQL-2026-0148",
+  "invoice_date": "2026-07-22",
+  "due_date": "2026-08-21",
+  "currency": "USD",
+  "subtotal": "1150.00",
+  "taxes": [],
+  "total": "1150.00",
+  "line_items": [
+    {
+      "item_code": "TQ-ED12",
+      "description": "Ternquill Project Ledger annual editor license",
+      "quantity": "15",
+      "unit_price": "48.00",
+      "amount": "720.00"
+    },
+    {
+      "item_code": "TQ-RP12",
+      "description": "Ternquill Project Ledger annual reporting add-on license",
+      "quantity": "2",
+      "unit_price": "125.00",
+      "amount": "250.00"
+    },
+    {
+      "item_code": null,
+      "description": "Ternquill Project Ledger annual sandbox workspace license",
+      "quantity": "1",
+      "unit_price": "180.00",
+      "amount": "180.00"
+    }
+  ]
+}

@@ -10,12 +10,14 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "anthropic",
+    "jinja2",
     "ollama",
     "openai",
     "pydantic>=2.6",
     "pypdfium2",
     "pytesseract",
     "pillow",
+    "playwright",
     "pyyaml",
     "python-dotenv",
 ]
@@ -31,7 +33,7 @@ include = ["invoiceai*", "evaluation*"]
 
 [tool.setuptools.package-data]
 invoiceai = ["prompts/*.md"]
-evaluation = ["dataset/prompts/*.md"]
+evaluation = ["dataset/prompts/*.md", "dataset/templates/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

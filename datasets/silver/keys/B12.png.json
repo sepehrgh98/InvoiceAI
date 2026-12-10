@@ -1,0 +1,29 @@
+{
+  "file": "B12.png",
+  "expected_status": "needs_review",
+  "note": "silver B12: due date before invoice date, long date format (planted: due_before_invoice)",
+  "vendor_name": "Alderquill Legal Counsel LLP",
+  "invoice_number": "ALC-2026-047",
+  "invoice_date": "2026-09-18",
+  "due_date": "2026-09-04",
+  "currency": "USD",
+  "subtotal": "1875.00",
+  "taxes": [],
+  "total": "1875.00",
+  "line_items": [
+    {
+      "item_code": "CR-110",
+      "description": "Review of commercial lease and preparation of proposed revisions (hours)",
+      "quantity": "4",
+      "unit_price": "375.00",
+      "amount": "1500.00"
+    },
+    {
+      "item_code": null,
+      "description": "Client conference on lease revisions (hours)",
+      "quantity": "1",
+      "unit_price": "375.00",
+      "amount": "375.00"
+    }
+  ]
+}

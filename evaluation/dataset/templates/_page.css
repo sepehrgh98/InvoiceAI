@@ -1,0 +1,9 @@
+/* Shared by every template: A4 page, the same margin on screen (PNG) and in print (PDF). */
+@page { size: A4; margin: 15mm; }
+html, body { margin: 0; color: #111; }
+@media screen { body { padding: 15mm; } }
+table { border-collapse: collapse; width: 100%; }
+thead { display: table-header-group; }  /* repeat the header row on page 2 */
+tr { break-inside: avoid; }
+.num { text-align: right; white-space: nowrap; }
+.footer { margin-top: 28px; text-align: center; font-size: 10px; color: #777; letter-spacing: 0.5px; }

@@ -1,0 +1,42 @@
+{
+  "file": "B10.png",
+  "expected_status": "needs_review",
+  "note": "silver B10: no vendor name (planted: missing_vendor_name)",
+  "vendor_name": null,
+  "invoice_number": "MU-260814",
+  "invoice_date": "2026-08-14",
+  "due_date": "2026-09-13",
+  "currency": "USD",
+  "subtotal": "756.00",
+  "taxes": [
+    {
+      "label": "Sales Tax",
+      "rate": "8.25",
+      "amount": "62.37"
+    }
+  ],
+  "total": "818.37",
+  "line_items": [
+    {
+      "item_code": "ST-214",
+      "description": "Unisex V-neck scrub top, navy, medium",
+      "quantity": "12",
+      "unit_price": "30.00",
+      "amount": "360.00"
+    },
+    {
+      "item_code": "SP-316",
+      "description": "Unisex drawstring scrub pants, navy, medium",
+      "quantity": "8",
+      "unit_price": "36.00",
+      "amount": "288.00"
+    },
+    {
+      "item_code": null,
+      "description": "Snap-front scrub jacket, charcoal, large",
+      "quantity": "3",
+      "unit_price": "36.00",
+      "amount": "108.00"
+    }
+  ]
+}

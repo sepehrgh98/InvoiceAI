@@ -1,0 +1,42 @@
+{
+  "file": "A10.png",
+  "expected_status": "approved",
+  "note": "silver A10: date format July 22, 2026",
+  "vendor_name": "Lumenreed Event Lighting Rentals",
+  "invoice_number": "LR-2026-0718",
+  "invoice_date": "2026-07-22",
+  "due_date": "2026-08-21",
+  "currency": "USD",
+  "subtotal": "800.00",
+  "taxes": [
+    {
+      "label": "Sales Tax",
+      "rate": "8.25",
+      "amount": "66.00"
+    }
+  ],
+  "total": "866.00",
+  "line_items": [
+    {
+      "item_code": "UL-60",
+      "description": "Wireless LED uplight rental (1 day)",
+      "quantity": "12",
+      "unit_price": "40.00",
+      "amount": "480.00"
+    },
+    {
+      "item_code": "PS-75",
+      "description": "LED pin spot rental with clamp (1 day)",
+      "quantity": "6",
+      "unit_price": "37.50",
+      "amount": "225.00"
+    },
+    {
+      "item_code": null,
+      "description": "Lighting equipment delivery and pickup",
+      "quantity": "1",
+      "unit_price": "95.00",
+      "amount": "95.00"
+    }
+  ]
+}

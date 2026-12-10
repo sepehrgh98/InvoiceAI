@@ -1,0 +1,42 @@
+{
+  "file": "A21.pdf",
+  "expected_status": "approved",
+  "note": "silver A21: different font",
+  "vendor_name": "Brindle Quoin Commercial Printing",
+  "invoice_number": "BQ-260917",
+  "invoice_date": "2026-09-17",
+  "due_date": "2026-10-17",
+  "currency": "USD",
+  "subtotal": "1225.00",
+  "taxes": [
+    {
+      "label": "Sales Tax",
+      "rate": "8.25",
+      "amount": "101.06"
+    }
+  ],
+  "total": "1326.06",
+  "line_items": [
+    {
+      "item_code": "PC-57",
+      "description": "5 x 7 in. full-color exhibit postcards, two-sided, on 14 pt matte cardstock",
+      "quantity": "1500",
+      "unit_price": "0.42",
+      "amount": "630.00"
+    },
+    {
+      "item_code": "BR-TRI",
+      "description": "Tri-fold exhibit brochures, 8.5 x 11 in. flat, on 100 lb satin text stock",
+      "quantity": "750",
+      "unit_price": "0.68",
+      "amount": "510.00"
+    },
+    {
+      "item_code": null,
+      "description": "Prepress setup and hard-copy color proofs for both print runs",
+      "quantity": "1",
+      "unit_price": "85.00",
+      "amount": "85.00"
+    }
+  ]
+}

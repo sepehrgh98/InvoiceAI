@@ -1,0 +1,35 @@
+{
+  "file": "A07.pdf",
+  "expected_status": "approved",
+  "note": "silver A07: number format 1 234,56",
+  "vendor_name": "Héliovalon Installations Solaires SAS",
+  "invoice_number": "HVS-2026-047",
+  "invoice_date": "2026-07-22",
+  "due_date": "2026-08-21",
+  "currency": "EUR",
+  "subtotal": "11249.75",
+  "taxes": [
+    {
+      "label": "TVA",
+      "rate": "20",
+      "amount": "2249.95"
+    }
+  ],
+  "total": "13499.70",
+  "line_items": [
+    {
+      "item_code": "PV-27",
+      "description": "Fourniture et pose d’un lot de 6 panneaux photovoltaïques de 450 Wc avec rails de fixation",
+      "quantity": "4",
+      "unit_price": "2345.60",
+      "amount": "9382.40"
+    },
+    {
+      "item_code": null,
+      "description": "Fourniture et pose de l’onduleur triphasé et mise en service de l’installation",
+      "quantity": "1",
+      "unit_price": "1867.35",
+      "amount": "1867.35"
+    }
+  ]
+}

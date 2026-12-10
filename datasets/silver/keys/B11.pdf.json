@@ -1,0 +1,36 @@
+{
+  "file": "B11.pdf",
+  "expected_status": "needs_review",
+  "note": "silver B11: due date before invoice date (planted: due_before_invoice)",
+  "vendor_name": "Copperwake Coffee Roastery",
+  "invoice_number": "CW-260918-04",
+  "invoice_date": "2026-09-18",
+  "due_date": "2026-09-03",
+  "currency": "USD",
+  "subtotal": "1012.00",
+  "taxes": [],
+  "total": "1012.00",
+  "line_items": [
+    {
+      "item_code": "CW-105",
+      "description": "Cinder Finch medium-roast whole bean coffee, 5 lb bag",
+      "quantity": "12",
+      "unit_price": "38.00",
+      "amount": "456.00"
+    },
+    {
+      "item_code": "CW-205",
+      "description": "Alder Loom espresso blend, 5 lb bag",
+      "quantity": "8",
+      "unit_price": "42.50",
+      "amount": "340.00"
+    },
+    {
+      "item_code": null,
+      "description": "Orchard Hush decaf whole bean coffee, 4 lb bag",
+      "quantity": "6",
+      "unit_price": "36.00",
+      "amount": "216.00"
+    }
+  ]
+}

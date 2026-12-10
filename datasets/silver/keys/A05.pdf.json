@@ -1,0 +1,42 @@
+{
+  "file": "A05.pdf",
+  "expected_status": "approved",
+  "note": "silver A05: currency JPY (no cents)",
+  "vendor_name": "Aobane Veterinary Supply Co., Ltd.",
+  "invoice_number": "AVS-2026-0518",
+  "invoice_date": "2026-05-18",
+  "due_date": "2026-06-18",
+  "currency": "JPY",
+  "subtotal": "30600",
+  "taxes": [
+    {
+      "label": "Consumption tax",
+      "rate": "10",
+      "amount": "3060"
+    }
+  ],
+  "total": "33660",
+  "line_items": [
+    {
+      "item_code": "EP-050",
+      "description": "Disposable veterinary exam pads, 50 per pack",
+      "quantity": "6",
+      "unit_price": "2150",
+      "amount": "12900"
+    },
+    {
+      "item_code": "CB-075",
+      "description": "Cohesive bandage rolls, 75 mm, 12 per box",
+      "quantity": "4",
+      "unit_price": "2880",
+      "amount": "11520"
+    },
+    {
+      "item_code": null,
+      "description": "Stainless steel instrument trays, 240 × 180 mm",
+      "quantity": "3",
+      "unit_price": "2060",
+      "amount": "6180"
+    }
+  ]
+}

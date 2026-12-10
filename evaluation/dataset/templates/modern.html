@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+{% include "_page.css" %}
+body { font-family: {{ font }}, Arial, sans-serif; font-size: 13px; }
+.band { background: {{ colour }}; color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 22px 24px; }
+.vendor-name { font-size: 24px; font-weight: bold; max-width: 65%; }
+.title { font-size: 30px; font-weight: bold; }
+.parties { display: flex; gap: 40px; margin: 26px 0 24px; }
+.party { flex: 1; }
+.label { font-weight: bold; text-transform: uppercase; font-size: 11px; color: {{ colour }}; margin-bottom: 3px; }
+.box { border: 1px solid {{ colour }}; background: #f2f5f3; padding: 10px 14px; min-width: 190px; }
+.box div { text-align: right; }
+.box .key { font-weight: bold; margin-top: 6px; }
+.box .key:first-child { margin-top: 0; }
+.items th { background: {{ colour }}; color: #fff; text-align: left; padding: 9px 8px; }
+.items td { padding: 9px 8px; border-bottom: 1px solid #d5dcd8; }
+.items tbody tr:nth-child(even) td { background: #eef3f0; }
+.totals { width: 48%; margin: 18px 0 0 auto; }
+.totals td { padding: 5px 8px; }
+.grand td { background: #eef3f0; border-top: 2px solid {{ colour }}; font-weight: bold; font-size: 16px; padding: 10px 8px; }
+.terms { margin-top: 20px; }
+</style>
+</head>
+<body>
+{% macro totals_block() %}
+<table class="totals">
+  {% for label, value in totals %}<tr><td class="num">{{ label }}</td><td class="num">{{ value }}</td></tr>{% endfor %}
+  <tr class="grand"><td>{{ total[0] }}</td><td class="num">{{ total[1] }}</td></tr>
+</table>
+{% endmacro %}
+
+<div class="band">
+  <div class="vendor-name">{{ vendor_name }}</div>
+  <div class="title">INVOICE</div>
+</div>
+
+<div class="parties">
+  <div class="party">
+    <div class="label">From</div>
+    <div>{{ vendor_name }}</div>
+    {% for line in vendor_address %}<div>{{ line }}</div>{% endfor %}
+  </div>
+  <div class="party">
+    <div class="label">Bill to</div>
+    <div>{{ customer_name }}</div>
+    {% for line in customer_address %}<div>{{ line }}</div>{% endfor %}
+  </div>
+  <div class="box">
+    {% for label, value in details %}<div class="key">{{ label }}</div><div>{{ value }}</div>{% endfor %}
+  </div>
+</div>
+
+{% if totals_on_top %}{{ totals_block() }}<div style="height:22px"></div>{% endif %}
+
+{% if rows %}
+<table class="items">
+  <thead><tr>{% if show_codes %}<th>Item</th>{% endif %}<th>Description</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>{% if show_codes %}<td>{{ row.code }}</td>{% endif %}<td>{{ row.description }}</td><td class="num">{{ row.quantity }}</td><td class="num">{{ row.unit_price }}</td><td class="num">{{ row.amount }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Professional services as agreed.</p>
+{% endif %}
+
+{% if not totals_on_top %}{{ totals_block() }}{% endif %}
+
+{% if payment_terms %}<div class="terms"><div class="label">Payment terms</div>{{ payment_terms }}</div>{% endif %}
+<div class="footer">FICTIONAL SAMPLE - FOR TESTING ONLY</div>
+</body>
+</html>

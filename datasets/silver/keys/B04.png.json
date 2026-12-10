@@ -1,0 +1,36 @@
+{
+  "file": "B04.png",
+  "expected_status": "needs_review",
+  "note": "silver B04: bad total (planted: bad_total)",
+  "vendor_name": "Crumbfen Wholesale Bakery",
+  "invoice_number": "CW-2026-0148",
+  "invoice_date": "2026-07-22",
+  "due_date": "2026-08-21",
+  "currency": "USD",
+  "subtotal": "312.00",
+  "taxes": [],
+  "total": "315.00",
+  "line_items": [
+    {
+      "item_code": "SL-06",
+      "description": "Oat sourdough loaves, case of 6",
+      "quantity": "8",
+      "unit_price": "19.50",
+      "amount": "156.00"
+    },
+    {
+      "item_code": "FR-24",
+      "description": "Rosemary focaccia rolls, case of 24",
+      "quantity": "4",
+      "unit_price": "24.00",
+      "amount": "96.00"
+    },
+    {
+      "item_code": null,
+      "description": "Pear and rye hand pies, case of 12",
+      "quantity": "3",
+      "unit_price": "20.00",
+      "amount": "60.00"
+    }
+  ]
+}

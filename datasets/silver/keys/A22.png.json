@@ -1,0 +1,36 @@
+{
+  "file": "A22.png",
+  "expected_status": "approved",
+  "note": "silver A22: totals at the top",
+  "vendor_name": "Larkfen IT Consulting",
+  "invoice_number": "LF-2026-042",
+  "invoice_date": "2026-07-22",
+  "due_date": "2026-08-21",
+  "currency": "USD",
+  "subtotal": "2130.00",
+  "taxes": [],
+  "total": "2130.00",
+  "line_items": [
+    {
+      "item_code": "IT-110",
+      "description": "IT infrastructure assessment (hours)",
+      "quantity": "6",
+      "unit_price": "165.00",
+      "amount": "990.00"
+    },
+    {
+      "item_code": "IT-245",
+      "description": "Workstation migration planning (hours)",
+      "quantity": "4.5",
+      "unit_price": "160.00",
+      "amount": "720.00"
+    },
+    {
+      "item_code": null,
+      "description": "Backup recovery procedure documentation (hours)",
+      "quantity": "3",
+      "unit_price": "140.00",
+      "amount": "420.00"
+    }
+  ]
+}

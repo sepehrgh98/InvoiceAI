@@ -1,0 +1,35 @@
+{
+  "file": "B09.pdf",
+  "expected_status": "needs_review",
+  "note": "silver B09: no invoice number, other layout (planted: missing_invoice_number)",
+  "vendor_name": "Vellunook Licensing LLC",
+  "invoice_number": null,
+  "invoice_date": "2026-07-22",
+  "due_date": "2026-08-21",
+  "currency": "USD",
+  "subtotal": "1320.00",
+  "taxes": [
+    {
+      "label": "Sales tax",
+      "rate": "8.25",
+      "amount": "108.90"
+    }
+  ],
+  "total": "1428.90",
+  "line_items": [
+    {
+      "item_code": "VW-110",
+      "description": "Vellunook Workboard annual software license, per user",
+      "quantity": "8",
+      "unit_price": "120.00",
+      "amount": "960.00"
+    },
+    {
+      "item_code": null,
+      "description": "Vellunook Reporting add-on annual license, per user",
+      "quantity": "2",
+      "unit_price": "180.00",
+      "amount": "360.00"
+    }
+  ]
+}

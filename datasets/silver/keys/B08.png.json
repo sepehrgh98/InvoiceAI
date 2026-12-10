@@ -1,0 +1,36 @@
+{
+  "file": "B08.png",
+  "expected_status": "needs_review",
+  "note": "silver B08: no invoice number (planted: missing_invoice_number)",
+  "vendor_name": "Fernspoke Landscape Care",
+  "invoice_number": null,
+  "invoice_date": "2026-05-12",
+  "due_date": "2026-06-11",
+  "currency": "USD",
+  "subtotal": "720.00",
+  "taxes": [],
+  "total": "720.00",
+  "line_items": [
+    {
+      "item_code": "MC-110",
+      "description": "Lawn mowing and walkway edging (per visit)",
+      "quantity": "3",
+      "unit_price": "85.00",
+      "amount": "255.00"
+    },
+    {
+      "item_code": null,
+      "description": "Shrub pruning and shaping (per crew hour)",
+      "quantity": "4",
+      "unit_price": "72.50",
+      "amount": "290.00"
+    },
+    {
+      "item_code": "CL-125",
+      "description": "Landscape bed cleanup and green waste hauling",
+      "quantity": "1",
+      "unit_price": "175.00",
+      "amount": "175.00"
+    }
+  ]
+}

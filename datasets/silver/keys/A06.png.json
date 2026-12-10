@@ -1,0 +1,42 @@
+{
+  "file": "A06.png",
+  "expected_status": "approved",
+  "note": "silver A06: number format 1.234,56",
+  "vendor_name": "Farnbogen Architekturatelier",
+  "invoice_number": "FA-2026-047",
+  "invoice_date": "2026-07-22",
+  "due_date": "2026-08-21",
+  "currency": "EUR",
+  "subtotal": "7641.00",
+  "taxes": [
+    {
+      "label": "MwSt.",
+      "rate": "19",
+      "amount": "1451.79"
+    }
+  ],
+  "total": "9092.79",
+  "line_items": [
+    {
+      "item_code": "AR-110",
+      "description": "Bestandsaufnahme und digitale Grundrisszeichnung für den Büroausbau",
+      "quantity": "1",
+      "unit_price": "2450.00",
+      "amount": "2450.00"
+    },
+    {
+      "item_code": "AR-230",
+      "description": "Entwurfsvarianten für die neue Büroaufteilung",
+      "quantity": "2",
+      "unit_price": "1675.50",
+      "amount": "3351.00"
+    },
+    {
+      "item_code": null,
+      "description": "Material- und Farbkonzept für Empfang und Besprechungsräume",
+      "quantity": "1",
+      "unit_price": "1840.00",
+      "amount": "1840.00"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "file": "B01.pdf",
+  "expected_status": "needs_review",
+  "note": "silver B01: bad line amount (planted: bad_line_amount)",
+  "vendor_name": "Brackenfold Architecture Studio",
+  "invoice_number": "BFA-2026-047",
+  "invoice_date": "2026-07-22",
+  "due_date": "2026-08-21",
+  "currency": "USD",
+  "subtotal": "2425.00",
+  "taxes": [],
+  "total": "2425.00",
+  "line_items": [
+    {
+      "item_code": "SD-110",
+      "description": "Schematic floor plan development (hours)",
+      "quantity": "8",
+      "unit_price": "150.00",
+      "amount": "1200.00"
+    },
+    {
+      "item_code": "DD-220",
+      "description": "Exterior elevation revisions (hours)",
+      "quantity": "5",
+      "unit_price": "175.00",
+      "amount": "925.00"
+    },
+    {
+      "item_code": null,
+      "description": "Existing conditions drawing updates (hours)",
+      "quantity": "3",
+      "unit_price": "100.00",
+      "amount": "300.00"
+    }
+  ]
+}

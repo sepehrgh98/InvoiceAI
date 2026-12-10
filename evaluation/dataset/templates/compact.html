@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+{% include "_page.css" %}
+body { font-family: {{ font }}, Arial, sans-serif; font-size: 11.5px; }
+.head { border-bottom: 1px solid #111; padding-bottom: 8px; }
+.vendor-name { font-size: 16px; font-weight: bold; }
+.muted { color: #555; }
+.details { margin: 10px 0 6px; }
+.details span { margin-right: 18px; }
+.details b { font-weight: 600; }
+.billed { margin-bottom: 14px; }
+.items th { text-align: left; font-weight: 600; padding: 4px 4px; border-bottom: 1px solid #111; }
+.items td { padding: 3px 4px; }
+.code { color: #555; }
+.totals-row { display: flex; justify-content: flex-end; gap: 26px; border-top: 1px solid #111; border-bottom: 1px solid #111; padding: 7px 4px; margin: 10px 0; }
+.totals-row .grand { font-weight: bold; font-size: 13.5px; }
+</style>
+</head>
+<body>
+{% macro totals_block() %}
+<div class="totals-row">
+  {% for label, value in totals %}<span>{{ label }} {{ value }}</span>{% endfor %}
+  <span class="grand">{{ total[0] }} {{ total[1] }}</span>
+</div>
+{% endmacro %}
+
+<div class="head">
+  <span class="vendor-name">{{ vendor_name }}</span>
+  <span class="muted">{% if vendor_name %} &middot; {% endif %}{{ vendor_address | join(", ") }}</span>
+</div>
+
+<div class="details">
+  {% for label, value in details %}<span><b>{{ label }}</b> {{ value }}</span>{% endfor %}
+</div>
+<div class="billed"><b>Billed to</b> {{ customer_name }}, {{ customer_address | join(", ") }}</div>
+
+{% if totals_on_top %}{{ totals_block() }}{% endif %}
+
+{% if rows %}
+<table class="items">
+  <thead><tr>{% if show_codes %}<th>Code</th>{% endif %}<th>Description</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Amount</th></tr></thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>{% if show_codes %}<td class="code">{{ row.code }}</td>{% endif %}<td>{{ row.description }}</td><td class="num">{{ row.quantity }}</td><td class="num">{{ row.unit_price }}</td><td class="num">{{ row.amount }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Professional services as agreed.</p>
+{% endif %}
+
+{% if not totals_on_top %}{{ totals_block() }}{% endif %}
+
+{% if payment_terms %}<div><b>Terms</b> {{ payment_terms }}</div>{% endif %}
+<div class="footer">FICTIONAL SAMPLE - FOR TESTING ONLY</div>
+</body>
+</html>

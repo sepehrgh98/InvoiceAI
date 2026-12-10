@@ -1,0 +1,42 @@
+{
+  "file": "A24.png",
+  "expected_status": "approved",
+  "note": "silver A24: no due date",
+  "vendor_name": "Brindlelock Industrial Cleaning",
+  "invoice_number": "BIC-2026-0417",
+  "invoice_date": "2026-08-19",
+  "due_date": null,
+  "currency": "USD",
+  "subtotal": "1512.50",
+  "taxes": [
+    {
+      "label": "Sales Tax",
+      "rate": "7.75",
+      "amount": "117.22"
+    }
+  ],
+  "total": "1629.72",
+  "line_items": [
+    {
+      "item_code": "FL-120",
+      "description": "Machine shop floor degreasing and scrubber cleaning (crew hours)",
+      "quantity": "8",
+      "unit_price": "112.50",
+      "amount": "900.00"
+    },
+    {
+      "item_code": "DB-210",
+      "description": "Loading dock pressure washing (per bay)",
+      "quantity": "2",
+      "unit_price": "245.00",
+      "amount": "490.00"
+    },
+    {
+      "item_code": null,
+      "description": "Cleaning of floor drain grates and catch baskets (per drain)",
+      "quantity": "5",
+      "unit_price": "24.50",
+      "amount": "122.50"
+    }
+  ]
+}

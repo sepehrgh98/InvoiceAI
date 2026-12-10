@@ -1,0 +1,49 @@
+{
+  "file": "A19.pdf",
+  "expected_status": "approved",
+  "note": "silver A19: labels Bill No. and Amount Due",
+  "vendor_name": "Kestrel Bend Laboratory Glassware",
+  "invoice_number": "KB-260714",
+  "invoice_date": "2026-07-14",
+  "due_date": "2026-08-13",
+  "currency": "USD",
+  "subtotal": "332.90",
+  "taxes": [
+    {
+      "label": "Sales Tax",
+      "rate": "8.25",
+      "amount": "27.46"
+    }
+  ],
+  "total": "360.36",
+  "line_items": [
+    {
+      "item_code": "BK-600",
+      "description": "600 mL low-form borosilicate beaker",
+      "quantity": "6",
+      "unit_price": "18.50",
+      "amount": "111.00"
+    },
+    {
+      "item_code": "GC-250",
+      "description": "250 mL Class A glass graduated cylinder",
+      "quantity": "3",
+      "unit_price": "38.50",
+      "amount": "115.50"
+    },
+    {
+      "item_code": null,
+      "description": "90 mm borosilicate watch glass",
+      "quantity": "8",
+      "unit_price": "7.20",
+      "amount": "57.60"
+    },
+    {
+      "item_code": "FN-075",
+      "description": "75 mm short-stem glass funnel",
+      "quantity": "4",
+      "unit_price": "12.20",
+      "amount": "48.80"
+    }
+  ]
+}
