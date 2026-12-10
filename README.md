@@ -8,19 +8,23 @@ Two Claude models read each invoice independently. Plain Python then converts th
 - Evaluation design (Phase 2): [docs/eval-design.md](docs/eval-design.md)
 - Every design decision and its reason: [docs/decisions.md](docs/decisions.md)
 
-## Quick start
+## How to run
 
-Requires Python 3.10+.
+Requires Python 3.10+. Everything below runs from the repo root.
+
+### 1. Install
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
+cp .env.example .env              # then set ANTHROPIC_API_KEY
+```
 
-ant auth login                     # or: cp .env.example .env and set ANTHROPIC_API_KEY
+### 2. Extract invoices
 
-invoiceai run samples/             # extract; results go to outputs/approved/ or outputs/needs_review/
-invoiceai review                   # resolve flagged invoices one at a time
-pytest                             # 227 tests, no API calls
+```bash
+invoiceai run samples/            # results go to outputs/approved/ or outputs/needs_review/
+invoiceai review                  # resolve flagged invoices one at a time
 ```
 
 `invoiceai run` accepts files or folders and prints one line per invoice:
@@ -31,7 +35,44 @@ pytest                             # 227 tests, no API calls
 04_nordlicht_labs_invoice_sample.pdf  approved   0 issues  $0.0256  3.5s
 ```
 
-Models and checks are chosen in [config.yaml](config.yaml). Changing a model, using a local model through Ollama (`type: ollama`), or turning a check off is a config change, not a code change.
+Models and checks are set in [config.yaml](config.yaml). Switching a model, using a local model through Ollama (`type: ollama`) or turning a check off is a config change, not a code change.
+
+### 3. Run the tests
+
+```bash
+pytest                            # 435 tests, no API calls
+```
+
+### 4. Reproduce the evaluation
+
+The datasets and the raw runs are committed, so the report can be rebuilt without any API call:
+
+```bash
+invoiceai-eval report --split test        # rewrites results/report.md from results/runs/
+```
+
+To run the evaluation again (calls the models):
+
+```bash
+invoiceai-eval run --split test --setups reference     # golden x3 + silver test, about $2
+invoiceai-eval run --split dev  --setups local-qwen    # local models need Ollama and the model pulled
+invoiceai-eval report --split test
+```
+
+Setups are config files in [evaluation/setups/](evaluation/setups/): `reference` (Sonnet + Haiku), `local` (Qwen + Gemma), `local-qwen`, `local-gemma`.
+
+### 5. Rebuild the datasets (optional)
+
+Not needed to run anything above. Needs extra tools: Tesseract (`brew install tesseract`), a headless browser (`playwright install chromium`) and `OPENAI_API_KEY` in `.env` for the spec generator.
+
+```bash
+python -m evaluation.dataset.degrade      # golden damaged copies
+python -m evaluation.dataset.tamper       # golden broken copies
+python -m evaluation.dataset.generate     # silver specs (OpenAI, about $0.26)
+python -m evaluation.dataset.render       # silver PDFs / PNGs and answer keys
+invoiceai-eval dataset audit              # human check of a random 25%
+invoiceai-eval dataset freeze             # split dev/test and lock the files
+```
 
 ## Approach
 
