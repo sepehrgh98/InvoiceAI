@@ -40,12 +40,20 @@ class ClaudeReader:
 
     def read(self, pages: list[bytes]) -> Invoice:
         start = time.perf_counter()
+        return self._ask([*map(_image_block, pages), {"type": "text", "text": USER_MESSAGE}], start)
+
+    def _ask(self, content: list[dict], start: float) -> Invoice:
+        """Send one user message to Claude and turn the reply into an Invoice.
+
+        Shared with OcrReader, which sends text instead of images. `start` is when
+        reading began, so the latency includes any work done before the call.
+        """
         try:
             response = self.client.messages.create(
                 model=self.model,
                 max_tokens=MAX_TOKENS,
                 system=self.prompt,
-                messages=[{"role": "user", "content": [*map(_image_block, pages), {"type": "text", "text": USER_MESSAGE}]}],
+                messages=[{"role": "user", "content": content}],
                 output_config={"effort": EFFORT, "format": {"type": "json_schema", "schema": self.schema}},
             )
         except anthropic.APIStatusError as error:

@@ -19,6 +19,7 @@ from pathlib import Path
 from invoiceai.adapters.claude_reader import ClaudeReader
 from invoiceai.adapters.json_writer import JsonFileWriter
 from invoiceai.adapters.loaders import loader_for
+from invoiceai.adapters.ocr_reader import OcrReader
 from invoiceai.adapters.ollama_reader import OllamaReader
 from invoiceai.core.checks import CHECKS
 from invoiceai.core.compare import HEADER_FIELDS, compare
@@ -27,7 +28,7 @@ from invoiceai.core.normalize import normalize_invoice
 from invoiceai.models import Confidence, Invoice, Issue, Meta
 from invoiceai.ports import Check, ModelReading, Reader, ReaderError, Writer
 
-READERS = {"claude": ClaudeReader, "ollama": OllamaReader}
+READERS = {"claude": ClaudeReader, "ollama": OllamaReader, "ocr": OcrReader}
 
 
 def load_pages(path: Path) -> list[bytes]:

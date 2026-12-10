@@ -2,12 +2,11 @@
 
 import base64
 from decimal import Decimal
-from types import SimpleNamespace
 
 import anthropic
 import httpx2
 import pytest
-from replies import atlas_json
+from replies import FakeClient, atlas_json, response
 
 from invoiceai.adapters.claude_reader import ClaudeReader
 from invoiceai.adapters.vlm import invoice_schema
@@ -15,29 +14,6 @@ from invoiceai.ports import ReaderError
 
 PAGE = b"\x89PNG fake page"
 REQUEST = httpx2.Request("POST", "https://api.anthropic.com/v1/messages")
-
-
-def response(text: str, stop_reason: str = "end_turn", input_tokens: int = 5000, output_tokens: int = 1000):
-    return SimpleNamespace(
-        content=[SimpleNamespace(type="text", text=text)],
-        stop_reason=stop_reason,
-        usage=SimpleNamespace(input_tokens=input_tokens, output_tokens=output_tokens),
-    )
-
-
-class FakeClient:
-    """Stands in for anthropic.Anthropic: records the request, returns or raises what it is given."""
-
-    def __init__(self, result):
-        self.result = result
-        self.request = None
-        self.messages = self
-
-    def create(self, **request):
-        self.request = request
-        if isinstance(self.result, Exception):
-            raise self.result
-        return self.result
 
 
 def test_request_shape():

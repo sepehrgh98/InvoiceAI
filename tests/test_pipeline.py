@@ -9,6 +9,7 @@ from fakes import FakeReader, FakeWriter, ReaderError, atlas_reply, failing_load
 
 from invoiceai.adapters.claude_reader import ClaudeReader
 from invoiceai.adapters.json_writer import JsonFileWriter
+from invoiceai.adapters.ocr_reader import OcrReader
 from invoiceai.adapters.ollama_reader import OllamaReader
 from invoiceai.core.checks import CHECKS
 from invoiceai.models import Confidence, Invoice, State, Status
@@ -230,6 +231,12 @@ def test_build_pipeline_without_checker_is_single_reader():
 
     assert pipeline.checker is None
     assert pipeline.readers == [pipeline.reader]
+
+
+def test_build_pipeline_with_ocr_reader():
+    pipeline = build_pipeline(config(reader={"type": "ocr", "model": SONNET}))
+
+    assert isinstance(pipeline.reader, OcrReader) and pipeline.reader.model == SONNET
 
 
 def test_build_pipeline_rejects_unknown_reader_type():

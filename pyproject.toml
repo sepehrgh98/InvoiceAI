@@ -13,6 +13,7 @@ dependencies = [
     "ollama",
     "pydantic>=2.6",
     "pypdfium2",
+    "pytesseract",
     "pillow",
     "pyyaml",
     "python-dotenv",
