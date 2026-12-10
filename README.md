@@ -2,12 +2,21 @@
 
 Extracts key fields from invoice PDFs and images into structured JSON, and says when a person needs to check the result.
 
-Two Claude models read each invoice independently. Plain Python then converts their text to typed values, compares the two readings, checks the numbers and dates, and decides: **approved**, or **needs review** with every doubtful field marked and explained. A small review command lets a person resolve those fields.
+## Summary
 
-**TL;DR**
-- **Approach:** two vision models read each invoice; deterministic code converts, compares and checks the readings, and sends anything doubtful to a human instead of guessing.
-- **Result:** on 84 evaluated invoice runs (real samples, damaged and tampered copies, generated edge cases), **0 invoices approved with a wrong value** and **100% of broken invoices sent to review**, at about **3 cents and 4–5 seconds per invoice**.
-- **Key finding:** on this data **Haiku alone + the checks is just as safe at 1/20 of the cost**. The second model pays off when readers make mistakes: the local models alone approved wrong invoices, and together they approved none. See [Evaluation](#evaluation) and [Limitations](#limitations).
+**How it works.** Two Claude vision models (Sonnet and Haiku) read each invoice in parallel and only copy what is printed. Plain Python then turns the text into typed values, compares the two readings field by field and checks that the numbers and dates add up. If everything agrees, the invoice is approved; if not, it goes to a person with every doubtful field marked and explained. The system never guesses.
+
+**How well it works**, on 84 evaluated invoice runs (the real samples, damaged and tampered copies, and generated edge cases):
+
+| Metric | Result |
+| --- | --- |
+| Invoices approved with a wrong value | **0** |
+| Broken invoices sent to review | **100%** |
+| Cost and time per invoice | **about 3 cents, 4–5 seconds** |
+
+**What the evaluation showed.** On this data, Haiku alone plus the checks was just as safe at 1/20 of the cost. The second model earns its place when the readers make mistakes: the local models alone approved wrong invoices, but together they approved none. The evaluation also found a bug the unit tests missed (yen amounts), which is now fixed. Details in [Evaluation](#evaluation) and [Limitations](#limitations).
+
+**Docs:**
 
 - Design: [docs/design.md](docs/design.md)
 - Evaluation design (Phase 2): [docs/eval-design.md](docs/eval-design.md)
