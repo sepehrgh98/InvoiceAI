@@ -76,6 +76,31 @@ invoiceai-eval dataset freeze             # split dev/test and lock the files
 
 ## Approach
 
+### Starting from the brief
+
+Extracting fields from three clean invoices is easy for any modern model. The hard part of the brief is the second half: *handle unclear data, detect inconsistencies, and flag documents for human review.* So I framed the problem as **"when can a finance team trust the output without looking?"**, not just "can we read an invoice?"
+
+### Six ways to build it
+
+I started by listing the realistic options:
+
+- **OCR + rules** is fast and cheap, but every new layout needs new rules, and the brief says layouts vary. Dropped.
+- **OCR + a text-only LLM** handles any layout, but it loses *where* text sits on the page, so it's easy to pair the wrong number with the wrong label. Dropped.
+- **A managed document-AI service** would work, but it shows the vendor's engineering, not mine. Discussed only.
+- **One vision LLM** is the simplest strong option. Its weakness: when it misreads, nothing notices.
+- **Two vision LLMs from different families, plus deterministic checks.** If two independent readers agree and the numbers add up, that's evidence. If they disagree, a human decides.
+- **A local vision LLM** is free and private. But how much accuracy and speed does that cost?
+
+### The question that shaped the design
+
+How does the system know when it's wrong? Asking a model for its own confidence doesn't work well; models are confidently wrong. My first idea was to check the model's answer against OCR text. I dropped it for something simpler: **read the invoice twice with two different models and compare field by field.** Plain Python does everything after the read: it converts the text, compares the two readings, and checks that the line items, taxes and total add up. The models only copy; the code decides. Every flag can be explained in one sentence and unit-tested.
+
+### Three finalists, one build
+
+That left three candidates: **two models + checks** (built), **one model + checks** (the baseline it has to beat) and **local models** (the free option). I built the first one (Phase 1), then built an evaluation to test that choice against the other two on 58 labelled invoices (Phase 2). The single-model results come from replaying each model's own reading through the same checks, so the comparison isolates exactly one thing: the value of the second model.
+
+### The pipeline
+
 ![Pipeline overview](docs/images/pipeline-overview.png)
 
 1. **Load.** PDFs are rendered to images at 200 DPI; images are re-encoded as PNG. One code path for every input.
@@ -86,11 +111,13 @@ invoiceai-eval dataset freeze             # split dev/test and lock the files
 6. **Decide.** Every field starts `high`; any field named by a disagreement or a failed check becomes `low`; any issue sends the invoice to `needs_review`.
 7. **Review.** `invoiceai review` shows each flagged invoice with both readings side by side. The person takes a reading or types the value; the checks run again; the invoice moves to `approved` with `reviewed: true`. Every decision is logged to `outputs/corrections.jsonl`.
 
-**Why this design.** A model's own confidence score is poorly calibrated, so confidence here comes from evidence: two different models agreeing, and deterministic checks passing. Every flag can be explained in one sentence and unit-tested. Any failure (unreadable file, API error, broken reply, only one model answering) goes to review, never silently to approved.
+**Failures.** Any failure (unreadable file, API error, broken reply, only one model answering) goes to review, never silently to approved.
 
-**Architecture.** Ports and adapters: a pure core (`invoiceai/core/`: no files, no API calls, fully unit-tested) and adapters behind three interfaces: Loader, Reader and Writer. Two readers exist: `ClaudeReader` and `OllamaReader` (local vision model). Both share one prompt and one schema ([adapters/vlm.py](invoiceai/adapters/vlm.py)); a new provider is one small adapter file.
+**Architecture.** Ports and adapters: a pure core (`invoiceai/core/`: no files, no API calls, fully unit-tested) and adapters behind three interfaces: Loader, Reader and Writer. Three readers exist: `ClaudeReader`, `OllamaReader` (local vision model) and `OcrReader` (Tesseract text + text-only LLM; built but not evaluated). All share one prompt and one schema ([adapters/vlm.py](invoiceai/adapters/vlm.py)); a new provider is one small adapter file.
 
 ![Ports and adapters](docs/images/architecture.png)
+
+The results, including where this design did *not* pay off, are in [Evaluation](#evaluation).
 
 ## Output schema
 
