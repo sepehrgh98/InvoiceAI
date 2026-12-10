@@ -70,6 +70,12 @@
     "state": "found",
     "items": [
       {
+        "item_code": {
+          "raw": "ST-240",
+          "state": "found",
+          "value": "ST-240",
+          "confidence": "high"
+        },
         "description": {
           "raw": "Ergonomic task chair",
           "state": "found",
@@ -96,6 +102,12 @@
         }
       },
       {
+        "item_code": {
+          "raw": "DS-118",
+          "state": "found",
+          "value": "DS-118",
+          "confidence": "high"
+        },
         "description": {
           "raw": "Height-adjustable desk stand",
           "state": "found",
@@ -122,6 +134,12 @@
         }
       },
       {
+        "item_code": {
+          "raw": "CB-025",
+          "state": "found",
+          "value": "CB-025",
+          "confidence": "high"
+        },
         "description": {
           "raw": "USB-C cable bundle",
           "state": "found",
@@ -157,7 +175,7 @@
       "claude-sonnet-5-5",
       "claude-haiku-5-5"
     ],
-    "latency_ms": 4106,
-    "cost_usd": "0.0280882"
+    "latency_ms": 5116,
+    "cost_usd": "0.029281"
   }
 }

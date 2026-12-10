@@ -12,8 +12,9 @@ def found(raw: str) -> dict:
     return {"raw": raw, "state": "found"}
 
 
-def line(description: str, quantity: str, unit_price: str, amount: str) -> dict:
+def line(description: str, quantity: str, unit_price: str, amount: str, item_code: str | None = None) -> dict:
     return {
+        "item_code": found(item_code) if item_code else {"raw": None, "state": "missing"},
         "description": found(description),
         "quantity": found(quantity),
         "unit_price": found(unit_price),
@@ -36,9 +37,9 @@ ATLAS = {
     "line_items": {
         "state": "found",
         "items": [
-            line("Ergonomic task chair", "5", "$180.00", "$900.00"),
-            line("Height-adjustable desk stand", "2", "$210.00", "$420.00"),
-            line("USB-C cable bundle", "5", "$26.00", "$130.00"),
+            line("Ergonomic task chair", "5", "$180.00", "$900.00", "ST-240"),
+            line("Height-adjustable desk stand", "2", "$210.00", "$420.00", "DS-118"),
+            line("USB-C cable bundle", "5", "$26.00", "$130.00", "CB-025"),
         ],
     },
 }

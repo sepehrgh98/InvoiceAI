@@ -78,7 +78,7 @@
       "claude-sonnet-5-5",
       "claude-haiku-5-5"
     ],
-    "latency_ms": 3235,
-    "cost_usd": "0.0251302"
+    "latency_ms": 3498,
+    "cost_usd": "0.02563"
   }
 }

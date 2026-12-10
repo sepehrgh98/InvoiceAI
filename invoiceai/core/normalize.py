@@ -205,6 +205,7 @@ def normalize_invoice(invoice: Invoice) -> Invoice:
         _fill(tax.amount, parse_amount)
 
     for item in result.line_items.items:
+        _fill(item.item_code, clean_text)
         _fill(item.description, clean_text)
         _fill(item.quantity, parse_amount)
         _fill(item.unit_price, parse_amount)

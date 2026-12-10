@@ -9,8 +9,9 @@ def found(raw: str) -> dict:
     return {"raw": raw, "state": "found"}
 
 
-def line(description: str, quantity: str, unit_price: str, amount: str) -> dict:
+def line(description: str, quantity: str, unit_price: str, amount: str, item_code: str | None = None) -> dict:
     return {
+        "item_code": found(item_code) if item_code else {"raw": None, "state": "missing"},
         "description": found(description),
         "quantity": found(quantity),
         "unit_price": found(unit_price),
@@ -37,8 +38,8 @@ def atlas() -> Invoice:
                 "line_items": {
                     "state": "found",
                     "items": [
-                        line("Ergonomic task chair", "5", "$180.00", "$900.00"),
-                        line("Height-adjustable desk stand", "2", "$210.00", "$420.00"),
+                        line("Ergonomic task chair", "5", "$180.00", "$900.00", "ST-240"),
+                        line("Height-adjustable desk stand", "2", "$210.00", "$420.00", "DS-118"),
                     ],
                 },
             }
@@ -88,8 +89,10 @@ def test_issue_on_a_list_makes_every_row_field_low():
 
     low = [path for path, confidence in confidences(result).items() if confidence is Confidence.LOW]
     assert low == [
-        "line_items[0].description", "line_items[0].quantity", "line_items[0].unit_price", "line_items[0].amount",
-        "line_items[1].description", "line_items[1].quantity", "line_items[1].unit_price", "line_items[1].amount",
+        "line_items[0].item_code", "line_items[0].description", "line_items[0].quantity",
+        "line_items[0].unit_price", "line_items[0].amount",
+        "line_items[1].item_code", "line_items[1].description", "line_items[1].quantity",
+        "line_items[1].unit_price", "line_items[1].amount",
     ]
     assert result.taxes.items[0].amount.confidence is Confidence.HIGH
 

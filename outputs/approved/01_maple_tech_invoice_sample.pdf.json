@@ -90,6 +90,12 @@
     "state": "found",
     "items": [
       {
+        "item_code": {
+          "raw": null,
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
         "description": {
           "raw": "AI workstation setup and configuration",
           "state": "found",
@@ -116,6 +122,12 @@
         }
       },
       {
+        "item_code": {
+          "raw": null,
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
         "description": {
           "raw": "Secure data migration service",
           "state": "found",
@@ -142,6 +154,12 @@
         }
       },
       {
+        "item_code": {
+          "raw": null,
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
         "description": {
           "raw": "Priority support package",
           "state": "found",
@@ -177,7 +195,7 @@
       "claude-sonnet-5-5",
       "claude-haiku-5-5"
     ],
-    "latency_ms": 6729,
-    "cost_usd": "0.0287889"
+    "latency_ms": 6791,
+    "cost_usd": "0.0299187"
   }
 }

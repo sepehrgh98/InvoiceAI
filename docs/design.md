@@ -82,6 +82,7 @@ One schema is used from start to end: the LLM receives it for extraction, and ev
     "state": "found | missing | unreadable",
     "items": [
       {
+        "item_code":   Field<string>,
         "description": Field<string>,
         "quantity":    Field<decimal>,
         "unit_price":  Field<decimal>,

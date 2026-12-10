@@ -25,4 +25,5 @@ You are given the page images of one invoice. Fill in the answer form with what 
 
 - `taxes`: one entry per tax row, in printed order. `label` is the tax name (for example `GST`), `rate` is the rate as printed (for example `5%`), `amount` is the tax amount. If a row prints no rate, set its `rate` to `missing`. If the invoice shows no tax at all, set the list's state to `missing` and give no items.
 - `line_items`: one entry per row of the item table, in printed order. Copy the quantity as printed, including any unit (for example `4 hrs`). If the invoice has no item table, set the list's state to `missing` and give no items.
+- `item_code`: the row's item, product or part number (for example `ST-240`), usually in its own column such as "Item" or "SKU". Keep it out of `description`. If the row has no code, set `item_code` to `missing`.
 - Do not add subtotal, tax or total rows to `line_items`.

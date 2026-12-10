@@ -155,7 +155,7 @@ def test_failed_check_answered_no_stays_in_the_queue(tmp_path):
 
 def test_one_model_failed_every_field_needs_a_decision(tmp_path):
     queue(tmp_path, atlas_reply(), ReaderError("timeout"))
-    field_count = 7 + 3 + 3 * 4  # header fields, one tax row, three line-item rows
+    field_count = 7 + 3 + 3 * 5  # header fields, one tax row, three line-item rows
 
     review(tmp_path, ["1"] * field_count)
 

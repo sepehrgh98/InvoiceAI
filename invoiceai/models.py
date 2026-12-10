@@ -80,7 +80,10 @@ class Tax(Strict):
 class LineItem(Strict):
     """One row of the line-item table."""
 
-    description: Field[str] = SchemaInfo(description="What was sold, as printed.")
+    item_code: Field[str] = SchemaInfo(
+        description="The item or product code of this row as printed, e.g. 'ST-240'. Missing if the row has none.",
+    )
+    description: Field[str] = SchemaInfo(description="What was sold, as printed, without the item code.")
     quantity: Field[Decimal] = SchemaInfo(description="How many units, as printed.")
     unit_price: Field[Decimal] = SchemaInfo(description="The price of one unit, as printed.")
     amount: Field[Decimal] = SchemaInfo(description="The total for this row, as printed.")
@@ -150,5 +153,5 @@ class Invoice(Strict):
             for name in ("label", "rate", "amount"):
                 yield f"taxes[{index}].{name}", getattr(tax, name)
         for index, item in enumerate(self.line_items.items):
-            for name in ("description", "quantity", "unit_price", "amount"):
+            for name in ("item_code", "description", "quantity", "unit_price", "amount"):
                 yield f"line_items[{index}].{name}", getattr(item, name)

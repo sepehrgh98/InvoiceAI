@@ -208,6 +208,7 @@ def maple_reading() -> Invoice:
                 "state": "found",
                 "items": [
                     {
+                        "item_code": {"raw": None, "state": "missing"},
                         "description": found("Secure data migration service"),
                         "quantity": found("4 hrs"),
                         "unit_price": found("$150.00"),

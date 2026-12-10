@@ -18,8 +18,9 @@ def missing() -> dict:
     return {"raw": None, "state": "missing"}
 
 
-def line(description: str, quantity: str, unit_price: str, amount: str) -> dict:
+def line(description: str, quantity: str, unit_price: str, amount: str, item_code: str | None = None) -> dict:
     return {
+        "item_code": found(item_code) if item_code else {"raw": None, "state": "missing"},
         "description": found(description),
         "quantity": found(quantity),
         "unit_price": found(unit_price),
@@ -44,9 +45,9 @@ def atlas(**changes) -> Invoice:
         "line_items": {
             "state": "found",
             "items": [
-                line("Ergonomic task chair", "5", "$180.00", "$900.00"),
-                line("Height-adjustable desk stand", "2", "$210.00", "$420.00"),
-                line("USB-C cable bundle", "5", "$26.00", "$130.00"),
+                line("Ergonomic task chair", "5", "$180.00", "$900.00", "ST-240"),
+                line("Height-adjustable desk stand", "2", "$210.00", "$420.00", "DS-118"),
+                line("USB-C cable bundle", "5", "$26.00", "$130.00", "CB-025"),
             ],
         },
     }
@@ -160,3 +161,13 @@ def test_inputs_are_not_changed():
 
     assert first.invoice_number.value == "AOS-77109"
     assert second.invoice_number.value == "AOS-77190"
+
+
+def test_different_item_code_points_at_the_row():
+    other = atlas()
+    other.line_items.items[1].item_code.raw = "DS-181"
+    other.line_items.items[1].item_code.value = "DS-181"
+
+    _, issues = compare(atlas(), other, SONNET, HAIKU)
+
+    assert [issue.field for issue in issues] == ["line_items[1].item_code"]

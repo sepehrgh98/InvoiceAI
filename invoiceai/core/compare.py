@@ -18,7 +18,7 @@ HEADER_FIELDS = (
     "total",
 )
 TAX_FIELDS = ("label", "rate", "amount")
-LINE_ITEM_FIELDS = ("description", "quantity", "unit_price", "amount")
+LINE_ITEM_FIELDS = ("item_code", "description", "quantity", "unit_price", "amount")
 
 
 def compare(first: Invoice, second: Invoice, first_name: str, second_name: str) -> tuple[Invoice, list[Issue]]:
