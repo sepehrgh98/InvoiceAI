@@ -1,0 +1,96 @@
+{
+  "vendor_name": {
+    "raw": "EMBERFEN COFFEE ROASTERS",
+    "state": "found",
+    "value": "EMBERFEN COFFEE ROASTERS",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "EF-2026-0148",
+    "state": "found",
+    "value": "EF-2026-0148",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-07-22",
+    "state": "found",
+    "value": "2026-07-22",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-08-21",
+    "state": "found",
+    "value": "2026-08-21",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$444.00",
+    "state": "found",
+    "value": "444.00",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "missing",
+    "items": []
+  },
+  "total": {
+    "raw": "$444.00",
+    "state": "found",
+    "value": "444.00",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "ES-5LB",
+          "state": "found",
+          "value": "ES-5LB",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Medium-roast espresso blend, whole bean, 5 lb bag",
+          "state": "found",
+          "value": "Medium-roast espresso blend, whole bean, 5 lb bag",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "12",
+          "state": "found",
+          "value": "12",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$37.00",
+          "state": "found",
+          "value": "37.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$444.00",
+          "state": "found",
+          "value": "444.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "approved",
+  "reviewed": false,
+  "issues": [],
+  "meta": {
+    "models": [
+      "qwen2.5vl:7b",
+      "gemma3:12b"
+    ],
+    "latency_ms": 59442,
+    "cost_usd": "0.00"
+  }
+}

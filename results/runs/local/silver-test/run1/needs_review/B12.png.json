@@ -1,0 +1,137 @@
+{
+  "vendor_name": {
+    "raw": "ALDERQUILL LEGAL COUNSEL LLP",
+    "state": "found",
+    "value": "ALDERQUILL LEGAL COUNSEL LLP",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "ALC-2026-047",
+    "state": "found",
+    "value": "ALC-2026-047",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "September 18, 2026",
+    "state": "found",
+    "value": "2026-09-18",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "September 4, 2026",
+    "state": "found",
+    "value": "2026-09-04",
+    "confidence": "low"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$1,875.00",
+    "state": "found",
+    "value": "1875.00",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "missing",
+    "items": []
+  },
+  "total": {
+    "raw": "$1,875.00",
+    "state": "found",
+    "value": "1875.00",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "CR-110",
+          "state": "found",
+          "value": "CR-110",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Review of commercial lease and preparation of proposed revisions (hours)",
+          "state": "found",
+          "value": "Review of commercial lease and preparation of proposed revisions (hours)",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "4",
+          "state": "found",
+          "value": "4",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$375.00",
+          "state": "found",
+          "value": "375.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$1,500.00",
+          "state": "found",
+          "value": "1500.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "",
+          "state": "missing",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Client conference on lease revisions (hours)",
+          "state": "found",
+          "value": "Client conference on lease revisions (hours)",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "1",
+          "state": "found",
+          "value": "1",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$375.00",
+          "state": "found",
+          "value": "375.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$375.00",
+          "state": "found",
+          "value": "375.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "needs_review",
+  "reviewed": false,
+  "issues": [
+    {
+      "field": "line_items[1].item_code",
+      "reason": "qwen2.5vl:7b read missing, gemma3:12b read unreadable."
+    },
+    {
+      "field": "due_date",
+      "reason": "Due date 2026-09-04 is before the invoice date 2026-09-18."
+    }
+  ],
+  "meta": {
+    "models": [
+      "qwen2.5vl:7b",
+      "gemma3:12b"
+    ],
+    "latency_ms": 69785,
+    "cost_usd": "0.00"
+  }
+}

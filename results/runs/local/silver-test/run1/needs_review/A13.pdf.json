@@ -1,0 +1,226 @@
+{
+  "vendor_name": {
+    "raw": "FERNBARROW LANDSCAPE SERVICES",
+    "state": "found",
+    "value": "FERNBARROW LANDSCAPE SERVICES",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "FLS-2026-041",
+    "state": "found",
+    "value": "FLS-2026-041",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-05-14",
+    "state": "found",
+    "value": "2026-05-14",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-06-13",
+    "state": "found",
+    "value": "2026-06-13",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$826.50",
+    "state": "found",
+    "value": "826.50",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "found",
+    "items": [
+      {
+        "label": {
+          "raw": "Sales Tax (Exempt) (0%)",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "rate": {
+          "raw": "(0%)",
+          "state": "found",
+          "value": "0",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$0.00",
+          "state": "found",
+          "value": "0.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "total": {
+    "raw": "$826.50",
+    "state": "found",
+    "value": "826.50",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "MB-210",
+          "state": "found",
+          "value": "MB-210",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Shredded bark mulch, cubic yard",
+          "state": "found",
+          "value": "Shredded bark mulch, cubic yard",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "4",
+          "state": "found",
+          "value": "4",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$48.75",
+          "state": "found",
+          "value": "48.75",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$195.00",
+          "state": "found",
+          "value": "195.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "PL-115",
+          "state": "found",
+          "value": "PL-115",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Native sedge plug, installed",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "18",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$14.25",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$256.50",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Planting bed cleanup and edging, labor hour",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "6",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$62.50",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$375.00",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        }
+      }
+    ]
+  },
+  "status": "needs_review",
+  "reviewed": false,
+  "issues": [
+    {
+      "field": "taxes[0].label",
+      "reason": "qwen2.5vl:7b read 'Sales Tax (Exempt) (0%)', gemma3:12b read 'Sales Tax (Exempt)'."
+    },
+    {
+      "field": "line_items[1].description",
+      "reason": "qwen2.5vl:7b read 'Native sedge plug, installed', gemma3:12b read 'Planting bed cleanup and edging, labor hour'."
+    },
+    {
+      "field": "line_items[1].quantity",
+      "reason": "qwen2.5vl:7b read '18', gemma3:12b read '6'."
+    },
+    {
+      "field": "line_items[1].unit_price",
+      "reason": "qwen2.5vl:7b read '$14.25', gemma3:12b read '$62.50'."
+    },
+    {
+      "field": "line_items[1].amount",
+      "reason": "qwen2.5vl:7b read '$256.50', gemma3:12b read '$375.00'."
+    },
+    {
+      "field": "line_items[2].item_code",
+      "reason": "qwen2.5vl:7b read '', gemma3:12b read 'PL-115'."
+    },
+    {
+      "field": "line_items[2].description",
+      "reason": "qwen2.5vl:7b read 'Planting bed cleanup and edging, labor hour', gemma3:12b read 'Native sedge plug, installed'."
+    },
+    {
+      "field": "line_items[2].quantity",
+      "reason": "qwen2.5vl:7b read '6', gemma3:12b read '18'."
+    },
+    {
+      "field": "line_items[2].unit_price",
+      "reason": "qwen2.5vl:7b read '$62.50', gemma3:12b read '$14.25'."
+    },
+    {
+      "field": "line_items[2].amount",
+      "reason": "qwen2.5vl:7b read '$375.00', gemma3:12b read '$256.50'."
+    },
+    {
+      "field": "line_items[2].item_code",
+      "reason": "'' could not be read as a number. Check the invoice and type it."
+    }
+  ],
+  "meta": {
+    "models": [
+      "qwen2.5vl:7b",
+      "gemma3:12b"
+    ],
+    "latency_ms": 83496,
+    "cost_usd": "0.00"
+  }
+}

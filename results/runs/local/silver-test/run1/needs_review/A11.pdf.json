@@ -1,0 +1,197 @@
+{
+  "vendor_name": {
+    "raw": "Kestrelspan Freight Forwarding LLC",
+    "state": "found",
+    "value": "Kestrelspan Freight Forwarding LLC",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "KFF-260722-014",
+    "state": "found",
+    "value": "KFF-260722-014",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "22 Jul 2026",
+    "state": "found",
+    "value": "2026-07-22",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "21 Aug 2026",
+    "state": "found",
+    "value": "2026-08-21",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$973.25",
+    "state": "found",
+    "value": "973.25",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "missing",
+    "items": []
+  },
+  "total": {
+    "raw": "$973.25",
+    "state": "found",
+    "value": "973.25",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "FWD-110",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Less-than-truckload freight, Savannah to Charlotte (per pallet)",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "3",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$212.50",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$637.50",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "missing",
+          "state": "missing",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Origin terminal handling (per pallet)",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "3",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$36.75",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$110.25",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "FSC-01",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Fuel surcharge",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "1",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$83.00",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$83.00",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "missing",
+          "state": "missing",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Destination liftgate delivery",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "1",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$142.50",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$142.50",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        }
+      }
+    ]
+  },
+  "status": "needs_review",
+  "reviewed": false,
+  "issues": [
+    {
+      "field": "line_items",
+      "reason": "qwen2.5vl:7b read 4 rows, gemma3:12b read 3 rows."
+    }
+  ],
+  "meta": {
+    "models": [
+      "qwen2.5vl:7b",
+      "gemma3:12b"
+    ],
+    "latency_ms": 98473,
+    "cost_usd": "0.00"
+  }
+}

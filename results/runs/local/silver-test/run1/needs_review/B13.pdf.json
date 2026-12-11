@@ -1,0 +1,226 @@
+{
+  "vendor_name": {
+    "raw": "Rivet Hollow Fleet Maintenance",
+    "state": "found",
+    "value": "Rivet Hollow Fleet Maintenance",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "RHFM-2026-0418",
+    "state": "found",
+    "value": "RHFM-2026-0418",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-08-12",
+    "state": "found",
+    "value": "2026-08-12",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-09-11",
+    "state": "found",
+    "value": "2026-09-11",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "low"
+  },
+  "subtotal": {
+    "raw": "€1,100.00",
+    "state": "found",
+    "value": "1100.00",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "found",
+    "items": [
+      {
+        "label": {
+          "raw": "Sales tax (8.25%)",
+          "state": "found",
+          "value": "Sales tax (8.25%)",
+          "confidence": "high"
+        },
+        "rate": {
+          "raw": "8.25%",
+          "state": "found",
+          "value": "8.25",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "€90.75",
+          "state": "found",
+          "value": "90.75",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "total": {
+    "raw": "€1,190.75",
+    "state": "found",
+    "value": "1190.75",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "PM-089",
+          "state": "found",
+          "value": "PM-089",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Engine oil and filter service for fleet vans",
+          "state": "found",
+          "value": "Engine oil and filter service for fleet vans",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "6",
+          "state": "found",
+          "value": "6",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "€89.00",
+          "state": "found",
+          "value": "89.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "€534.00",
+          "state": "found",
+          "value": "534.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "missing",
+          "state": "missing",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Four-wheel tire rotation",
+          "state": "found",
+          "value": "Four-wheel tire rotation",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "6",
+          "state": "found",
+          "value": "6",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "€32.00",
+          "state": "found",
+          "value": "32.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "€192.00",
+          "state": "found",
+          "value": "192.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "BR-145",
+          "state": "found",
+          "value": "BR-145",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Brake fluid exchange",
+          "state": "found",
+          "value": "Brake fluid exchange",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "2",
+          "state": "found",
+          "value": "2",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "€145.00",
+          "state": "found",
+          "value": "145.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "€290.00",
+          "state": "found",
+          "value": "290.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "missing",
+          "state": "missing",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Charging system diagnostic",
+          "state": "found",
+          "value": "Charging system diagnostic",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "1",
+          "state": "found",
+          "value": "1",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "€84.00",
+          "state": "found",
+          "value": "84.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "€84.00",
+          "state": "found",
+          "value": "84.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "needs_review",
+  "reviewed": false,
+  "issues": [
+    {
+      "field": "line_items[1].item_code",
+      "reason": "qwen2.5vl:7b read missing, gemma3:12b read 'BR-145'."
+    },
+    {
+      "field": "line_items[3].item_code",
+      "reason": "qwen2.5vl:7b read missing, gemma3:12b read unreadable."
+    },
+    {
+      "field": "currency",
+      "reason": "Amounts show '€', but the currency is USD."
+    }
+  ],
+  "meta": {
+    "models": [
+      "qwen2.5vl:7b",
+      "gemma3:12b"
+    ],
+    "latency_ms": 99806,
+    "cost_usd": "0.00"
+  }
+}

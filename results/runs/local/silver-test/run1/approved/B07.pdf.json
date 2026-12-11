@@ -1,0 +1,128 @@
+{
+  "vendor_name": {
+    "raw": "Ivory Fen Dental Laboratory",
+    "state": "found",
+    "value": "Ivory Fen Dental Laboratory",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "IF-260714",
+    "state": "found",
+    "value": "IF-260714",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-07-14",
+    "state": "found",
+    "value": "2026-07-14",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-08-13",
+    "state": "found",
+    "value": "2026-08-13",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$1,234",
+    "state": "found",
+    "value": "1234",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "missing",
+    "items": []
+  },
+  "total": {
+    "raw": "$1,234.00",
+    "state": "found",
+    "value": "1234.00",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "ZC-110",
+          "state": "found",
+          "value": "ZC-110",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Custom monolithic zirconia crown",
+          "state": "found",
+          "value": "Custom monolithic zirconia crown",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "4",
+          "state": "found",
+          "value": "4",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$248.50",
+          "state": "found",
+          "value": "248.50",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$994.00",
+          "state": "found",
+          "value": "994.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "missing",
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Custom titanium implant abutment",
+          "state": "found",
+          "value": "Custom titanium implant abutment",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "1",
+          "state": "found",
+          "value": "1",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$240.00",
+          "state": "found",
+          "value": "240.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$240.00",
+          "state": "found",
+          "value": "240.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "approved",
+  "reviewed": false,
+  "issues": [],
+  "meta": {
+    "models": [
+      "qwen2.5vl:7b",
+      "gemma3:12b"
+    ],
+    "latency_ms": 69216,
+    "cost_usd": "0.00"
+  }
+}

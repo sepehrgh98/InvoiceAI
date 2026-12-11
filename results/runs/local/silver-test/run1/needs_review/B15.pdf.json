@@ -1,0 +1,194 @@
+{
+  "vendor_name": {
+    "raw": "THIMBLEGROVE FURNITURE UPHOLSTERY",
+    "state": "found",
+    "value": "THIMBLEGROVE FURNITURE UPHOLSTERY",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "TFU-2026-087",
+    "state": "found",
+    "value": null,
+    "confidence": "low"
+  },
+  "invoice_date": {
+    "raw": "2026-07-22",
+    "state": "found",
+    "value": "2026-07-22",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-08-21",
+    "state": "found",
+    "value": "2026-08-21",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "CAD",
+    "state": "found",
+    "value": "CAD",
+    "confidence": "low"
+  },
+  "subtotal": {
+    "raw": "€1,045.00",
+    "state": "found",
+    "value": "1045.00",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "found",
+    "items": [
+      {
+        "label": {
+          "raw": "HST (Ontario) (13%)",
+          "state": "found",
+          "value": "HST (Ontario) (13%)",
+          "confidence": "high"
+        },
+        "rate": {
+          "raw": "13%",
+          "state": "found",
+          "value": "13",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "€135.85",
+          "state": "found",
+          "value": "135.85",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "total": {
+    "raw": "€1,180.85",
+    "state": "found",
+    "value": "1180.85",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "UP-210",
+          "state": "found",
+          "value": "UP-210",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Reupholster lounge chairs in customer-supplied fabric",
+          "state": "found",
+          "value": "Reupholster lounge chairs in customer-supplied fabric",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "2",
+          "state": "found",
+          "value": "2",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "€315.00",
+          "state": "found",
+          "value": "315.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "€630.00",
+          "state": "found",
+          "value": "630.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "UP-210",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Reupholster entry bench seat in customer-supplied fabric",
+          "state": "found",
+          "value": "Reupholster entry bench seat in customer-supplied fabric",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "1",
+          "state": "found",
+          "value": "1",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "€245.00",
+          "state": "found",
+          "value": "245.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "€245.00",
+          "state": "found",
+          "value": "245.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "FM-045",
+          "state": "found",
+          "value": "FM-045",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Cut-to-size high-density foam inserts for lounge chair seats and backs",
+          "state": "found",
+          "value": "Cut-to-size high-density foam inserts for lounge chair seats and backs",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "4",
+          "state": "found",
+          "value": "4",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "€42.50",
+          "state": "found",
+          "value": "42.50",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "€170.00",
+          "state": "found",
+          "value": "170.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "needs_review",
+  "reviewed": false,
+  "issues": [
+    {
+      "field": "invoice_number",
+      "reason": "qwen2.5vl:7b read 'TFU-2026-087', gemma3:12b read 'TFJ-2026-087'."
+    },
+    {
+      "field": "line_items[1].item_code",
+      "reason": "qwen2.5vl:7b read 'UP-210', gemma3:12b read 'FM-045'."
+    },
+    {
+      "field": "currency",
+      "reason": "Amounts show '€', but the currency is CAD."
+    }
+  ],
+  "meta": {
+    "models": [
+      "qwen2.5vl:7b",
+      "gemma3:12b"
+    ],
+    "latency_ms": 87607,
+    "cost_usd": "0.00"
+  }
+}

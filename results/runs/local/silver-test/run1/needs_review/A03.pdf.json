@@ -1,0 +1,222 @@
+{
+  "vendor_name": {
+    "raw": "Copperfen Event Catering Ltd",
+    "state": "found",
+    "value": "Copperfen Event Catering Ltd",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "CEC-2026-083",
+    "state": "found",
+    "value": "CEC-2026-083",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-07-22",
+    "state": "found",
+    "value": "2026-07-22",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-08-21",
+    "state": "found",
+    "value": "2026-08-21",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "GBP",
+    "state": "found",
+    "value": "GBP",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "£1,794.00",
+    "state": "found",
+    "value": "1794.00",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "found",
+    "items": [
+      {
+        "label": {
+          "raw": "VAT",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "rate": {
+          "raw": "(20%)",
+          "state": "found",
+          "value": "20",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "£358.80",
+          "state": "found",
+          "value": "358.80",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "total": {
+    "raw": "£2,152.80",
+    "state": "found",
+    "value": "2152.80",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "BUF-12",
+          "state": "found",
+          "value": "BUF-12",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Summer buffet lunch per guest",
+          "state": "found",
+          "value": "Summer buffet lunch per guest",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "48",
+          "state": "found",
+          "value": "48",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "£24.50",
+          "state": "found",
+          "value": "24.50",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "£1,176.00",
+          "state": "found",
+          "value": "1176.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "REF-04",
+          "state": "found",
+          "value": "REF-04",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Tea, coffee and elderflower cordial per guest",
+          "state": "found",
+          "value": "Tea, coffee and elderflower cordial per guest",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "48",
+          "state": "found",
+          "value": "48",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "£4.75",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "£228.00",
+          "state": "found",
+          "value": "228.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "missing",
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "On-site catering staff hours",
+          "state": "found",
+          "value": "On-site catering staff hours",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "12",
+          "state": "found",
+          "value": "12",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "£27.50",
+          "state": "found",
+          "value": "27.50",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "£330.00",
+          "state": "found",
+          "value": "330.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "missing",
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Delivery and collection",
+          "state": "found",
+          "value": "Delivery and collection",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "1",
+          "state": "found",
+          "value": "1",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "£60.00",
+          "state": "found",
+          "value": "60.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "£60.00",
+          "state": "found",
+          "value": "60.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "needs_review",
+  "reviewed": false,
+  "issues": [
+    {
+      "field": "taxes[0].label",
+      "reason": "qwen2.5vl:7b read 'VAT', gemma3:12b read 'VAT (20%)'."
+    },
+    {
+      "field": "line_items[1].unit_price",
+      "reason": "qwen2.5vl:7b read '£4.75', gemma3:12b read '£24.75'."
+    }
+  ],
+  "meta": {
+    "models": [
+      "qwen2.5vl:7b",
+      "gemma3:12b"
+    ],
+    "latency_ms": 184787,
+    "cost_usd": "0.00"
+  }
+}

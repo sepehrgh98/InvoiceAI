@@ -1,0 +1,93 @@
+{
+  "vendor_name": {
+    "raw": "Nordlicht Labs GmbH",
+    "state": "found",
+    "value": "Nordlicht Labs GmbH",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "NL-40851",
+    "state": "found",
+    "value": "NL-40851",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-07-30",
+    "state": "found",
+    "value": null,
+    "confidence": "low"
+  },
+  "due_date": {
+    "raw": "No due date is specified on this document.",
+    "state": "missing",
+    "value": null,
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "EUR",
+    "state": "found",
+    "value": "EUR",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "€980.00",
+    "state": "found",
+    "value": "980.00",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "found",
+    "items": [
+      {
+        "label": {
+          "raw": "VAT",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "rate": {
+          "raw": "20%",
+          "state": "found",
+          "value": "20",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "€196.00",
+          "state": "found",
+          "value": "196.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "total": {
+    "raw": "€1,176.00",
+    "state": "found",
+    "value": "1176.00",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "missing",
+    "items": []
+  },
+  "status": "needs_review",
+  "reviewed": false,
+  "issues": [
+    {
+      "field": "invoice_date",
+      "reason": "qwen2.5vl:7b read '2026-07-30', gemma3:12b read '2020-07-30'."
+    },
+    {
+      "field": "taxes[0].label",
+      "reason": "qwen2.5vl:7b read 'VAT', gemma3:12b read 'VAT (20%)'."
+    }
+  ],
+  "meta": {
+    "models": [
+      "qwen2.5vl:7b",
+      "gemma3:12b"
+    ],
+    "latency_ms": 57090,
+    "cost_usd": "0.00"
+  }
+}

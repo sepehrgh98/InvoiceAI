@@ -1,0 +1,165 @@
+{
+  "vendor_name": {
+    "raw": "Duskspindle Event Lighting",
+    "state": "found",
+    "value": "Duskspindle Event Lighting",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "DSL-2026-041",
+    "state": "found",
+    "value": "DSL-2026-041",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "03/04/2026",
+    "state": "found",
+    "value": null,
+    "confidence": "low"
+  },
+  "due_date": {
+    "raw": null,
+    "state": "missing",
+    "value": null,
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$990.00",
+    "state": "found",
+    "value": "990.00",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "missing",
+    "items": []
+  },
+  "total": {
+    "raw": "$990.00",
+    "state": "found",
+    "value": "990.00",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "UP-120",
+          "state": "found",
+          "value": "UP-120",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Wireless LED uplight rental, one event day",
+          "state": "found",
+          "value": "Wireless LED uplight rental, one event day",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "12",
+          "state": "found",
+          "value": "12",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$35.00",
+          "state": "found",
+          "value": "35.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$420.00",
+          "state": "found",
+          "value": "420.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "SP-040",
+          "state": "found",
+          "value": "SP-040",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "LED spotlight rental with stand, one event day",
+          "state": "found",
+          "value": "LED spotlight rental with stand, one event day",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "4",
+          "state": "found",
+          "value": "4",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$85.00",
+          "state": "found",
+          "value": "85.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$340.00",
+          "state": "found",
+          "value": "340.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "missing",
+          "state": "missing",
+          "value": null,
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "On-site lighting setup and teardown",
+          "state": "found",
+          "value": "On-site lighting setup and teardown",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "1",
+          "state": "found",
+          "value": "1",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$230.00",
+          "state": "found",
+          "value": "230.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$230.00",
+          "state": "found",
+          "value": "230.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "needs_review",
+  "reviewed": false,
+  "issues": [
+    {
+      "field": "invoice_date",
+      "reason": "'03/04/2026' is unclear: it could be day/month or month/day. Check the date on the invoice and type it."
+    }
+  ],
+  "meta": {
+    "models": [
+      "qwen2.5vl:7b",
+      "gemma3:12b"
+    ],
+    "latency_ms": 83293,
+    "cost_usd": "0.00"
+  }
+}

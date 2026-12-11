@@ -1,0 +1,234 @@
+{
+  "vendor_name": {
+    "raw": "MALLOWFEN VETERINARY SUPPLY",
+    "state": "found",
+    "value": "MALLOWFEN VETERINARY SUPPLY",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "MVS-260817",
+    "state": "found",
+    "value": "MVS-260817",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-08-17",
+    "state": "found",
+    "value": null,
+    "confidence": "low"
+  },
+  "due_date": {
+    "raw": "2026-08-17",
+    "state": "found",
+    "value": null,
+    "confidence": "low"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$220.00",
+    "state": "found",
+    "value": "220.00",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "found",
+    "items": [
+      {
+        "label": {
+          "raw": "Sales Tax (8.25%)",
+          "state": "found",
+          "value": "Sales Tax (8.25%)",
+          "confidence": "high"
+        },
+        "rate": {
+          "raw": "8.25%",
+          "state": "found",
+          "value": "8.25",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$18.15",
+          "state": "found",
+          "value": "18.15",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "total": {
+    "raw": "$238.15",
+    "state": "found",
+    "value": "238.15",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "GP-410",
+          "state": "found",
+          "value": "GP-410",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Sterile gauze pads, 4 x 4 in, box of 100",
+          "state": "found",
+          "value": "Sterile gauze pads, 4 x 4 in, box of 100",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "4",
+          "state": "found",
+          "value": "4",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$24.80",
+          "state": "found",
+          "value": "24.80",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$99.20",
+          "state": "found",
+          "value": "99.20",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "EP-250",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Disposable absorbent exam table pads, case of 50",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "2",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$35.20",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$70.40",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Cohesive veterinary bandage, 2 in, pack of 4 rolls",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "6",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$8.40",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$50.40",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        }
+      }
+    ]
+  },
+  "status": "needs_review",
+  "reviewed": false,
+  "issues": [
+    {
+      "field": "invoice_date",
+      "reason": "qwen2.5vl:7b read '2026-08-17', gemma3:12b read '2016-08-17'."
+    },
+    {
+      "field": "due_date",
+      "reason": "qwen2.5vl:7b read '2026-08-17', gemma3:12b read missing."
+    },
+    {
+      "field": "line_items[1].item_code",
+      "reason": "qwen2.5vl:7b read 'EP-250', gemma3:12b read unreadable."
+    },
+    {
+      "field": "line_items[1].description",
+      "reason": "qwen2.5vl:7b read 'Disposable absorbent exam table pads, case of 50', gemma3:12b read 'Cohesive veterinary bandage, 2 in, pack of 4 rolls'."
+    },
+    {
+      "field": "line_items[1].quantity",
+      "reason": "qwen2.5vl:7b read '2', gemma3:12b read '6'."
+    },
+    {
+      "field": "line_items[1].unit_price",
+      "reason": "qwen2.5vl:7b read '$35.20', gemma3:12b read '$8.40'."
+    },
+    {
+      "field": "line_items[1].amount",
+      "reason": "qwen2.5vl:7b read '$70.40', gemma3:12b read '$50.40'."
+    },
+    {
+      "field": "line_items[2].item_code",
+      "reason": "qwen2.5vl:7b read '', gemma3:12b read 'EP-250'."
+    },
+    {
+      "field": "line_items[2].description",
+      "reason": "qwen2.5vl:7b read 'Cohesive veterinary bandage, 2 in, pack of 4 rolls', gemma3:12b read 'Disposable absorbent exam table pads, case of 50'."
+    },
+    {
+      "field": "line_items[2].quantity",
+      "reason": "qwen2.5vl:7b read '6', gemma3:12b read '2'."
+    },
+    {
+      "field": "line_items[2].unit_price",
+      "reason": "qwen2.5vl:7b read '$8.40', gemma3:12b read '$35.20'."
+    },
+    {
+      "field": "line_items[2].amount",
+      "reason": "qwen2.5vl:7b read '$50.40', gemma3:12b read '$70.40'."
+    },
+    {
+      "field": "line_items[2].item_code",
+      "reason": "'' could not be read as a number. Check the invoice and type it."
+    }
+  ],
+  "meta": {
+    "models": [
+      "qwen2.5vl:7b",
+      "gemma3:12b"
+    ],
+    "latency_ms": 90812,
+    "cost_usd": "0.00"
+  }
+}

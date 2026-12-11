@@ -1,0 +1,1078 @@
+{
+  "vendor_name": {
+    "raw": "Juniper Ladle Event Catering",
+    "state": "found",
+    "value": "Juniper Ladle Event Catering",
+    "confidence": "low"
+  },
+  "invoice_number": {
+    "raw": "JL-2026-023",
+    "state": "found",
+    "value": "JL-2026-023",
+    "confidence": "low"
+  },
+  "invoice_date": {
+    "raw": "2026-10-23",
+    "state": "found",
+    "value": "2026-10-23",
+    "confidence": "low"
+  },
+  "due_date": {
+    "raw": "2026-10-23",
+    "state": "found",
+    "value": "2026-10-23",
+    "confidence": "low"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "low"
+  },
+  "subtotal": {
+    "raw": "$7,140.00",
+    "state": "found",
+    "value": "7140.00",
+    "confidence": "low"
+  },
+  "taxes": {
+    "state": "found",
+    "items": [
+      {
+        "label": {
+          "raw": "Sales Tax (8.25%)",
+          "state": "found",
+          "value": "Sales Tax (8.25%)",
+          "confidence": "low"
+        },
+        "rate": {
+          "raw": "8.25%",
+          "state": "found",
+          "value": "8.25",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$589.05",
+          "state": "found",
+          "value": "589.05",
+          "confidence": "low"
+        }
+      }
+    ]
+  },
+  "total": {
+    "raw": "$7,729.05",
+    "state": "found",
+    "value": "7729.05",
+    "confidence": "low"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "AP-101",
+          "state": "found",
+          "value": "AP-101",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Whipped feta and fig crostini",
+          "state": "found",
+          "value": "Whipped feta and fig crostini",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "80",
+          "state": "found",
+          "value": "80",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$3.25",
+          "state": "found",
+          "value": "3.25",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$340.00",
+          "state": "found",
+          "value": "340.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "AP-108",
+          "state": "found",
+          "value": "AP-108",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Roasted mushroom tartlets",
+          "state": "found",
+          "value": "Roasted mushroom tartlets",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "80",
+          "state": "found",
+          "value": "80",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$3.75",
+          "state": "found",
+          "value": "3.75",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$300.00",
+          "state": "found",
+          "value": "300.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "AP-114",
+          "state": "found",
+          "value": "AP-114",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Lemon shrimp skewers",
+          "state": "found",
+          "value": "Lemon shrimp skewers",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "80",
+          "state": "found",
+          "value": "80",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$5.50",
+          "state": "found",
+          "value": "5.50",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$440.00",
+          "state": "found",
+          "value": "440.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "AP-119",
+          "state": "found",
+          "value": "AP-119",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Cucumber rounds with herbed white bean spread",
+          "state": "found",
+          "value": "Cucumber rounds with herbed white bean spread",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "80",
+          "state": "found",
+          "value": "80",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$3.25",
+          "state": "found",
+          "value": "3.25",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$260.00",
+          "state": "found",
+          "value": "260.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "AP-126",
+          "state": "found",
+          "value": "AP-126",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Smoked paprika chicken bites",
+          "state": "found",
+          "value": "Smoked paprika chicken bites",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "80",
+          "state": "found",
+          "value": "80",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$4.75",
+          "state": "found",
+          "value": "4.75",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$380.00",
+          "state": "found",
+          "value": "380.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "EN-201",
+          "state": "found",
+          "value": "EN-201",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Rosemary chicken with pan jus",
+          "state": "found",
+          "value": "Rosemary chicken with pan jus",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "50",
+          "state": "found",
+          "value": "50",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$19.50",
+          "state": "found",
+          "value": "19.50",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$975.00",
+          "state": "found",
+          "value": "975.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "EN-207",
+          "state": "found",
+          "value": "EN-207",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Wild mushroom and leek risotto",
+          "state": "found",
+          "value": "Wild mushroom and leek risotto",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "20",
+          "state": "found",
+          "value": "20",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$17.25",
+          "state": "found",
+          "value": "17.25",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$345.00",
+          "state": "found",
+          "value": "345.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "EN-214",
+          "state": "found",
+          "value": "EN-214",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Chickpea and squash stew with millet",
+          "state": "found",
+          "value": "Chickpea and squash stew with millet",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "10",
+          "state": "found",
+          "value": "10",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$16.50",
+          "state": "found",
+          "value": "16.50",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$165.00",
+          "state": "found",
+          "value": "165.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "SD-301",
+          "state": "found",
+          "value": "SD-301",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Roasted fingerling potatoes",
+          "state": "found",
+          "value": "Roasted fingerling potatoes",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "80",
+          "state": "found",
+          "value": "80",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$4.50",
+          "state": "found",
+          "value": "4.50",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$360.00",
+          "state": "found",
+          "value": "360.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "SD-305",
+          "state": "found",
+          "value": "SD-305",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Green beans with shallots",
+          "state": "found",
+          "value": "Green beans with shallots",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "80",
+          "state": "found",
+          "value": "80",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$3.75",
+          "state": "found",
+          "value": "3.75",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$300.00",
+          "state": "found",
+          "value": "300.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "SD-318",
+          "state": "found",
+          "value": "SD-318",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Dinner rolls with cultured butter",
+          "state": "found",
+          "value": "Dinner rolls with cultured butter",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "80",
+          "state": "found",
+          "value": "80",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$2.25",
+          "state": "found",
+          "value": "2.25",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$180.00",
+          "state": "found",
+          "value": "180.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "DS-401",
+          "state": "found",
+          "value": "DS-401",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Lemon shortbread bars",
+          "state": "found",
+          "value": "Lemon shortbread bars",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "40",
+          "state": "found",
+          "value": "40",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$4.25",
+          "state": "found",
+          "value": "4.25",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$170.00",
+          "state": "found",
+          "value": "170.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "DS-408",
+          "state": "found",
+          "value": "DS-408",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Dark chocolate mousse cups",
+          "state": "found",
+          "value": "Dark chocolate mousse cups",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "40",
+          "state": "found",
+          "value": "40",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$4.75",
+          "state": "found",
+          "value": "4.75",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$190.00",
+          "state": "found",
+          "value": "190.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "BV-501",
+          "state": "found",
+          "value": "BV-501",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Hot coffee service per guest",
+          "state": "found",
+          "value": "Hot coffee service per guest",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "80",
+          "state": "found",
+          "value": "80",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$2.50",
+          "state": "found",
+          "value": "2.50",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$200.00",
+          "state": "found",
+          "value": "200.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "BV-506",
+          "state": "found",
+          "value": "BV-506",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Unsweetened black iced tea",
+          "state": "found",
+          "value": "Unsweetened black iced tea",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "80",
+          "state": "found",
+          "value": "80",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$1.75",
+          "state": "found",
+          "value": "1.75",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$140.00",
+          "state": "found",
+          "value": "140.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "BV-512",
+          "state": "found",
+          "value": "BV-512",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Bottled sparkling water",
+          "state": "found",
+          "value": "Bottled sparkling water",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "40",
+          "state": "found",
+          "value": "40",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$3.00",
+          "state": "found",
+          "value": "3.00",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$120.00",
+          "state": "found",
+          "value": "120.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "BV-517",
+          "state": "found",
+          "value": "BV-517",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Ginger pear spritz, nonalcoholic",
+          "state": "found",
+          "value": "Ginger pear spritz, nonalcoholic",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "40",
+          "state": "found",
+          "value": "40",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$3.25",
+          "state": "found",
+          "value": "3.25",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$130.00",
+          "state": "found",
+          "value": "130.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "RT-601",
+          "state": "found",
+          "value": "RT-601",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Porcelain dinner plate rental",
+          "state": "found",
+          "value": "Porcelain dinner plate rental",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "80",
+          "state": "found",
+          "value": "80",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$1.75",
+          "state": "found",
+          "value": "1.75",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$140.00",
+          "state": "found",
+          "value": "140.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "RT-604",
+          "state": "found",
+          "value": "RT-604",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Stainless steel flatware rental",
+          "state": "found",
+          "value": "Stainless steel flatware rental",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "80",
+          "state": "found",
+          "value": "80",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$1.50",
+          "state": "found",
+          "value": "1.50",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$120.00",
+          "state": "found",
+          "value": "120.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "RT-608",
+          "state": "found",
+          "value": "RT-608",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Glass goblet rental",
+          "state": "found",
+          "value": "Glass goblet rental",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "80",
+          "state": "found",
+          "value": "80",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$1.00",
+          "state": "found",
+          "value": "1.00",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$80.00",
+          "state": "found",
+          "value": "80.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "RT-612",
+          "state": "found",
+          "value": "RT-612",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Ivory table linen rental",
+          "state": "found",
+          "value": "Ivory table linen rental",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "10",
+          "state": "found",
+          "value": "10",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$14.00",
+          "state": "found",
+          "value": "14.00",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$140.00",
+          "state": "found",
+          "value": "140.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "RT-614",
+          "state": "found",
+          "value": "RT-614",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Skirted buffet table cover rental",
+          "state": "found",
+          "value": "Skirted buffet table cover rental",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "4",
+          "state": "found",
+          "value": "4",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$18.00",
+          "state": "found",
+          "value": "18.00",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$72.00",
+          "state": "found",
+          "value": "72.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "RT-621",
+          "state": "found",
+          "value": "RT-621",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Buffet chafing dish rental",
+          "state": "found",
+          "value": "Buffet chafing dish rental",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "6",
+          "state": "found",
+          "value": "6",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$22.00",
+          "state": "found",
+          "value": "22.00",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$132.00",
+          "state": "found",
+          "value": "132.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "RT-627",
+          "state": "found",
+          "value": "RT-627",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Insulated beverage dispenser rental",
+          "state": "found",
+          "value": "Insulated beverage dispenser rental",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "3",
+          "state": "found",
+          "value": "3",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$35.00",
+          "state": "found",
+          "value": "35.00",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$105.00",
+          "state": "found",
+          "value": "105.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "RT-631",
+          "state": "found",
+          "value": "RT-631",
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Tiered dessert stand rental",
+          "state": "found",
+          "value": "Tiered dessert stand rental",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "2",
+          "state": "found",
+          "value": "2",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$28.00",
+          "state": "found",
+          "value": "28.00",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$56.00",
+          "state": "found",
+          "value": "56.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "unreadable",
+          "state": "unreadable",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Event servers, billed per staff-hour",
+          "state": "found",
+          "value": "Event servers, billed per staff-hour",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "20",
+          "state": "found",
+          "value": "20",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$32.00",
+          "state": "found",
+          "value": "32.00",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$640.00",
+          "state": "found",
+          "value": "640.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "unreadable",
+          "state": "unreadable",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Event captain, billed per hour",
+          "state": "found",
+          "value": "Event captain, billed per hour",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "5",
+          "state": "found",
+          "value": "5",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$48.00",
+          "state": "found",
+          "value": "48.00",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$240.00",
+          "state": "found",
+          "value": "240.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "unreadable",
+          "state": "unreadable",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "On-site culinary staff, billed per staff-hour",
+          "state": "found",
+          "value": "On-site culinary staff, billed per staff-hour",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "6",
+          "state": "found",
+          "value": "6",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$42.00",
+          "state": "found",
+          "value": "42.00",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$252.00",
+          "state": "found",
+          "value": "252.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "unreadable",
+          "state": "unreadable",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Catering delivery and equipment pickup",
+          "state": "found",
+          "value": "Catering delivery and equipment pickup",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "1",
+          "state": "found",
+          "value": "1",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$95.00",
+          "state": "found",
+          "value": "95.00",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$95.00",
+          "state": "found",
+          "value": "95.00",
+          "confidence": "low"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "unreadable",
+          "state": "unreadable",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Buffet setup and breakdown",
+          "state": "found",
+          "value": "Buffet setup and breakdown",
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "1",
+          "state": "found",
+          "value": "1",
+          "confidence": "low"
+        },
+        "unit_price": {
+          "raw": "$125.00",
+          "state": "found",
+          "value": "125.00",
+          "confidence": "low"
+        },
+        "amount": {
+          "raw": "$125.00",
+          "state": "found",
+          "value": "125.00",
+          "confidence": "low"
+        }
+      }
+    ]
+  },
+  "status": "needs_review",
+  "reviewed": false,
+  "issues": [
+    {
+      "field": "reader",
+      "reason": "qwen2.5vl:7b failed: Ollama did not answer within 300 seconds."
+    },
+    {
+      "field": "line_items[25].item_code",
+      "reason": "Marked unreadable: it is on the invoice but could not be read."
+    },
+    {
+      "field": "line_items[26].item_code",
+      "reason": "Marked unreadable: it is on the invoice but could not be read."
+    },
+    {
+      "field": "line_items[27].item_code",
+      "reason": "Marked unreadable: it is on the invoice but could not be read."
+    },
+    {
+      "field": "line_items[28].item_code",
+      "reason": "Marked unreadable: it is on the invoice but could not be read."
+    },
+    {
+      "field": "line_items[29].item_code",
+      "reason": "Marked unreadable: it is on the invoice but could not be read."
+    },
+    {
+      "field": "line_items[0].amount",
+      "reason": "Quantity 80 x unit price 3.25 = 260.00, but the line amount is 340.00."
+    },
+    {
+      "field": "subtotal",
+      "reason": "Line amounts add up to 7,192.00, but the subtotal is 7,140.00."
+    }
+  ],
+  "meta": {
+    "models": [
+      "qwen2.5vl:7b",
+      "gemma3:12b"
+    ],
+    "latency_ms": 300062,
+    "cost_usd": "0.00"
+  }
+}

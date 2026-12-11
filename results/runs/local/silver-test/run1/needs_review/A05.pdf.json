@@ -1,0 +1,190 @@
+{
+  "vendor_name": {
+    "raw": "Aobane Veterinary Supply Co., Ltd.",
+    "state": "found",
+    "value": "Aobane Veterinary Supply Co., Ltd.",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "AVS-2026-0518",
+    "state": "found",
+    "value": "AVS-2026-0518",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-05-18",
+    "state": "found",
+    "value": "2026-05-18",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-06-18",
+    "state": "found",
+    "value": "2026-06-18",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "JPY",
+    "state": "found",
+    "value": "JPY",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "¥30,600",
+    "state": "found",
+    "value": "30600",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "found",
+    "items": [
+      {
+        "label": {
+          "raw": "Consumption tax (10%)",
+          "state": "found",
+          "value": "Consumption tax (10%)",
+          "confidence": "high"
+        },
+        "rate": {
+          "raw": "10%",
+          "state": "found",
+          "value": "10",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "¥3,060",
+          "state": "found",
+          "value": "3060",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "total": {
+    "raw": "¥33,660",
+    "state": "found",
+    "value": "33660",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "EP-050",
+          "state": "found",
+          "value": "EP-050",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Disposable veterinary exam pads, 50 per pack",
+          "state": "found",
+          "value": "Disposable veterinary exam pads, 50 per pack",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "6",
+          "state": "found",
+          "value": "6",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "¥2,150",
+          "state": "found",
+          "value": "2150",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "¥12,900",
+          "state": "found",
+          "value": "12900",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "CB-075",
+          "state": "found",
+          "value": "CB-075",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Cohesive bandage rolls, 75 mm, 12 per box",
+          "state": "found",
+          "value": "Cohesive bandage rolls, 75 mm, 12 per box",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "4",
+          "state": "found",
+          "value": "4",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "¥2,880",
+          "state": "found",
+          "value": "2880",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "¥11,520",
+          "state": "found",
+          "value": "11520",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "missing",
+          "state": "missing",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Stainless steel instrument trays, 240 × 180 mm",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "quantity": {
+          "raw": "3",
+          "state": "found",
+          "value": "3",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "¥2,060",
+          "state": "found",
+          "value": "2060",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "¥6,180",
+          "state": "found",
+          "value": "6180",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "needs_review",
+  "reviewed": false,
+  "issues": [
+    {
+      "field": "line_items[2].item_code",
+      "reason": "qwen2.5vl:7b read missing, gemma3:12b read unreadable."
+    },
+    {
+      "field": "line_items[2].description",
+      "reason": "qwen2.5vl:7b read 'Stainless steel instrument trays, 240 × 180 mm', gemma3:12b read 'Stainless steel instrument trays, 240 x 180 mm'."
+    }
+  ],
+  "meta": {
+    "models": [
+      "qwen2.5vl:7b",
+      "gemma3:12b"
+    ],
+    "latency_ms": 211597,
+    "cost_usd": "0.00"
+  }
+}

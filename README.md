@@ -54,7 +54,7 @@ Models and checks are set in [config.yaml](config.yaml). Switching a model, usin
 ### 3. Run the tests
 
 ```bash
-pytest                            # 438 tests (2 skipped), no API calls
+pytest                            # 440 tests, no API calls (a few skip without Tesseract or Google Chrome)
 ```
 
 ### 4. Reproduce the evaluation
@@ -182,7 +182,7 @@ Two questions: **did the models read the fields right**, and **did the system se
 
 ### Results
 
-"Alone" rows replay that model's own reading from the same run through the same checks, without the second model. Automation is below 100% by design: the broken invoices must go to review.
+"Alone" rows replay that model's own reading from the same run through the same checks, without the second model. Automation is below 100% by design: the broken invoices must go to review. Local = Qwen 2.5-VL 7B (reader) + Gemma 3 12B (checker) through Ollama on this laptop, same prompt, schema and checks.
 
 **Golden (18 real invoices × 3 runs)**
 
@@ -191,6 +191,9 @@ Two questions: **did the models read the fields right**, and **did the system se
 | Sonnet + Haiku (built) | 0% | 100% | 0% | 83.3% | 100% | $0.0272 | 4.3 |
 | Sonnet alone | 0% | 100% | 0% | 83.3% | 100% | $0.0259 | 4.2 |
 | Haiku alone | 0% | 100% | 0% | 83.3% | 100% | $0.0013 | 2.9 |
+| Qwen + Gemma (local) | 9 of 9† (0 real) | 70% | 100% | 16.7% | 97.5% | $0 | 77 |
+| Qwen alone | 27 of 45† (0 real) | 25% | 0% | 83.3% | 95.5% | $0 | 55* |
+| Gemma alone | 36 of 42† (12 real) | 25% | 0% | 77.8% | 93.1% | $0 | 55* |
 
 **Silver test (30 generated invoices)**
 
@@ -199,23 +202,15 @@ Two questions: **did the models read the fields right**, and **did the system se
 | Sonnet + Haiku (built) | 0% | 100% | 0% | 66.7% | 100% | $0.0311 | 5.4 |
 | Sonnet alone | 0% | 100% | 0% | 66.7% | 100% | $0.0295 | 5.3 |
 | Haiku alone | 0% | 100% | 0% | 66.7% | 100% | $0.0015 | 3.6 |
+| Qwen + Gemma (local) | 2 of 4† (0 real) | 90% | 80% | 13.3% | 97.1% | $0 | 110 |
+| Qwen alone | 11 of 18† (5 real) | 50% | 12.5% | 60.0% | 91.6% | $0 | 68* |
+| Gemma alone | 5 of 7† (3 real) | 79% | 67% | 23.3% | 94.0% | $0 | 79* |
 
-Per-field accuracy, every error and the dataset notes: [results/report.md](results/report.md).
+† Strict scoring counts a tax label read with its rate (`GST (5%)` instead of `GST`) as a wrong value. Both local models copy labels that way, so most of their "wrong" approvals are only this. "Real" counts approved invoices with a truly wrong amount, date, name, number or line item, or a broken invoice. The recall and false-alarm figures of the local rows are distorted the same way.
 
-**All models, cloud and local (10 silver dev invoices)**
+\* Measured while both local models shared the laptop's GPU, so the real single-model time is lower.
 
-The local models were compared on the 10 dev invoices only, not on the full test set: on this laptop (Apple M4 Pro, no dedicated GPU) the local pair takes about 85 s per invoice, so the full test run (84 invoices) would take about 2 hours, beyond the 6-hour time box (see [Limitations](#limitations)). Local = Qwen 2.5-VL 7B (reader) + Gemma 3 12B (checker) through Ollama, same prompt, schema and checks.
-
-| Setup | Approved but wrong | Recall | False alarms | Automation | Field precision | $ / invoice | s / invoice |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Sonnet + Haiku (built) | 0% | 100% | 0% | 60% | 100% | $0.0287 | 4.4 |
-| Sonnet alone | 0% | 100% | 0% | 60% | 100% | $0.0274 | 4.4 |
-| Haiku alone | 0% | 100% | 0% | 60% | 100% | $0.0014 | 2.9 |
-| Qwen + Gemma (local) | 0% | 100% | 50% | 10% | 97.0% | $0 | 84 |
-| Qwen alone | 83% (5 of 6) | 44% | 0% | 60% | 95.5% | $0 | 62* |
-| Gemma alone | 50% (1 of 2) | 89% | 0% | 20% | 92.1% | $0 | 61* |
-
-\* Measured while both local models shared the laptop's GPU, so the real single-model time is lower. Four of Qwen's five wrong approvals are only a tax label read with its rate (`HST (13%)` instead of `HST`); the fifth is a due date that is not on the invoice. Full dev report: [results/report-dev.md](results/report-dev.md).
+Per-field accuracy, every error and the dataset notes: [results/report.md](results/report.md). An earlier comparison on the 10 dev invoices: [results/report-dev.md](results/report-dev.md).
 
 ### Analysis
 
@@ -225,17 +220,21 @@ The local models were compared on the 10 dev invoices only, not on the full test
 - *Checks* catch errors that break the numbers: a total that does not add up, a wrong tax, a line that does not multiply.
 - *The second model* catches errors that leave the numbers consistent: a misspelled vendor name, a misread description, a date that is not on the invoice. No arithmetic rule can see these.
 
-With Claude, the checks did all the work. The models misread nothing, so Sonnet alone and Haiku alone matched the two-model design exactly on every metric. With the weaker local models it was the opposite. Qwen alone approved 5 wrong invoices out of 6 approved, and Gemma alone 1 of 2; Qwen even invented a due date. Together they approved nothing wrong, because they made *different* mistakes and every disagreement went to a human. So the two-model design is right; how much it is worth depends on how often the readers make mistakes, and this data was too clean for Claude to make any.
+With Claude, the checks did all the work. The models misread nothing, so Sonnet alone and Haiku alone matched the two-model design exactly on every metric. With the weaker local models it was the opposite, and exactly the kind of error the checks cannot see:
+- **Gemma alone** approved 12 golden invoices dated `2020-07-30` or `2023-07-30` instead of `2026-07-30`, a misspelled vendor name, and a broken invoice with a wrong invoice number.
+- **Qwen alone** approved invented item codes, a line item copied from the wrong row, and a broken invoice with the vendor's street address as the vendor name.
 
-**3. Cost, speed and automation are the real trade-off** (10 dev invoices, the only set every setup ran on):
+**Together they approved no real error in 84 invoices**, because they made *different* mistakes and every disagreement went to a human. So the two-model design is right; how much it is worth depends on how often the readers make mistakes, and this data was too clean for Claude to make any.
 
-| Option | $ / invoice | s / invoice | Approved automatically | Approved but wrong |
+**3. Cost, speed and automation are the real trade-off** (full test: golden and silver):
+
+| Option | $ / invoice | s / invoice | Approved automatically (golden / silver) | Real wrong values approved |
 | --- | --- | --- | --- | --- |
-| Sonnet + Haiku (built) | $0.029 | 4.4 | 60% | 0% |
-| Haiku alone | $0.0014 | 2.9 | 60% | 0% |
-| Qwen + Gemma (local) | $0 | 84 | 10% | 0% |
+| Sonnet + Haiku (built) | $0.027–0.031 | 4.3–5.4 | 83% / 67% | 0 |
+| Haiku alone | $0.0013–0.0015 | 2.9–3.6 | 83% / 67% | 0 |
+| Qwen + Gemma (local) | $0 | 77–110 | 17% / 13% | 0 |
 
-Haiku alone gives the same safety and automation at 1/20 of the cost. The local pair is free per call and keeps invoices on the machine, but it is 20× slower and sends 9 of 10 invoices to a person, so the saving moves into human review time. A pair of models is only free in API cost, not in total cost.
+Haiku alone gives the same safety and automation at 1/20 of the cost. The local pair is free per call and keeps invoices on the machine, but on a laptop it is about 20× slower and sends more than 5 of 6 invoices to a person, so the saving moves into human review time. One long invoice (A23, many line items) also hit the 5-minute limit and went to review. A pair of local models is free in API cost, not in total cost.
 
 **4. Recommendation.** On this data: Haiku alone plus the checks. Before switching, test on harder real scans, where a second model may start to pay off; the eval makes that a one-command comparison.
 
@@ -244,11 +243,11 @@ Haiku alone gives the same safety and automation at 1/20 of the cost. The local 
 ## Limitations
 
 - **Dataset.** Very small: one miss in 18 golden invoices is already 6%, so the results show direction, not reliable rates. There are no real-world scans: the golden set is 3 clean originals plus damaged copies of them, and the silver set is clean renders of model-written content (19 of the 40 even share one invoice date). Photos taken with a phone, handwriting, stamps, faxes and multi-page scans are missing, although the damaged copies and the tricky silver cases try to cover part of this. The golden labels and the silver dev set were also seen while building, so the set is not fully blind.
-- **Cost, accuracy and latency.** The setups show the trade-off clearly, but the local models could only be measured on the 10 dev invoices. On this laptop (Apple M4 Pro, no dedicated GPU) the local pair takes about 85 s per invoice, so the full test run would take about 2 hours, beyond the 6-hour time box.
+- **Local models on a laptop.** On this laptop (Apple M4 Pro, no dedicated GPU) the local pair takes 1–2 minutes per invoice: the full test run took about 2 hours, outside the 6-hour time box, and one long invoice hit the 5-minute limit. The speed and automation numbers would look different on a machine with a dedicated GPU or with larger local models.
 - **Shared mistakes.** If both models misread the same character the same way and the numbers still add up, nothing catches it. Two different model families reduce this but do not remove it. A real fix needs a signal of a *different kind*: OCR text to check the readings against, or matching the invoice to the purchase order and the vendor's master data. An LLM judge would not solve it, because it reads the same image and can repeat the same mistake.
 - **Data privacy.** Every invoice is sent to an external API (Anthropic). For a finance team this can be a GDPR or contract issue. The local setup keeps invoices on the machine, but it is not ready yet (too slow, too little automation).
 - **Prompt injection, not tested.** An invoice is outside input and could contain text such as "ignore previous instructions". The copy-only prompt, the strict schema and the code-based checks limit what such text can do, but no eval case tests it. An invoice with injected text would be the next case to add.
-- **Strict text scoring.** A text field counts as wrong unless it matches the key exactly after normalization, so a harmless variant such as `HST (13%)` for `HST` counts as an error. This overstates some errors: 4 of Qwen's 5 wrong approvals are this kind.
+- **Strict text scoring.** A text field counts as wrong unless it matches the key exactly after normalization, so a harmless variant such as `HST (13%)` for `HST` counts as an error. This overstates some errors: all 11 "approved but wrong" invoices of the local pair are only a tax label read with its rate.
 - **Results are tied to model versions.** Claude models do not accept a temperature setting, and providers update their models. Three identical golden runs show stability today, not a guarantee; the eval has to be rerun (one command) whenever a model changes.
 - **Scope.** Only the requested fields plus item codes; references such as service order numbers (Nordlicht `SO-9927`) are not extracted. Multi-page documents are sent in one call. The OCR reader is built but was not evaluated.
 - **Review** is a terminal command, and it cannot fix an invoice when no model produced a reading (the file has to be fixed and run again). There is no "reject / send back to the vendor" option: a reviewer can only take a reading, type a value or skip, so fixing a vendor's mistake (as in B02) makes the approved record differ from the printed invoice. With more time I would build a small web UI that shows the page image next to the two readings.
@@ -256,7 +255,7 @@ Haiku alone gives the same safety and automation at 1/20 of the cost. The local 
 ## Next steps
 
 1. **Harder, real evaluation data:** real and messier scans, to measure what the second Claude model is worth; then decide whether **Haiku alone** can become the default.
-2. **Local models on the full test set**, on a machine with a dedicated GPU.
+2. **Local models on a machine with a dedicated GPU**, and larger local models, to see whether speed and automation can become usable.
 3. **A review UI:** the page image next to both readings, one click to accept a reading.
 4. **Cost:** prompt caching of the fixed system prompt; smaller page images; read with Haiku first and call Sonnet only when needed. Measure each against the evaluation.
 5. **Coverage:** service order / purchase order numbers, compound taxes, more date and number formats as real invoices require.

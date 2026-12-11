@@ -1,0 +1,165 @@
+{
+  "vendor_name": {
+    "raw": "Crumbmere Wholesale Bakery",
+    "state": "found",
+    "value": "Crumbmere Wholesale Bakery",
+    "confidence": "high"
+  },
+  "invoice_number": {
+    "raw": "CM-2026-0722",
+    "state": "found",
+    "value": "CM-2026-0722",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "22.07.2026",
+    "state": "found",
+    "value": "2026-07-22",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "21.08.2026",
+    "state": "found",
+    "value": "2026-08-21",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$890.40",
+    "state": "found",
+    "value": "890.40",
+    "confidence": "high"
+  },
+  "taxes": {
+    "state": "missing",
+    "items": []
+  },
+  "total": {
+    "raw": "$890.40",
+    "state": "found",
+    "value": "890.40",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "SD-06",
+          "state": "found",
+          "value": "SD-06",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Country sourdough loaves, case of 6",
+          "state": "found",
+          "value": "Country sourdough loaves, case of 6",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "12",
+          "state": "found",
+          "value": "12",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$28.50",
+          "state": "found",
+          "value": "28.50",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$342.00",
+          "state": "found",
+          "value": "342.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "BR-24",
+          "state": "found",
+          "value": "BR-24",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Brioche sandwich rolls, case of 24",
+          "state": "found",
+          "value": "Brioche sandwich rolls, case of 24",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "8",
+          "state": "found",
+          "value": "8",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$36.75",
+          "state": "found",
+          "value": "36.75",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$294.00",
+          "state": "found",
+          "value": "294.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "missing",
+          "state": "missing",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Maple oat scones, case of 16",
+          "state": "found",
+          "value": "Maple oat scones, case of 16",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "6",
+          "state": "found",
+          "value": "6",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$42.40",
+          "state": "found",
+          "value": "42.40",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$254.40",
+          "state": "found",
+          "value": "254.40",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "needs_review",
+  "reviewed": false,
+  "issues": [
+    {
+      "field": "line_items[2].item_code",
+      "reason": "qwen2.5vl:7b read missing, gemma3:12b read unreadable."
+    }
+  ],
+  "meta": {
+    "models": [
+      "qwen2.5vl:7b",
+      "gemma3:12b"
+    ],
+    "latency_ms": 82306,
+    "cost_usd": "0.00"
+  }
+}

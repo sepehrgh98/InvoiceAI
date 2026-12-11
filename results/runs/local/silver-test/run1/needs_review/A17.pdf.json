@@ -1,0 +1,609 @@
+{
+  "vendor_name": {
+    "raw": "Alderquill Commercial Law PLLC",
+    "state": "found",
+    "value": null,
+    "confidence": "low"
+  },
+  "invoice_number": {
+    "raw": "AQL-2026-0718",
+    "state": "found",
+    "value": "AQL-2026-0718",
+    "confidence": "high"
+  },
+  "invoice_date": {
+    "raw": "2026-07-31",
+    "state": "found",
+    "value": "2026-07-31",
+    "confidence": "high"
+  },
+  "due_date": {
+    "raw": "2026-08-30",
+    "state": "found",
+    "value": "2026-08-30",
+    "confidence": "high"
+  },
+  "currency": {
+    "raw": "USD",
+    "state": "found",
+    "value": "USD",
+    "confidence": "high"
+  },
+  "subtotal": {
+    "raw": "$6,286.00",
+    "state": "found",
+    "value": null,
+    "confidence": "low"
+  },
+  "taxes": {
+    "state": "missing",
+    "items": []
+  },
+  "total": {
+    "raw": "$6,286.00",
+    "state": "found",
+    "value": "6286.00",
+    "confidence": "high"
+  },
+  "line_items": {
+    "state": "found",
+    "items": [
+      {
+        "item_code": {
+          "raw": "LS-101",
+          "state": "found",
+          "value": "LS-101",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Initial consultation on workshop lease and expansion plans",
+          "state": "found",
+          "value": "Initial consultation on workshop lease and expansion plans",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "1.5",
+          "state": "found",
+          "value": "1.5",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$360.00",
+          "state": "found",
+          "value": "360.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$540.00",
+          "state": "found",
+          "value": "540.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "LS-102",
+          "state": "found",
+          "value": "LS-102",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Review of landlord's proposed commercial lease",
+          "state": "found",
+          "value": "Review of landlord's proposed commercial lease",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "2.25",
+          "state": "found",
+          "value": "2.25",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$360.00",
+          "state": "found",
+          "value": "360.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$810.00",
+          "state": "found",
+          "value": "810.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "LS-102",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Analysis of rent escalations and operating expense provisions",
+          "state": "found",
+          "value": "Analysis of rent escalations and operating expense provisions",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "1.75",
+          "state": "found",
+          "value": "1.75",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$320.00",
+          "state": "found",
+          "value": "320.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$560.00",
+          "state": "found",
+          "value": "560.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "LS-104",
+          "state": "found",
+          "value": "LS-104",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Preparation of first lease redline",
+          "state": "found",
+          "value": "Preparation of first lease redline",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "3.5",
+          "state": "found",
+          "value": "3.5",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$320.00",
+          "state": "found",
+          "value": "320.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$1,120.00",
+          "state": "found",
+          "value": "1120.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "LS-104",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Drafting of tenant improvement and delivery provisions",
+          "state": "found",
+          "value": "Drafting of tenant improvement and delivery provisions",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "1.25",
+          "state": "found",
+          "value": "1.25",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$320.00",
+          "state": "found",
+          "value": "320.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$400.00",
+          "state": "found",
+          "value": "400.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "LS-106",
+          "state": "found",
+          "value": "LS-106",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Negotiation call with landlord's counsel",
+          "state": "found",
+          "value": "Negotiation call with landlord's counsel",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "0.75",
+          "state": "found",
+          "value": "0.75",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$360.00",
+          "state": "found",
+          "value": "360.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$270.00",
+          "state": "found",
+          "value": "270.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "LS-107",
+          "state": "found",
+          "value": "LS-107",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Revision of assignment, subletting, and renewal provisions",
+          "state": "found",
+          "value": "Revision of assignment, subletting, and renewal provisions",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "2",
+          "state": "found",
+          "value": "2",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$320.00",
+          "state": "found",
+          "value": "320.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$640.00",
+          "state": "found",
+          "value": "640.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "LS-107",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Paralegal review of lease exhibits for completeness",
+          "state": "found",
+          "value": "Paralegal review of lease exhibits for completeness",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "1.5",
+          "state": "found",
+          "value": "1.5",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$180.00",
+          "state": "found",
+          "value": "180.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$270.00",
+          "state": "found",
+          "value": "270.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "LS-109",
+          "state": "found",
+          "value": "LS-109",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Paralegal comparison of revised draft against agreed terms",
+          "state": "found",
+          "value": "Paralegal comparison of revised draft against agreed terms",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "2.5",
+          "state": "found",
+          "value": "2.5",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$180.00",
+          "state": "found",
+          "value": "180.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$450.00",
+          "state": "found",
+          "value": "450.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "LS-109",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Client call to resolve remaining lease terms",
+          "state": "found",
+          "value": "Client call to resolve remaining lease terms",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "0.5",
+          "state": "found",
+          "value": "0.5",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$360.00",
+          "state": "found",
+          "value": "360.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$180.00",
+          "state": "found",
+          "value": "180.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "LS-111",
+          "state": "found",
+          "value": "LS-111",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Final revisions to lease and tenant improvement exhibit",
+          "state": "found",
+          "value": "Final revisions to lease and tenant improvement exhibit",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "1.25",
+          "state": "found",
+          "value": "1.25",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$320.00",
+          "state": "found",
+          "value": "320.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$400.00",
+          "state": "found",
+          "value": "400.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "LS-111",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Preparation of signature packets and signing instructions",
+          "state": "found",
+          "value": "Preparation of signature packets and signing instructions",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "0.75",
+          "state": "found",
+          "value": "0.75",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$180.00",
+          "state": "found",
+          "value": "180.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$135.00",
+          "state": "found",
+          "value": "135.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "LS-113",
+          "state": "found",
+          "value": "LS-113",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Final attorney review of lease before signing",
+          "state": "found",
+          "value": "Final attorney review of lease before signing",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "1",
+          "state": "found",
+          "value": "1",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$360.00",
+          "state": "found",
+          "value": "360.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$360.00",
+          "state": "found",
+          "value": "360.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "LS-113",
+          "state": "found",
+          "value": "LS-113",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Preparation of lease deadline calendar and closing index",
+          "state": "found",
+          "value": "Preparation of lease deadline calendar and closing index",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "0.5",
+          "state": "found",
+          "value": "0.5",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$180.00",
+          "state": "found",
+          "value": "180.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$90.00",
+          "state": "found",
+          "value": "90.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "DC-201",
+          "state": "found",
+          "value": "DC-201",
+          "confidence": "high"
+        },
+        "description": {
+          "raw": "Printing and binding of executed lease sets",
+          "state": "found",
+          "value": "Printing and binding of executed lease sets",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "2",
+          "state": "found",
+          "value": "2",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$18.50",
+          "state": "found",
+          "value": "18.50",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$37.00",
+          "state": "found",
+          "value": "37.00",
+          "confidence": "high"
+        }
+      },
+      {
+        "item_code": {
+          "raw": "DC-201",
+          "state": "found",
+          "value": null,
+          "confidence": "low"
+        },
+        "description": {
+          "raw": "Courier delivery of executed lease sets",
+          "state": "found",
+          "value": "Courier delivery of executed lease sets",
+          "confidence": "high"
+        },
+        "quantity": {
+          "raw": "1",
+          "state": "found",
+          "value": "1",
+          "confidence": "high"
+        },
+        "unit_price": {
+          "raw": "$24.00",
+          "state": "found",
+          "value": "24.00",
+          "confidence": "high"
+        },
+        "amount": {
+          "raw": "$24.00",
+          "state": "found",
+          "value": "24.00",
+          "confidence": "high"
+        }
+      }
+    ]
+  },
+  "status": "needs_review",
+  "reviewed": false,
+  "issues": [
+    {
+      "field": "vendor_name",
+      "reason": "qwen2.5vl:7b read 'Alderquill Commercial Law PLLC', gemma3:12b read 'Alderqill Commercial Law PLLC'."
+    },
+    {
+      "field": "subtotal",
+      "reason": "qwen2.5vl:7b read '$6,286.00', gemma3:12b read '$52,286.00'."
+    },
+    {
+      "field": "line_items[2].item_code",
+      "reason": "qwen2.5vl:7b read 'LS-102', gemma3:12b read missing."
+    },
+    {
+      "field": "line_items[4].item_code",
+      "reason": "qwen2.5vl:7b read 'LS-104', gemma3:12b read missing."
+    },
+    {
+      "field": "line_items[7].item_code",
+      "reason": "qwen2.5vl:7b read 'LS-107', gemma3:12b read missing."
+    },
+    {
+      "field": "line_items[9].item_code",
+      "reason": "qwen2.5vl:7b read 'LS-109', gemma3:12b read missing."
+    },
+    {
+      "field": "line_items[11].item_code",
+      "reason": "qwen2.5vl:7b read 'LS-111', gemma3:12b read 'LS-113'."
+    },
+    {
+      "field": "line_items[15].item_code",
+      "reason": "qwen2.5vl:7b read 'DC-201', gemma3:12b read unreadable."
+    }
+  ],
+  "meta": {
+    "models": [
+      "qwen2.5vl:7b",
+      "gemma3:12b"
+    ],
+    "latency_ms": 209509,
+    "cost_usd": "0.00"
+  }
+}
